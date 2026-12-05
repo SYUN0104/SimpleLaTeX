@@ -1,0 +1,51 @@
+/* 색·크기 변수. 값은 design/mockup.html 과 같다. 기본은 어두운 테마, OS가 밝으면 밝은 테마, [data-theme] 가 있으면 그것으로 고정. */
+:root {
+  --tabstrip: #202020;
+  --surface: #272727;
+  --surface-hover: rgba(255, 255, 255, 0.07);
+  --popup: #2c2c2c;
+  --text: #ffffff;
+  --text-2: #c5c5c5;
+  --text-3: #8a8a8a;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --accent: #60cdff;
+  --accent-wash: rgba(96, 205, 255, 0.12);
+  --warn: #ffb347;
+  --font-ui: "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --tabstrip: #f3f3f3;
+    --surface: #ffffff;
+    --surface-hover: rgba(0, 0, 0, 0.05);
+    --popup: #ffffff;
+    --text: #1a1a1a;
+    --text-2: #5f5f5f;
+    --text-3: #8a8a8a;
+    --line: rgba(0, 0, 0, 0.08);
+    --line-strong: rgba(0, 0, 0, 0.16);
+    --accent: #005fb8;
+    --accent-wash: rgba(0, 95, 184, 0.08);
+    --warn: #9a5b00;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --tabstrip: #f3f3f3;
+  --surface: #ffffff;
+  --surface-hover: rgba(0, 0, 0, 0.05);
+  --popup: #ffffff;
+  --text: #1a1a1a;
+  --text-2: #5f5f5f;
+  --text-3: #8a8a8a;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.16);
+  --accent: #005fb8;
+  --accent-wash: rgba(0, 95, 184, 0.08);
+  --warn: #9a5b00;
+  color-scheme: light;
+}

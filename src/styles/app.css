@@ -1,0 +1,116 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 12px;
+}
+
+.app { display: flex; flex-direction: column; height: 100%; user-select: none; }
+
+/* 탭 줄: 33px */
+.tabs { display: flex; align-items: flex-end; flex: none; height: 33px; padding: 5px 6px 0; background: var(--tabstrip); overflow-x: auto; }
+.app-icon { display: flex; align-items: center; height: 28px; padding: 0 8px 0 4px; color: var(--accent); }
+.tab { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex: none; width: 150px; height: 28px; padding: 0 8px 0 10px; color: var(--text-2); border-radius: 6px 6px 0 0; cursor: pointer; white-space: nowrap; }
+.tab-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tab-close { display: flex; flex: none; visibility: hidden; }
+.tab:hover .tab-close, .tab.on .tab-close { visibility: visible; }
+.tab.on { background: var(--surface); color: var(--text); font-weight: 600; }
+/* 이름 바꾸기: 탭 제목 자리의 입력칸 */
+.tab-rename { flex: 1; min-width: 0; height: 20px; margin: 0 -5px; padding: 0 4px; font: inherit; color: inherit; background: transparent; border: 1px solid var(--accent); border-radius: 3px; outline: none; user-select: text; }
+.tab-new { display: flex; align-items: center; height: 28px; padding: 0 10px; color: var(--text-2); cursor: pointer; }
+
+/* 메뉴 줄: 30px */
+.bar { display: flex; align-items: center; flex: none; position: relative; height: 30px; padding: 0 6px; border-bottom: 1px solid var(--line); }
+.menu { position: relative; padding: 3px 8px; border-radius: 4px; line-height: 18px; cursor: pointer; }
+.menu:hover, .menu.open, .icon:hover { background: var(--surface-hover); }
+.icon { display: flex; align-items: center; justify-content: center; width: 26px; height: 24px; border-radius: 4px; color: var(--text-2); cursor: pointer; }
+.bar-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; }
+.bar-right { margin-left: auto; display: flex; gap: 2px; }
+.dd { position: absolute; top: 26px; left: 0; z-index: 5; min-width: 210px; padding: 3px; background: var(--popup); border: 1px solid var(--line-strong); border-radius: 6px; font-weight: 400; }
+.dd-item { display: flex; justify-content: space-between; gap: 20px; padding: 4px 9px; border-radius: 4px; }
+.dd-item:hover { background: var(--surface-hover); }
+.dd-item span:last-child { color: var(--text-3); }
+.dd-sep { height: 1px; margin: 3px 0; background: var(--line); }
+
+/* 노트 열기: 드롭다운과 같은 모양, 메뉴 줄 아래 가운데 */
+.open-dialog { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 6; width: 360px; max-height: 60vh; overflow-y: auto; padding: 3px; background: var(--popup); border: 1px solid var(--line-strong); border-radius: 6px; }
+.open-item { display: flex; justify-content: space-between; gap: 20px; padding: 4px 9px; border-radius: 4px; cursor: pointer; }
+.open-item:hover, .open-item.sel { background: var(--surface-hover); }
+.open-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.open-time { flex: none; color: var(--text-3); }
+.open-empty { padding: 4px 9px; color: var(--text-3); }
+
+/* 설정: 드롭다운과 같은 모양, 톱니바퀴 아래 오른쪽 정렬 */
+.settings { position: fixed; top: 59px; right: 6px; z-index: 6; width: 210px; padding: 3px; background: var(--popup); border: 1px solid var(--line-strong); border-radius: 6px; }
+.settings-title { padding: 4px 9px 2px; font-size: 11px; color: var(--text-3); }
+.settings-item { display: flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 4px; cursor: pointer; }
+.settings-item:hover { background: var(--surface-hover); }
+.settings-check { display: flex; width: 13px; flex: none; }
+
+/* 편집 영역 + 단축키 일람 */
+.main { display: flex; flex: 1; min-height: 0; }
+.keys { flex: none; width: 214px; padding: 0 12px 12px; border-left: 1px solid var(--line); overflow-y: auto; }
+.keys-top { position: sticky; top: 0; z-index: 1; padding: 8px 0 2px; background: var(--surface); }
+.keys-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.keys-close { width: 22px; height: 20px; font-weight: 400; }
+.keys input { width: 100%; height: 26px; margin-top: 6px; padding: 0 8px; font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line-strong); border-radius: 4px; outline: none; user-select: text; }
+.keys input:focus { border-color: var(--accent); }
+.keys h3 { margin: 10px 0 3px; font-size: 11px; font-weight: 400; color: var(--text-3); }
+.keys-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 0; word-break: keep-all; }
+.keys-kbds { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; }
+.keys-empty { margin-top: 10px; color: var(--text-3); }
+kbd { font-family: Consolas, monospace; font-size: 11px; background: var(--surface-hover); border-radius: 3px; padding: 1px 5px; white-space: nowrap; }
+
+/* 편집 영역: 서식 없이 여백만 */
+.editor { flex: 1; min-width: 0; min-height: 0; overflow: auto; padding: 14px 18px; font-size: 15px; line-height: 2; user-select: text; }
+.editor .ProseMirror { min-height: 100%; outline: none; white-space: pre-wrap; word-wrap: break-word; }
+.editor .ProseMirror p { margin: 0; }
+
+/* 수식: 장식 없이 본문처럼. 편집 중인 것만 강조색 테두리와 옅은 배경 */
+math-field {
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0 1px;
+  border-radius: 3px;
+  --caret-color: var(--accent);
+  --selection-background-color: var(--accent-wash);
+  --contains-highlight-background-color: transparent;
+  --primary-color: var(--accent);
+  --text-font-family: var(--font-ui);
+}
+math-field:focus-within { outline: 1px solid var(--accent); background: var(--accent-wash); }
+math-field::part(virtual-keyboard-toggle),
+math-field::part(menu-toggle) { display: none; }
+/* MathLive 기본 안쪽 여백(위아래 6px, 오른쪽 7px)을 없애 본문 글자처럼 붙게 한다.
+   이 여백 때문에 15px 기준 수식 높이가 32px 이 되어 줄(15px × 2 = 30px)보다 컸다. */
+math-field::part(container) { padding: 0; }
+math-field::part(content) { padding: 0 1px; }
+
+.math-inline math-field { display: inline-block; vertical-align: baseline; }
+
+.math-block { text-align: center; }
+.math-block math-field { display: inline-block; min-width: 2em; }
+
+/* 상태 표시줄: 24px, 11px 글자 */
+.status {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 24px;
+  font-size: 11px;
+  color: var(--text-2);
+  background: var(--tabstrip);
+  border-top: 1px solid var(--line);
+  user-select: none;
+}
+.status-cell { padding: 0 12px; }
+.status-cell + .status-cell { border-left: 1px solid var(--line); }
+.status .right { margin-left: auto; }
+.status .mode-math { color: var(--accent); }
+.status .notice, .status .warn { color: var(--warn); }
+.status .zoom { cursor: pointer; }

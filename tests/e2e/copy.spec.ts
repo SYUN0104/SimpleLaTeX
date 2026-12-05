@@ -1,0 +1,687 @@
+import { expect, test, type Page } from '@playwright/test';
+import katex from 'katex';
+
+// ---------- helpers (math-mode.spec.ts 에서 필요한 것만 복사) ----------
+
+type PMNode = {
+  type: string;
+  attrs?: { latex?: string };
+  text?: string;
+  content?: PMNode[];
+};
+
+/** 한 글자씩 실제 키 입력 (keyboard.type / insertText 는 MathLive 단축어를 거치지 않는다) */
+async function pressKeys(page: Page, keys: string): Promise<void> {
+  for (const ch of keys) {
+    await page.keyboard.press(ch);
+    await page.waitForTimeout(30);
+  }
+}
+
+const strip = (s: string): string => s.replace(/\s+/g, '');
+
+async function getDoc(page: Page): Promise<PMNode> {
+  return page.evaluate(
+    () =>
+      (
+        window as unknown as { __simplelatex: { editor: { getJSON(): unknown } } }
+      ).__simplelatex.editor.getJSON() as PMNode,
+  );
+}
+
+/** 문서를 한 줄씩 요약: 문단 = 텍스트(인라인 수식은 $latex$), 블록 수식 = $$latex$$ */
+async function docSummary(page: Page): Promise<string[]> {
+  const doc = await getDoc(page);
+  return (doc.content ?? []).map((n) => {
+    if (n.type === 'mathBlock') return `$$${strip(n.attrs?.latex ?? '')}$$`;
+    return (n.content ?? [])
+      .map((c) =>
+        c.type === 'text' ? (c.text ?? '') : c.type === 'mathInline' ? `$${strip(c.attrs?.latex ?? '')}$` : '',
+      )
+      .join('');
+  });
+}
+
+const activeTag = (page: Page): Promise<string | undefined> =>
+  page.evaluate(() => document.activeElement?.tagName);
+
+const mathValue = (page: Page, selector = 'math-field'): Promise<string> =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((el) => (el as unknown as { value: string }).value);
+
+const modeCell =(page: Page) => page.locator('[data-status="mode"]');
+
+async function expectMathMode(page: Page): Promise<void> {
+  await expect.poll(() => activeTag(page)).toBe('MATH-FIELD');
+  await expect(modeCell(page)).toContainText('수식 모드');
+}
+
+async function expectTextMode(page: Page): Promise<void> {
+  await expect.poll(() => activeTag(page)).not.toBe('MATH-FIELD');
+  await expect(modeCell(page)).toContainText('문장 모드');
+}
+
+/** 인라인 수식을 만들고 latex 를 입력한 뒤 Esc 로 수식 뒤로 나온다 */
+async function makeInline(page: Page, keys: string): Promise<void> {
+  await page.keyboard.press('Control+m');
+  await expectMathMode(page);
+  await pressKeys(page, keys);
+  await page.keyboard.press('Escape');
+  await expectTextMode(page);
+}
+
+// ---------- 이 파일 전용 helpers ----------
+
+const CRLF = String.fromCharCode(13, 10);
+
+type ClipWindow = { __written: string[]; __failWrite?: boolean };
+
+/**
+ * Ctrl+Shift+C 의 navigator.clipboard.writeText 를 바꿔치기한다: 쓴 문자열을 window.__written 에 기록하고 resolve.
+ * 시스템 클립보드는 건드리지 않는다 (사용자의 실제 클립보드를 덮어쓰지 않고, 동시 실행에도 흔들리지 않는다).
+ * window.__failWrite 가 true 면 reject 한다.
+ */
+async function installClipboardMock(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const w = window as unknown as ClipWindow;
+    w.__written = [];
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: (text: string): Promise<void> => {
+          if (w.__failWrite) return Promise.reject(new Error('NotAllowedError'));
+          w.__written.push(text);
+          return Promise.resolve();
+        },
+        readText: (): Promise<string> => Promise.resolve(w.__written.at(-1) ?? ''),
+      },
+    });
+  });
+}
+
+/** 지금까지 writeText 로 쓴 마지막 문자열 (없으면 빈 문자열) */
+const readClipboard = async (page: Page): Promise<string> =>
+  (await page.evaluate(() => (window as unknown as ClipWindow).__written.at(-1) ?? '')).replaceAll(CRLF, '\n');
+
+const writeCount = (page: Page): Promise<number> =>
+  page.evaluate(() => (window as unknown as ClipWindow).__written.length);
+
+// Chrome 은 Ctrl+C/X/V 를 브라우저 쪽에서 처리해 자동화 키 입력으로는 copy/cut/paste 이벤트가 나지 않는다.
+// 그래서 합성 ClipboardEvent 를 보낸다. 시스템 클립보드는 건드리지 않고 DataTransfer 를 window.__lastClipboard 에 둔다.
+// 실제 Ctrl+C/X/V 는 사용자 수동 점검 대상이다.
+let copied = '';
+let copiedTypes: string[] = [];
+
+/**
+ * 문서 위치 범위를 선택한다 (첫 문단은 1부터). Home 키 뒤 네이티브 선택이 PM 상태에 반영되지 않는 경우가 있어
+ * (자동화 환경) Shift+방향키 대신 편집기 명령으로 선택한다.
+ */
+async function selectRange(page: Page, from: number, to: number): Promise<void> {
+  await page.evaluate(
+    ([f, t]) =>
+      (
+        window as unknown as {
+          __simplelatex: { editor: { chain(): { focus(): { setTextSelection(r: { from: number; to: number }): { run(): void } } } } };
+        }
+      ).__simplelatex.editor
+        .chain()
+        .focus()
+        .setTextSelection({ from: f!, to: t! })
+        .run(),
+    [from, to],
+  );
+  await page.waitForTimeout(50);
+}
+
+async function fireClipboard(page: Page, type: 'copy' | 'cut'): Promise<void> {
+  await page.waitForTimeout(150); // selectionchange 가 PM 에 닿을 시간
+  const r = await page.evaluate((t) => {
+    let el: Element | null = document.activeElement;
+    if (el && el.tagName === 'MATH-FIELD' && (el as HTMLElement).shadowRoot?.activeElement) {
+      el = (el as HTMLElement).shadowRoot!.activeElement;
+    }
+    const dt = new DataTransfer();
+    (window as unknown as { __lastClipboard: DataTransfer }).__lastClipboard = dt;
+    el?.dispatchEvent(new ClipboardEvent(t, { clipboardData: dt, bubbles: true, cancelable: true, composed: true }));
+    return { text: dt.getData('text/plain'), types: [...dt.types] };
+  }, type);
+  copied = r.text.replaceAll(CRLF, '\n');
+  copiedTypes = r.types;
+}
+const copy = (page: Page): Promise<void> => fireClipboard(page, 'copy');
+const cut = (page: Page): Promise<void> => fireClipboard(page, 'cut');
+async function paste(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const dt = (window as unknown as { __lastClipboard: DataTransfer }).__lastClipboard;
+    document.activeElement?.dispatchEvent(
+      new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true, composed: true }),
+    );
+  });
+}
+const getCopied = async (): Promise<string> => copied;
+async function expectCopied(expected: string): Promise<void> {
+  expect(copied).toBe(expected);
+}
+
+/** 클립보드가 expected 가 될 때까지 기다렸다가 돌려준다 (복사는 키 처리 뒤 비동기로 끝날 수 있다) */
+async function expectClipboard(page: Page, expected: string): Promise<void> {
+  await expect.poll(() => readClipboard(page)).toBe(expected);
+}
+
+/** 클립보드가 비어 있지 않게 된 뒤의 값 (공백 차이를 무시하는 비교용) */
+async function clipboardStripped(page: Page): Promise<string> {
+  await expect.poll(() => readClipboard(page)).not.toBe('');
+  return strip(await readClipboard(page));
+}
+
+/** `$…$` / `$$…$$` 껍데기를 벗긴 latex 가 KaTeX 에서 오류 없이 파싱된다 */
+function expectParses(clip: string): void {
+  const latex = clip.replace(/^\$\$?/, '').replace(/\$\$?$/, '');
+  expect(() => katex.renderToString(latex, { throwOnError: true })).not.toThrow();
+}
+
+function mathNodes(node: PMNode): PMNode[] {
+  const out: PMNode[] = [];
+  const walk = (n: PMNode): void => {
+    if (n.type === 'mathInline' || n.type === 'mathBlock') out.push(n);
+    (n.content ?? []).forEach(walk);
+  };
+  walk(node);
+  return out;
+}
+
+async function downloadWithCtrlS(page: Page): Promise<{ name: string; content: string }> {
+  const [download] = await Promise.all([page.waitForEvent('download'), page.keyboard.press('Control+s')]);
+  const stream = await download.createReadStream();
+  const chunks: Uint8Array[] = [];
+  for await (const chunk of stream as AsyncIterable<Uint8Array>) chunks.push(chunk);
+  const bytes = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
+  let offset = 0;
+  for (const c of chunks) {
+    bytes.set(c, offset);
+    offset += c.length;
+  }
+  return { name: download.suggestedFilename(), content: new TextDecoder('utf-8').decode(bytes) };
+}
+
+test.beforeEach(async ({ page }) => {
+  copied = '';
+  copiedTypes = [];
+  await installClipboardMock(page);
+  await page.goto('/');
+  await page.waitForFunction(() => Boolean((window as unknown as { __simplelatex?: unknown }).__simplelatex));
+  await page.locator('#editor .ProseMirror').click();
+  await expect(modeCell(page)).toContainText('문장 모드');
+});
+
+// ---------- 문장 쪽 부분 선택 Ctrl+C ----------
+
+test.describe('Ctrl+C with a partial selection in sentence mode', () => {
+  // 문서: "hello " + 수식 x+y + " end"
+  async function setup(page: Page): Promise<void> {
+    await page.keyboard.type('hello ');
+    await makeInline(page, 'x+y');
+    await page.keyboard.type(' end');
+    await expect.poll(() => docSummary(page)).toEqual(['hello $x+y$ end']);
+  }
+
+  test('text plus the following inline math copies as text with $...$', async ({ page }) => {
+    await setup(page);
+    await selectRange(page, 1, 8); // "hello " + 수식
+    await copy(page);
+    await expectCopied('hello $x+y$');
+  });
+
+  test('a selection that starts mid-text copies only the covered part', async ({ page }) => {
+    await setup(page);
+    await selectRange(page, 3, 8); // "llo " + 수식
+    await copy(page);
+    await expectCopied('llo $x+y$');
+  });
+
+  test('a selection of text only copies plain text', async ({ page }) => {
+    await setup(page);
+    await selectRange(page, 1, 4); // "hel"
+    await copy(page);
+    await expectCopied('hel');
+  });
+
+  test('a selection that holds only one inline math copies as one $...$', async ({ page }) => {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x+y');
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+    await selectRange(page, 1, 2);
+    await copy(page);
+    await expectCopied('$x+y$');
+  });
+
+  test('does not write text/html to the clipboard', async ({ page }) => {
+    await setup(page);
+    await selectRange(page, 1, 8);
+    await copy(page);
+    await expectCopied('hello $x+y$');
+    expect(copiedTypes).toContain('text/plain');
+    expect(copiedTypes).not.toContain('text/html');
+  });
+});
+
+// ---------- 전체 선택 Ctrl+C / 전체 복사 Ctrl+Shift+C ----------
+
+test.describe('whole note copy', () => {
+  // 문서: "a " + 인라인 수식 x+y 로 끝나는 문단, 그 아래 블록 수식 x, 그 아래 빈 문단
+  async function buildDoc(page: Page): Promise<void> {
+    await page.keyboard.type('a ');
+    await makeInline(page, 'x+y');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Control+Shift+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x');
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+    await expect.poll(() => docSummary(page)).toEqual(['a $x+y$', '$$x$$', '']);
+  }
+
+  const EXPECTED = 'a $x+y$\n\n$$x$$';
+
+  test('Ctrl+A then Ctrl+C copies the whole note', async ({ page }) => {
+    await buildDoc(page);
+    await page.keyboard.press('Control+a');
+    await copy(page);
+    await expectCopied(EXPECTED);
+  });
+
+  test('Ctrl+Shift+C in sentence mode copies the whole note and says so', async ({ page }) => {
+    await buildDoc(page);
+    await page.keyboard.press('Control+Shift+c');
+    await expectClipboard(page, EXPECTED);
+    await expect(modeCell(page)).toContainText('전체를 LaTeX로 복사했습니다');
+  });
+
+  test('Ctrl+Shift+C works while a math field has focus and includes its latest value', async ({ page }) => {
+    await page.keyboard.type('a ');
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x+y');
+    // Esc 없이 바로: 문서 반영 전의 값이 빠지면 안 된다
+    await page.keyboard.press('Control+Shift+c');
+    await expectClipboard(page, 'a $x+y$');
+    await expect(modeCell(page)).toContainText('전체를 LaTeX로 복사했습니다');
+  });
+
+  test('copy result has no trailing newline and empty paragraphs are omitted', async ({ page }) => {
+    await buildDoc(page);
+    await page.keyboard.press('Control+Shift+c');
+    await expect.poll(() => readClipboard(page)).toBe(EXPECTED);
+    expect((await readClipboard(page)).endsWith('\n')).toBe(false);
+  });
+
+  test('Ctrl+Shift+C on an empty note writes an empty string', async ({ page }) => {
+    await page.keyboard.press('Control+Shift+c');
+    await expect.poll(() => writeCount(page)).toBeGreaterThan(0);
+    expect(await readClipboard(page)).toBe('');
+  });
+
+  test('Ctrl+Shift+C shows a failure notice when writeText rejects', async ({ page }) => {
+    await buildDoc(page);
+    await page.evaluate(() => {
+      (window as unknown as ClipWindow).__failWrite = true;
+    });
+    await page.keyboard.press('Control+Shift+c');
+    await expect(modeCell(page)).toContainText('복사하지 못했습니다');
+    await expect(modeCell(page)).not.toContainText('전체를 LaTeX로 복사했습니다');
+    expect(await writeCount(page)).toBe(0);
+  });
+});
+
+// ---------- 본문 $ 이스케이프 ----------
+
+test.describe('dollar sign escape', () => {
+  test('$ in text is copied as \\$ (selection copy)', async ({ page }) => {
+    await page.keyboard.type('cost $5 or $6');
+    await page.keyboard.press('Control+a');
+    await copy(page);
+    await expectCopied('cost \\$5 or \\$6');
+  });
+
+  test('$ in text is copied as \\$ (whole copy) next to math', async ({ page }) => {
+    await page.keyboard.type('price $5 ');
+    await makeInline(page, 'x');
+    await page.keyboard.press('Control+Shift+c');
+    await expectClipboard(page, 'price \\$5 $x$');
+  });
+});
+
+// ---------- 수식 안 Ctrl+C ----------
+
+test.describe('Ctrl+C inside a math field (no selection = whole field)', () => {
+  test('inline math copies as $...$', async ({ page }) => {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x+y');
+    await copy(page);
+    await expectCopied('$x+y$');
+  });
+
+  test('inline fraction copies as $\\frac{..}{..}$', async ({ page }) => {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x/y');
+    await copy(page);
+    const clip = await strip(copied);
+    expect(clip).toBe('$\\frac{x}{y}$');
+  });
+
+  test('block math copies as $$...$$', async ({ page }) => {
+    await page.keyboard.press('Control+Shift+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x/y');
+    await copy(page);
+    const clip = await strip(copied);
+    expect(clip).toBe('$$\\frac{x}{y}$$');
+  });
+
+  test('the copied unit is normalized: 3mm -> \\mathrm{mm}', async ({ page }) => {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, '3mm');
+    await copy(page);
+    const clip = await strip(copied);
+    expect(clip).toBe('$3\\mathrm{mm}$');
+    expect(clip).not.toContain('operatorname');
+    expectParses(clip);
+  });
+
+  test('the whole note copy also normalizes a unit', async ({ page }) => {
+    await page.keyboard.type('d = ');
+    await makeInline(page, '3mm');
+    await page.keyboard.press('Control+Shift+c');
+    const clip = await clipboardStripped(page);
+    expect(clip).toBe('d=$3\\mathrm{mm}$');
+  });
+});
+
+// ---------- 일부만 채운 수식 ----------
+
+test.describe('partially filled math', () => {
+  /** `/` 로 분수를 만들고 분자에 a 만 채운 뒤 수식에서 나간다 */
+  async function makeHalfFilledFraction(page: Page): Promise<void> {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, '/');
+    await pressKeys(page, 'a');
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+  }
+
+  test('selection copy has no \\placeholder and parses in KaTeX', async ({ page }) => {
+    await makeHalfFilledFraction(page);
+    await page.keyboard.press('Control+a');
+    await copy(page);
+    const clip = await strip(copied);
+    expect(clip).not.toContain('placeholder');
+    expect(clip).toBe('$\\frac{a}{}$');
+    expectParses(clip);
+  });
+
+  test('whole copy has no \\placeholder and parses in KaTeX', async ({ page }) => {
+    await makeHalfFilledFraction(page);
+    await page.keyboard.press('Control+Shift+c');
+    const clip = await clipboardStripped(page);
+    expect(clip).not.toContain('placeholder');
+    expectParses(clip);
+  });
+
+  test('Ctrl+C inside the half-filled math has no \\placeholder and parses in KaTeX', async ({ page }) => {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, '/');
+    await pressKeys(page, 'a');
+    await copy(page);
+    const clip = await strip(copied);
+    expect(clip).not.toContain('placeholder');
+    expectParses(clip);
+  });
+
+  test('a fraction with both slots blank is copied as frac with empty groups', async ({ page }) => {
+    await page.keyboard.type('hi ');
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, '/');
+    await page.keyboard.press('Control+Shift+c');
+    await expectClipboard(page, 'hi $\\frac{}{}$');
+    expectParses((await readClipboard(page)).slice(3));
+  });
+
+  test('a fully valid copy shows no unknown-command warning', async ({ page }) => {
+    await makeHalfFilledFraction(page);
+    await page.keyboard.press('Control+Shift+c');
+    await expect(modeCell(page)).toContainText('전체를 LaTeX로 복사했습니다');
+    await expect(modeCell(page)).not.toContainText('알 수 없는 명령');
+  });
+});
+
+// ---------- Ctrl+S ----------
+
+test.describe('Ctrl+S downloads a .md file', () => {
+  test('has the note title as file name and the note content ending with one newline', async ({ page }) => {
+    await page.keyboard.type('a ');
+    await makeInline(page, 'x+y');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Control+Shift+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x');
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+
+    const { name, content } = await downloadWithCtrlS(page);
+    expect(name).toBe('a x+y.md');
+    expect(content).toBe('a $x+y$\n\n$$x$$\n');
+  });
+
+  test('works while a math field has focus and includes its latest value', async ({ page }) => {
+    await page.keyboard.type('a ');
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x+y');
+    const { name, content } = await downloadWithCtrlS(page);
+    expect(name).toBe('a x+y.md');
+    expect(content).toBe('a $x+y$\n');
+  });
+
+  test('escapes $ and normalizes math in the file', async ({ page }) => {
+    await page.keyboard.type('cost $5 ');
+    await makeInline(page, '3mm');
+    const { content } = await downloadWithCtrlS(page);
+    expect(strip(content)).toBe('cost\\$5$3\\mathrm{mm}$');
+    expect(content.endsWith('\n')).toBe(true);
+    expect(content.endsWith('\n\n')).toBe(false);
+  });
+});
+
+// ---------- 앱 안 잘라내기 · 붙여넣기 ----------
+
+test.describe('cut and paste inside the app', () => {
+  test('Ctrl+X then Ctrl+V keeps the math as a math node', async ({ page }) => {
+    await page.keyboard.type('ab ');
+    await makeInline(page, 'x+y');
+    await expect.poll(() => docSummary(page)).toEqual(['ab $x+y$']);
+    await selectRange(page, 1, 5); // "ab " + 수식
+    await cut(page);
+    await expectCopied('ab $x+y$');
+    await expect.poll(() => docSummary(page)).toEqual(['']);
+    expect(mathNodes(await getDoc(page))).toEqual([]);
+
+    await paste(page);
+    await expect.poll(async () => mathNodes(await getDoc(page)).map((n) => strip(n.attrs?.latex ?? ''))).toEqual([
+      'x+y',
+    ]);
+    await expect.poll(() => docSummary(page)).toEqual(['ab $x+y$']);
+    expect((await getDoc(page)).content?.[0]?.content?.some((c) => c.type === 'mathInline')).toBe(true);
+  });
+
+  test('Ctrl+C then Ctrl+V duplicates the math as a math node', async ({ page }) => {
+    await makeInline(page, 'x');
+    await selectRange(page, 1, 2);
+    await copy(page);
+    await expectCopied('$x$');
+    await selectRange(page, 2, 2);
+    await paste(page);
+    await expect.poll(async () => mathNodes(await getDoc(page)).length).toBe(2);
+  });
+});
+
+// ---------- 알 수 없는 명령 경고 ----------
+
+test.describe('unknown command warning', () => {
+  /** `\thta` 를 쳐 확정하고(Enter) 수식에서 나간다 */
+  async function makeTypoMath(page: Page): Promise<void> {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x+\\thta');
+    await page.keyboard.press('Enter');
+    await expect.poll(async () => strip(await page.locator('math-field').first().evaluate((el) => (el as unknown as { value: string }).value))).toContain('\\thta');
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+  }
+
+  test('selection copy keeps the command as typed and warns in the status bar', async ({ page }) => {
+    await makeTypoMath(page);
+    await page.keyboard.press('Control+a');
+    await copy(page);
+    await expect.poll(async () => strip(await getCopied())).toContain('\\thta');
+    await expect(modeCell(page)).toContainText('알 수 없는 명령');
+    await expect(modeCell(page)).toContainText('수식 1개');
+  });
+
+  test('whole copy keeps the command and the warning wins over the success notice', async ({ page }) => {
+    await makeTypoMath(page);
+    await page.keyboard.press('Control+Shift+c');
+    await expect.poll(async () => strip(await readClipboard(page))).toContain('\\thta');
+    await expect(modeCell(page)).toContainText('알 수 없는 명령');
+    await expect(modeCell(page)).not.toContainText('전체를 LaTeX로 복사했습니다');
+  });
+
+  test('Ctrl+C inside the math field also warns', async ({ page }) => {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x+\\thta');
+    await page.keyboard.press('Enter');
+    await copy(page);
+    await expect.poll(async () => strip(await getCopied())).toContain('\\thta');
+    await expect(modeCell(page)).toContainText('알 수 없는 명령');
+  });
+
+  test('typing the typo does not warn before any copy', async ({ page }) => {
+    await makeTypoMath(page);
+    await page.waitForTimeout(300);
+    await expect(modeCell(page)).not.toContainText('알 수 없는 명령');
+  });
+
+  test('copying valid math does not warn', async ({ page }) => {
+    await makeInline(page, 'x/y');
+    await page.keyboard.press('Control+a');
+    await copy(page);
+    await expect.poll(async () => strip(await getCopied())).toBe('$\\frac{x}{y}$');
+    await expect(modeCell(page)).not.toContainText('알 수 없는 명령');
+  });
+
+  // MathLive 는 알지만 KaTeX 는 모르는 명령
+  test('a MathLive-only command that KaTeX does not know is kept and warned about', async ({ page }) => {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x+\\imaginaryJ');
+    await page.keyboard.press('Enter');
+    const value = strip(await mathValue(page));
+    console.log(`mathValue after \\imaginaryJ + Enter: ${value}`);
+    expect(value).toContain('imaginaryJ');
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+    await page.keyboard.press('Control+Shift+c');
+    await expect.poll(async () => strip(await readClipboard(page))).toBe(`$${value}$`);
+    await expect(modeCell(page)).toContainText('알 수 없는 명령');
+  });
+});
+
+// ---------- 수식 안 내용을 지운 상태 ----------
+
+test.describe('math emptied by Backspace while focused', () => {
+  async function makeEmptiedMath(page: Page): Promise<void> {
+    await page.keyboard.type('keep ');
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x+y');
+    for (let i = 0; i < 3; i++) {
+      await page.keyboard.press('Backspace');
+      await page.waitForTimeout(30);
+    }
+    await expect.poll(async () => strip(await mathValue(page))).toBe('');
+    expect(await activeTag(page)).toBe('MATH-FIELD');
+  }
+
+  test('Ctrl+Shift+C leaves the emptied math out and keeps the text', async ({ page }) => {
+    await makeEmptiedMath(page);
+    await page.keyboard.press('Control+Shift+c');
+    await expect.poll(() => writeCount(page)).toBeGreaterThan(0);
+    const clip = await readClipboard(page);
+    expect(clip.trim()).toBe('keep');
+    expect(clip).not.toContain('$');
+    expect(clip).not.toContain('x+y');
+  });
+
+  test('Ctrl+S leaves the emptied math out and keeps the text', async ({ page }) => {
+    await makeEmptiedMath(page);
+    const { content } = await downloadWithCtrlS(page);
+    expect(content.trim()).toBe('keep');
+    expect(content).not.toContain('$');
+    expect(content.endsWith('\n')).toBe(true);
+  });
+});
+
+// ---------- 앱 안 붙여넣기: 망가진 앱 전용 형식 ----------
+
+test.describe('paste with a broken app-only format', () => {
+  const MIME = 'application/x-simplelatex+json';
+
+  async function pasteWith(page: Page, internal: string): Promise<void> {
+    await page.evaluate(
+      ([mime, json]) => {
+        const dt = new DataTransfer();
+        dt.setData('text/plain', 'plain text');
+        dt.setData(mime!, json!);
+        (window as unknown as { __lastClipboard: DataTransfer }).__lastClipboard = dt;
+        document.activeElement?.dispatchEvent(
+          new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true, composed: true }),
+        );
+      },
+      [MIME, internal],
+    );
+  }
+
+  const cases: Array<[name: string, json: string]> = [
+    ['invalid JSON', '{broken'],
+    ['a math whose latex is a number', JSON.stringify({
+      content: [{ type: 'paragraph', content: [{ type: 'mathInline', attrs: { latex: 123 } }] }],
+      openStart: 1,
+      openEnd: 1,
+    })],
+  ];
+
+  for (const [name, json] of cases) {
+    test(`${name} does not break the document and falls back to the plain text`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await pasteWith(page, json);
+      await expect.poll(async () => (await docSummary(page)).join('\n')).toContain('plain text');
+      for (const n of mathNodes(await getDoc(page))) expect(typeof n.attrs?.latex).toBe('string');
+      expect(((await getDoc(page)).content ?? []).length).toBeGreaterThan(0);
+      expect(errors).toEqual([]);
+      // 편집기는 계속 쓸 수 있다
+      await page.keyboard.type('!');
+      await expect.poll(async () => (await docSummary(page)).join('\n')).toContain('!');
+    });
+  }
+});
