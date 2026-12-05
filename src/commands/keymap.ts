@@ -1,17 +1,18 @@
-// 전역 단축키 (PLAN 4장): window capture keydown 하나와 Ctrl+휠.
-// capture 라 수식(MathLive)·편집기의 keydown 보다 먼저 돈다. 처리한 키는 preventDefault (브라우저 확대·열기·저장 막기).
-// Ctrl+M / Ctrl+Shift+M / Ctrl+Z / Ctrl+Y 는 여기서 처리하지 않는다 (편집기·수식이 처리).
-// 이름 바꾸기 입력칸·노트 열기 팝업·설정 팝업·단축키 검색 칸은 Esc/Enter/방향키를 직접 받는다 (여기서 다루지 않는 키).
-// 입력칸에서 F2 는 입력칸 기본 동작, 단축키 검색 칸에서는 inSearch 명령만 실행한다.
+// Global keyboard shortcuts (docs/spec.md §4): a single window capture keydown listener and Ctrl + mouse wheel.
+// It runs in the capture phase, before the keydown handlers of math (MathLive) and the editor.
+// Handled keys get preventDefault (blocks browser zoom, open and save).
+// Ctrl+M / Ctrl+Shift+M / Ctrl+Z / Ctrl+Y are not handled here (the editor and math handle them).
+// The rename input box, the open-note dialog, the settings popover and the shortcut search box take Esc/Enter/arrow keys directly (keys not handled here).
+// In an input box F2 keeps the input's default behavior; in the shortcut search box only the inSearch commands run.
 import { shortcutLetter } from '../editor/keys';
 import { runCommand, type CommandId } from './commands';
 
-/** 키를 누르고 있어도 한 번만 실행하는 명령 (파일이 여러 개 내려받아지지 않게 등) */
+/** Commands that run only once even while the key is held down (so that several files are not downloaded, etc.) */
 const once: ReadonlySet<CommandId> = new Set(['note.new', 'note.open', 'note.rename', 'note.export', 'edit.copyLatex', 'view.shortcuts']);
 
 /**
- * 단축키 일람 검색 칸에서도 동작하는 명령. 나머지 키(F2, Ctrl+S, Ctrl+Shift+C 등)는 입력칸 기본 동작으로 둔다
- * (Ctrl+S 만은 브라우저의 페이지 저장 창이 뜨지 않게 막는다)
+ * Commands that also work in the shortcut panel's search box. Other keys (F2, Ctrl+S, Ctrl+Shift+C, etc.) are left to the input
+ * (but Ctrl+S and Ctrl+Shift+C are blocked, so the browser's save-page dialog and element inspector do not open)
  */
 const inSearch: ReadonlySet<CommandId> = new Set([
   'view.shortcuts',
@@ -28,7 +29,7 @@ const isZoomOut = (e: KeyboardEvent): boolean =>
   e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract' || e.code === 'Minus';
 const isZoomReset = (e: KeyboardEvent): boolean => e.key === '0' || e.code === 'Digit0' || e.code === 'Numpad0';
 
-/** 키 → 명령. 처리하지 않는 키면 null */
+/** Key → command. null for a key that is not handled */
 export function commandForKey(e: KeyboardEvent, inInput: boolean): CommandId | null {
   const mod = e.ctrlKey || e.metaKey;
   if (e.altKey && !mod && !e.shiftKey && shortcutLetter(e) === 'n') return 'note.new';
@@ -45,10 +46,10 @@ export function commandForKey(e: KeyboardEvent, inInput: boolean): CommandId | n
   return null;
 }
 
-/** Ctrl+휠 한 칸으로 보는 세로 이동량. 터치패드의 잘게 나뉜 이동은 모아서 센다 */
+/** Vertical delta counted as one Ctrl + mouse wheel notch. Fine-grained touchpad deltas are accumulated */
 const WHEEL_STEP = 50;
 
-/** 전역 단축키와 Ctrl+휠 확대·축소를 건다. 해제 함수를 돌려준다 */
+/** Installs the global keyboard shortcuts and Ctrl + mouse wheel zooming. Returns a function that removes them */
 export function installKeymap(): () => void {
   const onKeyDown = (e: KeyboardEvent): void => {
     const target = e.target as Element | null;
@@ -56,7 +57,7 @@ export function installKeymap(): () => void {
     const id = commandForKey(e, inInput);
     if (!id) return;
     if (inInput && target?.closest('.keys') && !inSearch.has(id)) {
-      // 브라우저 기능(페이지 저장, 요소 검사)도 띄우지 않는다
+      // Browser features (save page, inspect element) are not opened either
       if (id === 'note.export' || id === 'edit.copyLatex') e.preventDefault();
       return;
     }
@@ -70,7 +71,7 @@ export function installKeymap(): () => void {
   let wheelTimer: ReturnType<typeof setTimeout> | undefined;
   const onWheel = (e: WheelEvent): void => {
     if (!e.ctrlKey) return;
-    e.preventDefault(); // 브라우저 페이지 확대 대신 편집 영역 배율
+    e.preventDefault(); // Editor-area zoom instead of browser page zoom
     clearTimeout(wheelTimer);
     wheelTimer = setTimeout(() => (wheelSum = 0), 300);
     wheelSum += e.deltaMode === WheelEvent.DOM_DELTA_PIXEL ? e.deltaY : e.deltaY * WHEEL_STEP;

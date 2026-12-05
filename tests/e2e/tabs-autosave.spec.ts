@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-// Phase 4 B: 노트·탭·자동 저장·이름 바꾸기·삭제·메뉴·상태 표시줄. 지시서 .omc/plans/phase-4.md 의 "테스트" 목록을 따른다.
+// Phase 4 B: notes, tabs, autosave, rename, delete, menus, status bar. Follows the "tests" list in the instruction doc .omc/plans/phase-4.md.
 
 // ---------- helpers ----------
 
@@ -29,7 +29,7 @@ async function getDoc(page: Page): Promise<PMNode> {
   );
 }
 
-/** 문서를 한 줄씩 요약: 문단 = 텍스트(인라인 수식은 $latex$), 블록 수식 = $$latex$$ */
+/** Summarizes the document line by line: paragraph = text (inline math as $latex$), block math = $$latex$$ */
 async function docSummary(page: Page): Promise<string[]> {
   const doc = await getDoc(page);
   return (doc.content ?? []).map((n) => {
@@ -60,7 +60,7 @@ async function expectTextMode(page: Page): Promise<void> {
   await expect(modeCell(page)).toContainText('문장 모드');
 }
 
-/** 인라인 수식을 만들고 latex 를 입력한 뒤 Esc 로 수식 뒤로 나온다 */
+/** Creates inline math, types the latex, then exits to just after the math with Esc */
 async function makeInline(page: Page, keys: string): Promise<void> {
   await page.keyboard.press('Control+m');
   await expectMathMode(page);
@@ -84,12 +84,12 @@ async function runMenu(page: Page, menu: '파일' | '편집' | '보기', command
   await page.locator(`.dd-item[data-command="${command}"]`).click();
 }
 
-/** 지금 입력한 내용이 저장될 때까지 기다린다 */
+/** Waits until the content just typed is saved */
 async function waitSaved(page: Page): Promise<void> {
   await expect(saveCell(page)).toHaveText('자동 저장됨');
 }
 
-/** 새 노트를 만들고 문장을 입력한다 (Alt+N) */
+/** Creates a new note and types text into it (Alt+N) */
 async function newNoteWith(page: Page, content: string): Promise<void> {
   await page.keyboard.press('Alt+n');
   await page.keyboard.type(content);
@@ -118,7 +118,7 @@ test.beforeEach(async ({ page }) => {
   await expect(modeCell(page)).toContainText('문장 모드');
 });
 
-// ---------- 새 노트 ----------
+// ---------- New note ----------
 
 test.describe('new note', () => {
   test('the app starts with one tab named 제목 없음', async ({ page }) => {
@@ -163,7 +163,7 @@ test.describe('new note', () => {
   });
 });
 
-// ---------- 제목 자동 생성 ----------
+// ---------- Automatic title ----------
 
 test.describe('automatic title', () => {
   test('the first sentence becomes the tab title', async ({ page }) => {
@@ -216,7 +216,7 @@ test.describe('automatic title', () => {
   });
 });
 
-// ---------- 자동 저장 ----------
+// ---------- Autosave ----------
 
 test.describe('autosave', () => {
   test('typing shows 저장 중… and then 자동 저장됨', async ({ page }) => {
@@ -367,13 +367,13 @@ test.describe('autosave', () => {
       localStorage.removeItem(`simplelatex:note:${k}`);
     }, id);
     await reloadApp(page);
-    // 저장소에 없는 노트는 건너뛰고, 열린 탭이 없으면 새 빈 노트
+    // A note missing from storage is skipped; with no open tab left, a new empty note opens
     expect(await tabTitles(page)).toEqual(['제목 없음']);
     await expect.poll(() => docSummary(page)).toEqual(['']);
   });
 });
 
-// ---------- 노트 전환과 실행 취소 ----------
+// ---------- Switching notes and undo ----------
 
 test.describe('switching notes', () => {
   test('Ctrl+Z in a new note does not bring back another note', async ({ page }) => {
@@ -402,7 +402,7 @@ test.describe('switching notes', () => {
     await tabs(page).nth(0).click();
     await tabs(page).nth(1).click();
     await page.keyboard.press('Control+z');
-    // B 의 기록으로 B 만 되돌린다 (A 의 내용이 나타나지 않음)
+    // B's history undoes only B (A's content does not appear)
     await expect.poll(async () => (await docSummary(page)).join('')).not.toContain('AAA');
   });
 
@@ -410,7 +410,7 @@ test.describe('switching notes', () => {
     await page.keyboard.type('a ');
     await page.keyboard.press('Control+m');
     await expectMathMode(page);
-    await pressKeys(page, 'x+y'); // Esc 없이
+    await pressKeys(page, 'x+y'); // No Esc
     await page.locator('.tab-new').click();
     await expect(tabs(page)).toHaveCount(2);
     await tabs(page).nth(0).click();
@@ -459,7 +459,7 @@ test.describe('switching notes', () => {
   });
 });
 
-// ---------- 탭 닫기 ----------
+// ---------- Closing tabs ----------
 
 test.describe('closing tabs', () => {
   test('✕ on the selected tab selects the tab to its right', async ({ page }) => {
@@ -526,7 +526,7 @@ test.describe('closing tabs', () => {
   });
 });
 
-// ---------- 노트 열기 ----------
+// ---------- Open-note dialog ----------
 
 test.describe('open note dialog', () => {
   test('lists stored notes by last modified, newest first', async ({ page }) => {
@@ -623,7 +623,7 @@ test.describe('open note dialog', () => {
   });
 });
 
-// ---------- 빈 노트 정리 ----------
+// ---------- Cleaning up empty notes ----------
 
 test.describe('empty notes are not kept', () => {
   test('pressing Alt+N many times does not leave empty notes in storage or in the list', async ({ page }) => {
@@ -664,7 +664,7 @@ test.describe('empty notes are not kept', () => {
   });
 });
 
-// ---------- 이름 바꾸기 ----------
+// ---------- Rename ----------
 
 test.describe('rename', () => {
   test('F2 turns the title into an input with the whole title selected', async ({ page }) => {
@@ -764,7 +764,7 @@ test.describe('rename', () => {
   });
 });
 
-// ---------- 노트 삭제 ----------
+// ---------- Deleting a note ----------
 
 test.describe('delete note', () => {
   test('accepting the confirm removes the note from storage and closes the tab', async ({ page }) => {
@@ -818,7 +818,7 @@ test.describe('delete note', () => {
   });
 });
 
-// ---------- 메뉴 항목·아이콘이 명령을 실행 ----------
+// ---------- Menu items and icons run commands ----------
 
 test.describe('menu items and icons run commands', () => {
   test('Edit > Insert inline math enters math mode with an inline math', async ({ page }) => {
@@ -881,7 +881,7 @@ test.describe('menu items and icons run commands', () => {
   });
 });
 
-// ---------- Ctrl+S 파일 이름 ----------
+// ---------- Ctrl+S file name ----------
 
 test.describe('Ctrl+S file name is the note title', () => {
   test('uses the automatic title', async ({ page }) => {
@@ -907,7 +907,7 @@ test.describe('Ctrl+S file name is the note title', () => {
   });
 });
 
-// ---------- 상태 표시줄 ----------
+// ---------- Status bar ----------
 
 test.describe('status bar', () => {
   test('starts at line 1, column 1 with 0 characters', async ({ page }) => {
@@ -931,7 +931,7 @@ test.describe('status bar', () => {
 
   test('moving the caret updates the position', async ({ page }) => {
     await page.keyboard.type('abc');
-    // Home 키는 자동화 환경에서 PM 선택에 반영되지 않는 일이 있어 편집기 명령으로 옮긴다 (copy.spec.ts 와 같은 이유)
+    // Under automation the Home key sometimes does not reach the PM selection, so move with an editor command (as in copy.spec.ts)
     await page.evaluate(() =>
       (
         window as unknown as {
@@ -996,7 +996,7 @@ test.describe('status bar', () => {
   });
 });
 
-// ---------- 독립 검토 반영 (Phase 4 B) ----------
+// ---------- Independent review feedback incorporated (Phase 4 B) ----------
 
 test.describe('review fixes', () => {
   test('switching tabs while typing a LaTeX command keeps the typed text and leaves no empty math', async ({ page }) => {
@@ -1014,7 +1014,7 @@ test.describe('review fixes', () => {
   });
 
   test('switching tabs right after typing only a backslash leaves no empty math node', async ({ page }) => {
-    // 수식 안 Esc 와 같이 친 글자(`\`)를 그대로 확정한다. latex 가 빈 수식 노드는 남지 않는다
+    // As with Esc inside math, the typed text (`\`) is confirmed as is. No math node with empty latex is left behind
     await page.keyboard.type('a ');
     await page.keyboard.press('Control+m');
     await expectMathMode(page);
@@ -1029,7 +1029,7 @@ test.describe('review fixes', () => {
     await page.keyboard.type('AAA');
     await waitSaved(page);
     const idA = await activeId(page);
-    // A 의 키만 쓰지 못하게 한다
+    // Make writes fail for A's key only
     await page.evaluate((id) => {
       const w = window as unknown as { __origSet: typeof Storage.prototype.setItem };
       w.__origSet = Storage.prototype.setItem;
@@ -1047,7 +1047,7 @@ test.describe('review fixes', () => {
     await page.evaluate(() => {
       Storage.prototype.setItem = (window as unknown as { __origSet: typeof Storage.prototype.setItem }).__origSet;
     });
-    // 다른 노트의 다음 저장이 성공하면 실패했던 A 도 다시 쓴다
+    // When the next save of another note succeeds, A, which had failed, is written again too
     await page.keyboard.type('D');
     await expect(saveCell(page)).toHaveText('자동 저장됨');
     const rawA = await page.evaluate((k) => localStorage.getItem(`simplelatex:note:${k}`), idA);
@@ -1118,13 +1118,13 @@ test.describe('review fixes', () => {
     await waitSaved(page);
     const backup = await page.evaluate(() => localStorage.getItem('simplelatex:note:bad:broken'));
     expect(backup).toContain('bogus');
-    // 백업은 노트로 세지 않는다
+    // The backup does not count as a note
     await reloadApp(page);
     await expect(tabs(page)).toHaveCount(1);
     await page.keyboard.press('Control+o');
     await expect(page.locator('.open-dialog .open-item')).toHaveCount(1);
     await page.keyboard.press('Escape');
-    // 다음 저장이 백업을 덮어쓰지 않는다
+    // The next save does not overwrite the backup
     await page.locator('#editor .ProseMirror').click();
     await page.keyboard.type('y');
     await waitSaved(page);
@@ -1329,7 +1329,7 @@ test.describe('review fixes', () => {
     await page.evaluate(() => {
       Storage.prototype.setItem = (window as unknown as { __origSet: typeof Storage.prototype.setItem }).__origSet;
     });
-    // A 에 머문 채로 창을 닫는 경로: 다시 시도할 때 빈 노트면 저장소의 옛 내용을 지운다
+    // Closing the window while still on A: on retry, if the note is empty, its old content is removed from storage
     await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
     await expect(saveCell(page)).toHaveText('자동 저장됨');
     expect(await page.evaluate((k) => localStorage.getItem(`simplelatex:note:${k}`), idA)).toBeNull();
@@ -1358,7 +1358,7 @@ test.describe('review fixes', () => {
     await expectTextMode(page);
     await page.waitForTimeout(100);
     await expect(first).toBeInViewport();
-    // 캐럿은 누른 첫 문단 안에 있어야 한다 (화면이 수식 쪽으로 튀어 다른 줄에 놓이지 않음)
+    // The caret must be inside the clicked first paragraph (the view does not jump to the math and put it on another line)
     const from = await page.evaluate(
       () => (window as unknown as { __simplelatex: { editor: { state: { selection: { from: number } } } } }).__simplelatex.editor.state.selection.from,
     );

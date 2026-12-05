@@ -1,35 +1,35 @@
-// MathLive 인라인 단축어 표 (PLAN.md 5장). DOM·MathLive를 import 하지 않는 순수 데이터 모듈.
+// MathLive inline shortcut table (docs/spec.md §5). A pure data module that does not import the DOM or MathLive.
 export type ShortcutValue = string | { value: string; after?: string };
 
-/** "앞이 글자가 아닐 때만" 문맥 조건. MathLive after 값 목록에서 letter 를 뺀 것 */
+/** Context condition "only when not preceded by a letter". The MathLive after value list without letter */
 export const AFTER_NOT_LETTER =
   'nothing+digit+function+frac+surd+binop+relop+operator+punct+array+openfence+closefence+space+text';
 
-/** 5장의 추가·변경 항목 (#? 는 입력 후 커서가 들어가는 빈칸) */
+/** Added and changed entries of docs/spec.md §5 (#? is the placeholder the cursor moves into after input) */
 export const CUSTOM_SHORTCUTS: Readonly<Record<string, ShortcutValue>> = {
-  // A. 구조
+  // A. Structure
   abs: '\\left|#?\\right|',
   norm: '\\left\\|#?\\right\\|',
   pmat: '\\begin{pmatrix}#?&#?\\\\#?&#?\\end{pmatrix}',
   bmat: '\\begin{bmatrix}#?&#?\\\\#?&#?\\end{bmatrix}',
 
-  // B. 함수 (표준에 없는 이름은 \operatorname)
+  // B. Functions (names not in standard LaTeX use \operatorname)
   arccot: '\\operatorname{arccot}',
   csch: '\\operatorname{csch}',
   arcsinh: '\\operatorname{arcsinh}',
   arcoth: '\\operatorname{arcoth}',
   arccoth: '\\operatorname{arccoth}',
-  log: '\\log', // 기본값은 \log_{#?}
-  sup: '\\sup', // 기본값은 \supset
+  log: '\\log', // The default is \log_{#?}
+  sup: '\\sup', // The default is \supset
   inf: '\\inf',
-  tr: { value: '\\operatorname{tr}', after: AFTER_NOT_LETTER }, // trace 충돌 방지
+  tr: { value: '\\operatorname{tr}', after: AFTER_NOT_LETTER }, // Avoids a clash with trace
   rank: '\\operatorname{rank}',
   dim: '\\dim',
   ker: '\\ker',
   sgn: '\\operatorname{sgn}',
 
-  // D. 미적분·벡터해석
-  int: { value: '\\int', after: AFTER_NOT_LETTER }, // 기본값은 \int_{#?}^{#?}. mint 충돌 방지
+  // D. Calculus and vector analysis
+  int: { value: '\\int', after: AFTER_NOT_LETTER }, // The default is \int_{#?}^{#?}. Avoids a clash with mint
   oint: '\\oint',
   iint: '\\iint',
   iiint: '\\iiint',
@@ -40,7 +40,7 @@ export const CUSTOM_SHORTCUTS: Readonly<Record<string, ShortcutValue>> = {
   curl: '\\nabla\\times',
   lap: '\\nabla^{2}',
 
-  // E. 물리 표기
+  // E. Physics notation
   vec: '\\vec{#?}',
   bf: '\\mathbf{#?}',
   hat: '\\hat{#?}',
@@ -58,7 +58,7 @@ export const CUSTOM_SHORTCUTS: Readonly<Record<string, ShortcutValue>> = {
   ell: '\\ell',
   rm: '\\mathrm{#?}',
 
-  // F. 관계·연산 기호
+  // F. Relations and operators
   '-+': '\\mp',
   approx: '\\approx',
   sim: '\\sim',
@@ -69,33 +69,33 @@ export const CUSTOM_SHORTCUTS: Readonly<Record<string, ShortcutValue>> = {
   para: '\\parallel',
   ang: '\\angle',
   therefore: '\\therefore',
-  // 기본값은 앞이 글자여도 \in 이 되어 pin 등과 충돌
+  // The default becomes \in even after a letter, clashing with pin and the like
   in: { value: '\\in', after: AFTER_NOT_LETTER },
 
-  // G. 단위: 내장 mm·cm·km·kg 처럼 숫자 바로 뒤에서만 (사용자 요청, Phase 1)
+  // G. Units: only right after a number, like the built-in mm, cm, km, kg (user request, Phase 1)
   rad: { value: '\\mathrm{rad}', after: 'nothing+digit+operator' },
 
-  // I. KaTeX에 없는 명령을 내는 내장 항목을 표준 명령으로 (Phase 1 실측)
-  "''": '^{\\prime\\prime}', // 기본값 ^{\doubleprime}
-  '∂': '\\partial', // 기본값 \differentialD
-  '∆': '\\Delta', // 기본값 \differentialD
-  '?=': '\\overset{?}{=}', // 기본값 \questeq
-  '//': '/', // 기본값 \slash
+  // I. Built-in entries that output commands KaTeX lacks are mapped to standard commands (measured in Phase 1)
+  "''": '^{\\prime\\prime}', // Default ^{\doubleprime}
+  '∂': '\\partial', // Default \differentialD
+  '∆': '\\Delta', // Default \differentialD
+  '?=': '\\overset{?}{=}', // Default \questeq
+  '//': '/', // Default \slash
 };
 
-/** 5장 H: 끄는 기본 단축어 */
+/** docs/spec.md §5 H: disabled built-in shortcuts */
 export const REMOVED_SHORTCUTS: readonly string[] = [
   'ch', 'sh', 'th', 'tg', 'ctg', 'cth', 'cotg', 'cosec', 'arctg',
   'ii', 'jj', 'ee',
   'vv', 'nn', 'uu', 'AA', 'EE', 'xx',
   'dx', 'dy', 'dt',
   'lb', 'mi', 'ft', 'inch',
-  // KaTeX에 없는 명령을 내고 쓸 일도 드물어 끈다 (Phase 1 실측)
+  // Disabled because they output commands KaTeX lacks and are rarely needed (measured in Phase 1)
   '>->>', // \twoheadrightarrowtail
   '::', // \Colon
 ];
 
-/** 기본표에서 REMOVED 를 빼고 CUSTOM 을 덮어쓴 새 객체. 입력은 바꾸지 않는다 */
+/** A new object: the default table minus REMOVED, with CUSTOM written over it. The input is not changed */
 export function buildShortcuts(
   defaults: Readonly<Record<string, ShortcutValue>>,
 ): Record<string, ShortcutValue> {

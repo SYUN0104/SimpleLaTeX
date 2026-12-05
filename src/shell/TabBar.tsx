@@ -12,17 +12,17 @@ import {
 } from '../state/workspace';
 
 /**
- * 탭 줄을 눌러도 편집기(수식 포함)의 포커스가 빠지지 않게 한다. 노트를 바꾸기 전에 편집 중인 수식을
- * 반영·정리하는 일은 전환이 한다. 이름 바꾸기 입력칸이 열려 있으면 먼저 닫아(확정) 둔다.
+ * Pressing the tab bar does not take the focus away from the editor (math included). Committing and cleaning up the math being
+ * edited before the note changes is done by the switch. If the rename box is open, it is closed (committed) first.
  */
 function keepFocus(e: React.MouseEvent): void {
-  if ((e.target as Element).closest('input')) return; // 입력칸 안 클릭은 그대로
+  if ((e.target as Element).closest('input')) return; // A click inside the input box is left alone
   e.preventDefault();
   const active = document.activeElement;
   if (active instanceof HTMLInputElement) active.blur();
 }
 
-/** 탭 제목 자리의 이름 바꾸기 입력칸. Enter·포커스 이동 → 확정, Esc → 취소. 끝나면 편집기로 포커스 */
+/** Rename box in place of the tab title. Enter or focus moving away → commit, Esc → cancel. Afterwards the focus goes to the editor */
 function RenameInput({ tab }: { tab: TabInfo }) {
   const ref = useRef<HTMLInputElement>(null);
   const done = useRef(false);
@@ -31,7 +31,7 @@ function RenameInput({ tab }: { tab: TabInfo }) {
     const input = ref.current;
     if (!input) return;
     input.focus();
-    // 전체 선택. 캐럿을 앞쪽에 두어 긴 제목의 앞부분이 보이게 한다
+    // Select all. The caret is put at the start so the beginning of a long title is visible
     input.setSelectionRange(0, input.value.length, 'backward');
   }, []);
 
@@ -58,8 +58,8 @@ function RenameInput({ tab }: { tab: TabInfo }) {
           finish(null, true);
         }
       }}
-      // 다른 곳을 눌러 나가면 확정. 포커스가 갈 곳이 없으면 편집기로.
-      // 창 전환으로 잃은 포커스면 확정하지 않는다 (돌아오면 입력칸에 그대로 포커스가 온다)
+      // Leaving by pressing somewhere else commits. If the focus has nowhere to go, it goes to the editor.
+      // Focus lost to a window switch does not commit (on return the focus comes back to the input box)
       onBlur={(e) => {
         if (document.hasFocus()) finish(e.currentTarget.value, e.relatedTarget === null);
       }}
@@ -69,18 +69,18 @@ function RenameInput({ tab }: { tab: TabInfo }) {
   );
 }
 
-/** 탭 줄: 앱 아이콘, 열린 노트 탭, 새 노트. 탭 전환은 클릭으로만 (4장 브라우저 제약). */
+/** Tab bar: app icon, tabs of open notes, "New note". Tabs switch only by click (browser constraints, docs/spec.md §4). */
 export function TabBar() {
   const { tabs, activeId, renamingId } = useWorkspace();
   const activeRef = useRef<HTMLDivElement>(null);
 
-  // 선택된 탭이 넘친 탭 줄 밖에 있으면 보이게 스크롤
+  // If the selected tab is outside an overflowing tab bar, scroll it into view
   useEffect(() => {
     activeRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }, [activeId, tabs.length]);
 
   return (
-    // 탭 줄 어디를 눌러도(빈 곳 포함) 편집기·수식의 포커스가 빠지지 않게 한다
+    // Pressing anywhere on the tab bar (empty spots included) does not take the focus away from the editor or math
     <div className="tabs" onMouseDown={keepFocus}>
       <div className="app-icon">
         <IconNotes size={15} />
@@ -95,7 +95,7 @@ export function TabBar() {
             data-note-id={tab.id}
             title={tab.title}
             onClick={() => {
-              // 이름 바꾸기 입력칸에서 시작한 드래그가 탭 위에서 끝나도 확정되지 않게
+              // So that a drag started in the rename box and ending over the tab does not commit the rename
               if (renamingId !== tab.id) activate(tab.id);
             }}
             onDoubleClick={(e) => {

@@ -6,7 +6,7 @@ import { warnInvalidMath } from '../serialize/validate';
 
 export type MathDisplay = 'inline' | 'block';
 
-/** 앱 시작 시 한 번 부른다. 폰트는 위의 fonts.css 를 Vite가 번들하고, 소리는 끈다. */
+/** Called once at app start. Vite bundles the fonts from fonts.css above; sounds are turned off. */
 export function initMathLive(): void {
   MathfieldElement.fontsDirectory = null;
   MathfieldElement.soundsDirectory = null;
@@ -21,11 +21,11 @@ function applyOptions(mf: MathfieldElement, display: MathDisplay): void {
   mf.popoverPolicy = 'off';
   mf.environmentPopoverPolicy = 'off';
   mf.inlineShortcuts = buildShortcuts(mf.inlineShortcuts);
-  // 기본 훅은 새 글자에 바로 앞 글자의 스타일을 물려준다 (\mathrm{d} 뒤 x 가 곧은 글씨가 됨).
-  // 끄고, 굵게·곧게는 styledPlaceholder.ts 가 bf·rm 빈칸에만 입힌다.
-  // (null 은 옵션 병합에서 함수가 아닌 값으로 바뀌어 "hook is not a function" 오류가 난다)
+  // The default hook gives a new character the style of the character right before it (x after \mathrm{d} becomes upright).
+  // It is turned off; styledPlaceholder.ts applies bold and upright only to bf and rm placeholders.
+  // (null turns into a non-function value when options are merged, causing a "hook is not a function" error)
   mf.onInsertStyle = () => ({});
-  // 수식 안 복사(Ctrl+C·잘라내기)의 text/plain. 문장 쪽 복사와 같은 모양으로 맞춘다
+  // text/plain for copying inside math (Ctrl+C, cut). Matches the format of copying on the text side
   mf.onExport = (_mf, latex) => {
     const body = normalizeLatex(latex);
     if (body === '') return '';
@@ -35,16 +35,16 @@ function applyOptions(mf: MathfieldElement, display: MathDisplay): void {
 }
 
 /**
- * 옵션은 마운트 뒤에만 쓸 수 있다 (전이면 "Mathfield not mounted").
- * 마운트 전이면 mount 이벤트를 기다린다.
- * DOM에서 떼었다 다시 붙으면 MathLive가 내부 필드를 새로 만들므로, 호출한 쪽이 mount 때마다 다시 부른다.
+ * Options can be set only after mount (before that: "Mathfield not mounted").
+ * If not yet mounted, waits for the mount event.
+ * When detached from the DOM and reattached, MathLive creates a new internal field, so the caller calls this again on every mount.
  */
 export function configureMathfield(mf: MathfieldElement, display: MathDisplay): Promise<void> {
   try {
     applyOptions(mf, display);
     return Promise.resolve();
   } catch {
-    // 아직 마운트 전
+    // Not mounted yet
   }
   return new Promise((resolve) => {
     mf.addEventListener(
@@ -59,9 +59,9 @@ export function configureMathfield(mf: MathfieldElement, display: MathDisplay): 
 }
 
 /**
- * mf.focus() 는 실제 포커스를 60ms 늦게 옮겨 그 사이 키 입력이 문장으로 샌다.
- * 내부 keyboard-sink 에 직접 포커스를 주면 즉시 옮겨진다 (내부 구조라 MathLive 버전 고정 전제).
- * where 를 주지 않으면 캐럿은 전에 있던 자리에 둔다.
+ * mf.focus() moves the real focus 60ms late, and key input in between leaks into the text.
+ * Focusing the internal keyboard-sink directly moves it at once (internal structure, so this assumes the pinned MathLive version).
+ * Without where, the caret stays where it was before.
  */
 export function focusMathfield(mf: MathfieldElement, where?: 'start' | 'end'): void {
   const sink = mf.shadowRoot?.querySelector<HTMLElement>('[part=keyboard-sink]');

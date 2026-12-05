@@ -10,7 +10,7 @@ const icons: Partial<Record<CommandId, ComponentType<{ size?: number }>>> = {
   'app.settings': IconSettings,
 };
 
-/** 눌러도 편집기의 포커스·선택이 빠지지 않게 한다 (수식 편집 중에도 유지) */
+/** Keeps the editor's focus and selection when pressed (also kept while math is being edited) */
 const keepFocus = (e: React.MouseEvent): void => e.preventDefault();
 
 function IconButton({ id, onRun }: { id: CommandId; onRun: (id: CommandId) => void }) {
@@ -28,7 +28,7 @@ function IconButton({ id, onRun }: { id: CommandId; onRun: (id: CommandId) => vo
   );
 }
 
-/** 메뉴 줄: 메뉴 3개 + 가운데·오른쪽 아이콘. 항목·아이콘은 commands.ts 의 run 을 부른다. */
+/** Menu bar: 3 menus + center and right icons. Items and icons call the run of commands.ts. */
 export function MenuBar() {
   const [open, setOpen] = useState<number | null>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -40,7 +40,7 @@ export function MenuBar() {
     };
     const onKey = (e: KeyboardEvent): void => {
       if (e.key !== 'Escape') return;
-      e.stopPropagation(); // 메뉴만 닫고, 수식 편집 중이면 수식에서 나가지 않게 한다
+      e.stopPropagation(); // Only closes the menu; if math is being edited, it does not exit the math
       setOpen(null);
     };
     window.addEventListener('mousedown', onDown, true);
@@ -57,7 +57,7 @@ export function MenuBar() {
   };
 
   return (
-    // 메뉴 줄 빈 곳을 눌러도 편집기·수식의 포커스가 빠지지 않게 한다
+    // Pressing an empty spot of the menu bar does not take the focus away from the editor or math
     <div className="bar" ref={barRef} onMouseDown={keepFocus}>
       {menus.map((m, i) => (
         <div

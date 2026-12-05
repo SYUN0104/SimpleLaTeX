@@ -1,4 +1,4 @@
-// 노트·탭·자동 저장·배율·테마·상태 표시줄을 묶는 앱 상태 (PLAN 3.5–3.8). React 는 useWorkspace() 로 읽는다.
+// App state that ties together notes, tabs, autosave, zoom, theme and the status bar (docs/spec.md §3.5–§3.8). React reads it through useWorkspace().
 import { useSyncExternalStore } from 'react';
 import type { Editor } from '@tiptap/core';
 import type { Node as PMNode } from '@tiptap/pm/model';
@@ -46,7 +46,7 @@ export interface TabInfo {
 export interface WorkspaceView {
   readonly tabs: readonly TabInfo[];
   readonly activeId: string;
-  /** 제목을 고치는 중인 탭 */
+  /** Tab whose title is being edited */
   readonly renamingId: string | null;
   readonly openDialog: boolean;
   readonly settingsOpen: boolean;
@@ -65,7 +65,7 @@ export interface NoteListItem {
 
 const SAVE_DELAY = 500;
 
-/** 알고 있는 노트 전부 (저장된 것 + 아직 저장하지 않은 새 노트) */
+/** Every known note (stored ones + new notes not saved yet) */
 const notes = new Map<string, Note>();
 let openIds: string[] = [];
 let activeId = '';
@@ -79,11 +79,11 @@ let shortcutPanelOpen = defaultSession.shortcutPanelOpen;
 let statusBarVisible = defaultSession.statusBarVisible;
 let loaded = false;
 let lastSession = '';
-/** 마지막 저장이 실패한 노트. 다른 저장이 성공하거나 즉시 저장할 때, 탭을 닫기 전에 다시 시도한다 */
+/** Notes whose last save failed. Retried when another save succeeds, on an immediate save, and before their tab is closed */
 const failedIds = new Set<string>();
-/** 세션을 마지막으로 쓰지 못했으면 true (다음 변경 때 다시 쓴다) */
+/** true if the last session write failed (it is written again on the next change) */
 let sessionFailed = false;
-/** 편집기가 스키마로 읽지 못해 빈 문서로 연 노트. 저장소의 원본을 덮어쓰기 전에 백업한다 */
+/** Notes the editor could not read with the schema and opened as an empty document. The original in storage is backed up before it is overwritten */
 const unreadable = new Set<string>();
 
 let view: WorkspaceView = buildView();
@@ -104,13 +104,13 @@ function buildView(): WorkspaceView {
   };
 }
 
-/** 저장 상태: 예약된 저장이 있으면 저장 중, 실패가 남아 있으면(노트·세션) 저장 실패 */
+/** Save state: "Saving…" if a save is scheduled, "Save failed" if a failure remains (note or session) */
 function saveState(): SaveState {
   if (pending) return 'saving';
   return failedIds.size > 0 || sessionFailed ? 'failed' : 'saved';
 }
 
-/** 상태가 바뀌었다: 세션을 저장하고 화면에 알린다 */
+/** The state changed: saves the session and notifies the UI */
 function emit(): void {
   const s = serializeSession({ openTabIds: openIds, activeTabId: activeId, zoom, theme, shortcutPanelOpen, statusBarVisible });
   if (s !== lastSession) {
@@ -147,22 +147,22 @@ function createNote(): Note {
   return note;
 }
 
-/** 저장소에서 노트와 세션을 읽는다 (한 번만. 첫 화면을 그리기 전에 main.tsx 가 부른다) */
+/** Reads notes and the session from storage (only once; main.tsx calls it before the first screen is drawn) */
 export function ensureLoaded(): void {
   if (loaded) return;
   loaded = true;
   const { notes: stored, broken, brokenIds } = loadStoredNotes();
   for (const n of stored) notes.set(n.id, n);
-  // 읽지 못한 노트는 같은 id 로 덮어쓰기 전에(백업 가져오기) 원본을 백업하게 표시해 둔다
+  // Notes that could not be read are marked so their originals are backed up before being overwritten under the same id (backup import)
   for (const id of brokenIds) unreadable.add(id);
   const session = readSession() ?? defaultSession;
   zoom = session.zoom;
   theme = session.theme;
   shortcutPanelOpen = session.shortcutPanelOpen;
   statusBarVisible = session.statusBarVisible;
-  // 저장소에 없는 노트 id 는 건너뛴다
+  // Note ids that are not in storage are skipped
   openIds = session.openTabIds.filter((id) => notes.has(id));
-  // 열려 있지 않은 빈 노트는 정리한다
+  // Empty notes that are not open are cleaned up
   for (const n of stored) {
     if (isDisposable(n) && !openIds.includes(n.id)) {
       removeStoredNote(n.id);
@@ -176,9 +176,9 @@ export function ensureLoaded(): void {
   emit();
 }
 
-// ---------- 자동 저장 ----------
+// ---------- Autosave ----------
 
-/** 예약된 저장. 예약할 때 노트 id 를 잡아 두어 늦은 저장이 다른 노트에 쓰이지 않게 한다 */
+/** The scheduled save. The note id is captured when it is scheduled, so a late save is not written to another note */
 let pending: { id: string; timer: ReturnType<typeof setTimeout> } | null = null;
 
 function scheduleSave(id: string): void {
@@ -189,7 +189,7 @@ function scheduleSave(id: string): void {
   if (!wasPending) emit();
 }
 
-/** 예약된 저장이 있으면 바로 저장한다. 없어도 실패가 남은 노트는 다시 시도한다 */
+/** Saves right away if a save is scheduled. Even without one, notes with a remaining failure are retried */
 export function flushSave(): void {
   if (!pending) {
     if (failedIds.size > 0) {
@@ -204,7 +204,7 @@ export function flushSave(): void {
   persist(id);
 }
 
-/** 예약된 저장을 버린다 (지운 노트) */
+/** Discards the scheduled save (for a deleted note) */
 function cancelSave(id: string): void {
   if (pending?.id !== id) return;
   clearTimeout(pending.timer);
@@ -212,7 +212,10 @@ function cancelSave(id: string): void {
   emit();
 }
 
-/** 노트를 저장소에 쓰고 실패 목록을 고친다. 읽지 못했던 노트면 원본을 먼저 백업하고, 백업을 못 하면 덮어쓰지 않는다 */
+/**
+ * Writes the note to storage and updates the failure list.
+ * For a note that could not be read, the original is backed up first; if that backup fails, nothing is overwritten
+ */
 function write(note: Note): boolean {
   let ok = !unreadable.has(note.id) || backupStoredNote(note.id);
   if (ok) {
@@ -224,7 +227,7 @@ function write(note: Note): boolean {
   return ok;
 }
 
-/** 저장에 실패했던 노트를 다시 쓴다 (수정 시각은 그대로) */
+/** Rewrites the notes whose save failed (the modified time stays the same) */
 function retryFailed(): void {
   for (const id of [...failedIds]) {
     const note = notes.get(id);
@@ -234,8 +237,9 @@ function retryFailed(): void {
     }
     const doc = liveDoc(id);
     if (doc) note.doc = doc;
-    // 비어서 저장소에 남기지 않을 노트는 다시 쓰지 않고, 저장소에 남은 옛 내용도 지운다 (새로고침 때 지운 내용이 되살아나지 않게).
-    // 읽지 못한 노트의 원본은 백업 전일 수 있어 남긴다
+    // A note that is empty and not to be kept in storage is not rewritten, and its old content left in storage is deleted
+    // (so deleted content does not come back on reload).
+    // The original of a note that could not be read is kept, because it may not be backed up yet
     if (isDisposable(note)) {
       if (!unreadable.has(id)) removeStoredNote(id);
       failedIds.delete(id);
@@ -243,28 +247,28 @@ function retryFailed(): void {
   }
 }
 
-/** 노트를 저장소에 쓴다. 문서는 편집기(또는 보관한 state)에서 그 id 의 것을 읽는다. 성공하면 실패했던 노트도 다시 시도 */
+/** Writes the note to storage. The document for that id is read from the editor (or its kept state). On success, failed notes are retried too */
 function persist(id: string): void {
   const note = notes.get(id);
   if (!note) return;
   const doc = liveDoc(id);
   if (doc) note.doc = doc;
   if (!note.titleEdited) note.title = titleFromDoc(note.doc);
-  // 수정 시각은 앞으로만 간다. 시계가 빠른 PC의 백업을 가져온 노트도 여기서 고치면 그 파일보다 최근이 된다
+  // The modified time only moves forward. A note imported from the backup of a PC with a fast clock also becomes newer than that file once edited here
   note.updatedAt = Math.max(Date.now(), note.updatedAt + 1);
   if (write(note)) retryFailed();
   emit();
 }
 
-/** 창을 닫거나 숨길 때: 반영 안 된 수식 입력을 반영하고 바로 저장 */
+/** When the window is closed or hidden: commits math input that is not committed yet and saves right away */
 function flushNow(): void {
   commitFocusedMath();
   flushSave();
 }
 
-// ---------- 편집기 연결 ----------
+// ---------- Editor connection ----------
 
-/** 편집기 문서의 자동 제목 (앞에서부터 필요한 블록만 JSON 으로 바꾼다) */
+/** Auto title of the editor document (converts only the needed blocks to JSON, from the start) */
 function editorTitle(doc: PMNode): string {
   function* blocks(): Generator<JSONNode> {
     for (let i = 0; i < doc.childCount; i++) yield doc.child(i).toJSON() as JSONNode;
@@ -289,7 +293,7 @@ function onDocChanged(): void {
 let countedDoc: PMNode | null = null;
 let counted = 0;
 
-/** 상태 표시줄 줄·열·글자 수. 수식 편집 중이면 그 수식의 위치 */
+/** Line, column and character count in the status bar. While math is being edited, the position of that math */
 function refreshCursor(): void {
   const ed = getEditor();
   if (!ed) return;
@@ -303,7 +307,7 @@ function refreshCursor(): void {
   setCursor(line, col, counted);
 }
 
-/** Editor.tsx 가 편집기를 만든 뒤 부른다. 선택된 노트를 열고, 해제 함수를 돌려준다 */
+/** Editor.tsx calls this after creating the editor. Opens the selected note and returns a function that detaches the editor */
 export function attachEditor(ed: Editor): () => void {
   ensureLoaded();
   attachToSwitch(ed);
@@ -312,7 +316,7 @@ export function attachEditor(ed: Editor): () => void {
   const onVisibility = (): void => {
     if (document.visibilityState === 'hidden') flushNow();
   };
-  // 창을 닫을 때는 `\` 로 치던 LaTeX 명령도 확정해서 저장한다 (숨길 때는 돌아와 이어 칠 수 있게 그대로 둔다)
+  // When the window closes, a LaTeX command being typed after `\` is also completed and saved (when hidden, it is left as is so typing can continue on return)
   const onPageHide = (): void => {
     completeFocusedLatex();
     flushNow();
@@ -343,18 +347,18 @@ function openInEditor(id: string): void {
   refreshCursor();
 }
 
-/** 편집기에 포커스를 준다. 이미 편집기(수식 포함) 안에 있으면 그대로 둔다 */
+/** Gives the focus to the editor. Leaves it alone if it is already inside the editor (math included) */
 export function focusEditor(): void {
   const ed = getEditor();
   if (!ed || ed.view.dom.contains(document.activeElement)) return;
   ed.view.focus();
 }
 
-// ---------- 노트와 탭 ----------
+// ---------- Notes and tabs ----------
 
 /**
- * 선택된 노트에서 나갈 준비: 편집 중인 수식은 반영·정리하고 나오고(빈 수식은 지움), 대기 중인 저장을 바로 하고,
- * 내용이 없고 제목을 바꾸지 않은 노트는 저장소에서 지운다.
+ * Prepares to leave the selected note: commits, cleans up and exits the math being edited (empty math is deleted), runs the pending save right away,
+ * and deletes the note from storage if it has no content and its title was not changed.
  */
 function leaveActive(): void {
   leaveFocusedMath();
@@ -363,14 +367,14 @@ function leaveActive(): void {
   if (note && isDisposable(note)) removeStoredNote(note.id);
 }
 
-/** leaveActive 뒤에 부른다: id 를 선택하고 편집기에 연다 */
+/** Called after leaveActive: selects id and opens it in the editor */
 function enter(id: string): void {
   activeId = id;
   openInEditor(id);
   emit();
 }
 
-/** 탭을 선택한다 */
+/** Selects a tab */
 export function activate(id: string): void {
   if (!openIds.includes(id)) return;
   if (id === activeId) {
@@ -381,12 +385,12 @@ export function activate(id: string): void {
   enter(id);
 }
 
-/** 현재 탭 바로 오른쪽에 탭을 넣는다 */
+/** Inserts a tab immediately to the right of the current tab */
 function insertTab(id: string): void {
   openIds.splice(openIds.indexOf(activeId) + 1, 0, id);
 }
 
-/** 새 노트: 현재 탭 오른쪽에 `제목 없음` 탭을 열고 선택 */
+/** New note: opens an "Untitled" tab to the right of the current tab and selects it */
 export function newNote(): void {
   leaveActive();
   const note = createNote();
@@ -395,8 +399,8 @@ export function newNote(): void {
 }
 
 /**
- * 탭에서 빠진 노트: state 를 버리고, 빈 노트면 메모리에서도 지운다.
- * 저장에 실패한 노트면 state 를 버리기 전에 다시 쓴다 (그래도 실패하면 내용은 메모리의 note.doc 에 남고 계속 다시 시도).
+ * A note removed from the tabs: its state is discarded, and an empty note is also deleted from memory.
+ * If its save had failed, it is rewritten before the state is discarded (if that fails too, the content stays in note.doc in memory and retries continue).
  */
 function dropClosed(id: string): void {
   if (failedIds.has(id)) retryFailed();
@@ -410,7 +414,7 @@ function dropClosed(id: string): void {
   }
 }
 
-/** 탭을 빼고, 선택된 탭이었으면 오른쪽(없으면 왼쪽) 탭을, 하나도 없으면 새 빈 노트를 연다 */
+/** Removes a tab. If it was the selected tab, opens the tab to its right (or to its left if there is none), or a new empty note if no tab is left */
 function removeTab(id: string): void {
   const idx = openIds.indexOf(id);
   if (idx < 0) return;
@@ -426,18 +430,18 @@ function removeTab(id: string): void {
       enter(note.id);
     }
   }
-  // 전환이 끝난 뒤에 버린다 (전환할 때 보관한 닫힌 노트의 state 까지)
+  // Discarded after the switch is done (including the closed note's state that the switch kept)
   dropClosed(id);
   emit();
 }
 
-/** 탭 ✕: 탭만 닫는다 (노트는 남음) */
+/** Tab ✕: closes only the tab (the note stays) */
 export function closeTab(id: string): void {
   if (id === activeId) leaveActive();
   removeTab(id);
 }
 
-/** 노트 열기 목록: 저장된 노트를 최근 수정 순으로 (빈 노트 제외) */
+/** List for the open-note dialog: saved notes, most recently edited first (empty notes excluded) */
 export function listNotes(): NoteListItem[] {
   return [...notes.values()]
     .filter((n) => !isDisposable(n))
@@ -447,7 +451,7 @@ export function listNotes(): NoteListItem[] {
 
 export function setOpenDialog(open: boolean): void {
   if (open === openDialog) return;
-  // 목록에 지금 노트의 최신 제목·시각이 나오게 먼저 저장한다 (편집 중인 수식 값까지)
+  // Save first so the list shows the current note's latest title and time (including the value of the math being edited)
   if (open) {
     flushNow();
     settingsOpen = false;
@@ -456,7 +460,7 @@ export function setOpenDialog(open: boolean): void {
   emit();
 }
 
-/** 노트 열기 목록에서 고른 노트: 열려 있으면 그 탭으로, 아니면 현재 탭 오른쪽에 연다 */
+/** Note picked in the open-note dialog: switches to its tab if it is open, otherwise opens it to the right of the current tab */
 export function openNote(id: string): void {
   setOpenDialog(false);
   if (!notes.has(id)) return;
@@ -469,7 +473,7 @@ export function openNote(id: string): void {
   enter(id);
 }
 
-/** 파일 → 노트 삭제: 확인 뒤 저장소에서 지우고 탭을 닫는다 */
+/** "File → Delete note": after confirmation, deletes the note from storage and closes its tab */
 export function deleteActiveNote(): void {
   const id = activeId;
   const note = notes.get(id);
@@ -492,7 +496,7 @@ export function activeTitle(): string {
   return notes.get(activeId)?.title ?? UNTITLED;
 }
 
-// ---------- 이름 바꾸기 ----------
+// ---------- Rename ----------
 
 export function startRename(id: string = activeId): void {
   if (id !== activeId || renamingId === id) return;
@@ -501,7 +505,7 @@ export function startRename(id: string = activeId): void {
 }
 
 /**
- * 이름 바꾸기 끝. value 가 null 이거나 (공백 정리 뒤) 지금 제목과 같으면 취소, 빈 문자열이면 자동 제목으로 돌아간다.
+ * Ends a rename. Cancels if value is null or equals the current title (after whitespace cleanup); an empty string returns to the auto title.
  */
 export function finishRename(id: string, value: string | null): void {
   if (renamingId !== id) return;
@@ -523,7 +527,7 @@ export function finishRename(id: string, value: string | null): void {
   else persist(id);
 }
 
-// ---------- 보기 ----------
+// ---------- View ----------
 
 export function zoomBy(dir: ZoomDir): void {
   const next = nextZoom(zoom, dir);
@@ -555,14 +559,14 @@ export function setTheme(next: Theme): void {
   emit();
 }
 
-// ---------- 백업 (PLAN 2.6) ----------
+// ---------- Backup (docs/spec.md §2.6) ----------
 
 /**
- * 모든 노트 내보내기 파일 내용: 편집 중인 수식·예약된 저장을 먼저 반영하고, 저장소의 노트 전부(빈 노트 제외)와
- * 원본 백업(`:broken`)을 담는다. 저장에 실패해 저장소에 옛 내용이 남은 노트는 메모리의 지금 내용을 담는다.
+ * Content of the "Export all notes…" file: first commits the math being edited and the scheduled save, then includes every note in storage (empty notes excluded)
+ * and the original backups (`:broken`). For a note whose save failed and left old content in storage, its current content in memory is included.
  */
 export function backupText(now: number): string {
-  completeFocusedLatex(); // `\` 로 치던 명령도 확정해 담는다
+  completeFocusedLatex(); // A command being typed after `\` is also completed and included
   flushNow();
   const stored = loadStoredNotes();
   const byId = new Map(stored.notes.map((n) => [n.id, n]));
@@ -571,7 +575,7 @@ export function backupText(now: number): string {
     if (note) byId.set(id, note);
   }
   const list = [...byId.values()].filter((n) => !isDisposable(n)).sort((a, b) => b.updatedAt - a.updatedAt);
-  // 원본 백업이 아직 없는 읽지 못한 노트는 저장소의 원본을 그대로 담는다
+  // For an unreadable note with no original backup yet, the original in storage is included as is
   const broken = loadNoteBackups();
   for (const id of stored.brokenIds) {
     const raw = readStoredNote(id);
@@ -581,12 +585,12 @@ export function backupText(now: number): string {
 }
 
 /**
- * 백업 가져오기: 없는 노트는 추가, 같은 노트가 있으면 더 최근에 고친 쪽을 남긴다(확인 창을 거친다). 탭은 새로 열지 않는다.
- * 열려 있는 노트가 바뀌면 보관한 편집 상태(실행 취소 기록 포함)를 버리고, 지금 탭이면 새 내용으로 다시 연다.
- * 원본 백업(`broken`)은 같은 키가 없을 때만 되살린다.
+ * Backup import: missing notes are added; where the same note exists, the more recently edited copy is kept (after a confirm dialog). No new tabs are opened.
+ * If an open note changes, its kept editing state (undo history included) is discarded, and if it is the current tab, it is reopened with the new content.
+ * Original backups (`broken`) are restored only when the same key does not exist.
  */
 export function importBackup(raw: string): void {
-  // 편집 중인 수식·예약된 저장을 먼저 반영해 비교할 수정 시각을 최신으로 맞춘다
+  // First commit the math being edited and the scheduled save, so the modified times to compare are up to date
   flushNow();
   const backup = parseBackup(raw);
   if (!backup) {
@@ -596,7 +600,7 @@ export function importBackup(raw: string): void {
   }
   const incoming = mergeBackup(notes, backup.notes);
   if (incoming.length === 0) {
-    restoreBackups(backup.broken); // 노트는 그대로여도 이 PC에 없는 원본 백업은 남긴다 (덮어쓰지 않으므로 확인 없이)
+    restoreBackups(backup.broken); // Even if the notes stay the same, original backups missing on this PC are kept (without confirmation, since nothing is overwritten)
     showNotice('가져올 새 노트가 없습니다');
     focusEditor();
     return;
@@ -606,20 +610,21 @@ export function importBackup(raw: string): void {
     return;
   }
   const ids = new Set(incoming.map((n) => n.id));
-  // 바뀔 노트의 이름 바꾸기는 취소한다 (남은 입력칸 값이 가져온 제목을 덮지 않게)
+  // A rename of a note that is about to be replaced is canceled (so the leftover input box value does not overwrite the imported title)
   if (renamingId !== null && ids.has(renamingId)) renamingId = null;
   const replaceActive = ids.has(activeId);
   if (replaceActive) {
-    // 덮어쓸 노트의 수식에서 먼저 나오고(반영·정리), 그 때문에 예약된 저장은 버린다 (옛 내용이 새 내용을 다시 덮지 않게)
+    // First exit the math of the note to be overwritten (commit and clean up), then discard the save this schedules
+    // (so the old content does not overwrite the new content again)
     leaveFocusedMath();
     cancelSave(activeId);
   }
-  flushSave(); // 다른 노트의 예약된 저장은 그대로 한다
+  flushSave(); // A scheduled save of another note still runs
   let failed = 0;
   for (const n of incoming) {
     const note: Note = { ...n };
     notes.set(note.id, note);
-    if (!write(note)) failed++; // 실패하면 failedIds 에 남아 다음 저장 때 다시 시도한다
+    if (!write(note)) failed++; // On failure the note stays in failedIds and is retried on the next save
     if (openIds.includes(note.id) && !replaceNote(note.id, note.doc)) unreadable.add(note.id);
   }
   restoreBackups(backup.broken);
@@ -635,18 +640,18 @@ export function importBackup(raw: string): void {
 }
 
 /**
- * 백업 파일의 원본 백업(`broken`)을 같은 키가 없을 때만 되살린다. 노트가 없는 id 도 남긴다
- * (원본만 남은 노트를 새 프로필로 옮길 때 잃지 않게. 다음 내보내기에도 담긴다)
+ * Restores the backup file's original backups (`broken`) only when the same key does not exist. Ids without a note are kept too
+ * (so a note that survives only as an original is not lost when moving to a new profile; it is also included in the next export)
  */
 function restoreBackups(broken: Readonly<Record<string, string>>): void {
   for (const [id, text] of Object.entries(broken)) {
-    // 이 PC의 읽지 못한 노트 원본이 하나뿐인 백업 칸을 먼저 차지한다 (파일의 원본이 그 자리를 빼앗지 않게)
+    // The original of an unreadable note on this PC takes the single backup slot first (so the original from the file cannot take its place)
     if (unreadable.has(id)) backupStoredNote(id);
     restoreNoteBackup(id, text);
   }
 }
 
-/** 개발 모드에서 테스트가 노트 상태를 읽는 용도 (읽기 전용) */
+/** Lets tests read the note state in development mode (read-only) */
 export const devNotes = {
   list: (): NoteListItem[] => listNotes(),
   activeId: (): string => activeId,

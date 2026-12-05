@@ -5,8 +5,9 @@ dist
 test-results
 playwright-report
 *.tsbuildinfo
-# 개발용 문서·설정 (로컬에만 둔다)
+# Local development docs and settings (tracked by the separate .devdocs.git repository)
+.devdocs.git/
 PLAN.md
-CLAUDE.md
+CLAUDE.local.md
 .claude/
 design/

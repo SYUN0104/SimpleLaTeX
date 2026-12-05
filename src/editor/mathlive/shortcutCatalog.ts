@@ -1,12 +1,12 @@
-// 단축키 일람 패널의 수식 입력 목록 (PLAN.md 5장 A–G). DOM·MathLive 를 import 하지 않는 순수 데이터.
-// 5장 H(끈 것)와 I(보정 항목)는 사용자가 치는 단축어가 아니므로 담지 않는다.
+// Math input list of the shortcut panel (docs/spec.md §5 A–G). Pure data that does not import the DOM or MathLive.
+// docs/spec.md §5 H (disabled) and I (compatibility fixes) are not inline shortcuts the user types, so they are not included.
 
 export interface CatalogEntry {
-  /** 소분류 (패널의 분류 제목) */
+  /** Subgroup (group heading in the panel) */
   readonly group: string;
-  /** 짧은 한글 이름. 이름이 의미 없는 것(그리스 문자)은 기호 */
+  /** Short Korean name. Where a name adds nothing (Greek letters), the symbol */
   readonly label: string;
-  /** 치는 입력. 여러 개면 한 행에 함께 보인다 */
+  /** Typed input. Several are shown together in one row */
   readonly triggers: readonly string[];
 }
 
@@ -31,7 +31,7 @@ const R = '관계·연산 기호';
 const U = '단위';
 
 export const shortcutCatalog: readonly CatalogEntry[] = [
-  // A. 구조
+  // A. Structure
   e(S, '분수', '/'),
   e(S, '위·아래 첨자', '^', '_'),
   e(S, '제곱근', 'sqrt'),
@@ -43,7 +43,7 @@ export const shortcutCatalog: readonly CatalogEntry[] = [
   e(S, '둥근괄호 행렬', 'pmat'),
   e(S, '대괄호 행렬', 'bmat'),
 
-  // B. 함수
+  // B. Functions
   e(F, '삼각', 'sin', 'cos', 'tan', 'cot', 'sec', 'csc'),
   e(F, '역삼각', 'arcsin', 'arccos', 'arctan', 'arcsec', 'arccsc', 'arccot'),
   e(F, '쌍곡선', 'sinh', 'cosh', 'tanh', 'coth', 'sech', 'csch'),
@@ -59,7 +59,7 @@ export const shortcutCatalog: readonly CatalogEntry[] = [
   e(F, '오차 함수', 'erf', 'erfc'),
   e(F, '부호 함수', 'sgn'),
 
-  // C. 그리스 문자
+  // C. Greek letters
   e(G, 'α', 'alpha'),
   e(G, 'β', 'beta'),
   e(G, 'γ', 'gamma'),
@@ -97,7 +97,7 @@ export const shortcutCatalog: readonly CatalogEntry[] = [
   e(G, 'ϑ', 'vartheta'),
   e(G, 'ϕ', 'varphi'),
 
-  // D. 미적분·벡터해석
+  // D. Calculus and vector analysis
   e(C, '합', 'sum'),
   e(C, '곱', 'prod'),
   e(C, '부정적분', 'int'),
@@ -112,7 +112,7 @@ export const shortcutCatalog: readonly CatalogEntry[] = [
   e(C, '라플라시안', 'lap'),
   e(C, '무한대', 'infty', 'oo'),
 
-  // E. 물리 표기
+  // E. Physics notation
   e(P, '벡터', 'vec'),
   e(P, '굵은 벡터', 'bf'),
   e(P, '단위벡터', 'hat'),
@@ -130,7 +130,7 @@ export const shortcutCatalog: readonly CatalogEntry[] = [
   e(P, 'ℓ', 'ell'),
   e(P, '곧은 글씨', 'rm'),
 
-  // F. 관계·연산 기호
+  // F. Relations and operators
   e(R, '곱셈 점·×', '*', 'times'),
   e(R, '±', '+-'),
   e(R, '∓', '-+'),
@@ -146,6 +146,6 @@ export const shortcutCatalog: readonly CatalogEntry[] = [
   e(R, '∈ ∀ ∃', 'in', 'forall', 'exists'),
   e(R, '수 집합', 'NN', 'ZZ', 'QQ', 'RR', 'CC'),
 
-  // G. 단위 (숫자 바로 뒤에서)
+  // G. Units (right after a number)
   e(U, '숫자 바로 뒤', 'mm', 'cm', 'km', 'kg', 'rad'),
 ];

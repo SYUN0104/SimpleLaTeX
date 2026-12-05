@@ -1,8 +1,8 @@
-// 문서(Tiptap/ProseMirror JSON) → 복사·내보내기용 LaTeX 문자열 (PLAN.md 3.4).
-// DOM·MathLive·Tiptap 를 import 하지 않는 순수 함수 모듈.
+// Document (Tiptap/ProseMirror JSON) → LaTeX string for copy and export (docs/spec.md §3.4).
+// A pure function module that does not import the DOM, MathLive or Tiptap.
 import { normalizeLatex } from './normalize';
 
-/** Tiptap/ProseMirror JSON (editor.getJSON(), Fragment.toJSON() 항목) */
+/** Tiptap/ProseMirror JSON (editor.getJSON(), Fragment.toJSON() items) */
 export type JSONNode = {
   type: string;
   text?: string;
@@ -10,18 +10,18 @@ export type JSONNode = {
   content?: JSONNode[];
 };
 
-/** 출력에 들어간 수식 하나 (경고 판정용). display 는 블록 수식 */
+/** One formula included in the output (for the warning check). display means block math */
 export type MathItem = { latex: string; display: boolean };
 
-/** 정규화한 수식 latex. 비면 null (출력하지 않는다) */
+/** Normalized math latex. null if empty (not output) */
 function mathOf(node: JSONNode): string | null {
   const latex = normalizeLatex(node.attrs?.latex ?? '');
   return latex === '' ? null : latex;
 }
 
-/** 인라인 노드 배열 → 한 줄 */
+/** Array of inline nodes → one line */
 function inlinesToLine(nodes: JSONNode[], math: MathItem[]): string {
-  // 연속한 텍스트는 합치고, 빈 수식은 버려 조각 목록을 만든다
+  // Builds a list of pieces, merging consecutive text and dropping empty math
   const pieces: { math: boolean; s: string }[] = [];
   for (const node of nodes) {
     if (node.type === 'text') {
@@ -39,21 +39,21 @@ function inlinesToLine(nodes: JSONNode[], math: MathItem[]): string {
   let line = '';
   pieces.forEach((p, idx) => {
     if (p.math) {
-      // `$a$$b$` 는 `$$` 로 읽히므로 수식 사이에 공백을 둔다
+      // `$a$$b$` would be read as `$$`, so a space goes between formulas
       if (pieces[idx - 1]?.math) line += ' ';
       line += `$${p.s}$`;
       return;
     }
-    // `$` 는 `\$` 로. 그 `$` 를 가리게 될 `\` (`$` 앞, 또는 뒤따르는 수식의 여는 `$` 앞)는 `\\` 로
+    // `$` becomes `\$`. A `\` that would hide such a `$` (before a `$`, or before the opening `$` of the following math) becomes `\\`
     const before$ = pieces[idx + 1]?.math === true;
-    // (연속한 `\` 는 짝수로 유지해야 하므로 통째로 두 배로 한다)
+    // (A run of `\` must stay even, so the whole run is doubled)
     const escaped = p.s.replace(/(\\+)(?=\$)/g, '$1$1').replace(/\$/g, '\\$');
     line += before$ ? escaped.replace(/(\\+)$/, '$1$1') : escaped;
   });
   return line;
 }
 
-/** 블록·인라인이 섞일 수 있는 노드 배열 → 블록 문자열 목록. 연속한 인라인은 한 문단으로 본다 */
+/** Array of nodes that may mix blocks and inlines → list of block strings. Consecutive inlines count as one paragraph */
 function render(nodes: JSONNode[], math: MathItem[]): string[] {
   const blocks: string[] = [];
   let inlines: JSONNode[] = [];
@@ -77,30 +77,30 @@ function render(nodes: JSONNode[], math: MathItem[]): string[] {
         blocks.push(`$$${latex}$$`);
       }
     }
-    // 모르는 노드는 무시
+    // Unknown nodes are ignored
   }
   flush();
   return blocks;
 }
 
-/** 문서 전체 (type 'doc') */
+/** The whole document (type 'doc') */
 export function docToLatex(doc: JSONNode): string {
   return render(doc.content ?? [], []).join('\n\n');
 }
 
-/** 선택 영역의 내용 (Slice.content.toJSON()). 최상위가 블록 노드 배열이거나, 인라인 노드 배열일 수 있다 */
+/** Content of the selection (Slice.content.toJSON()). The top level may be an array of block nodes or of inline nodes */
 export function fragmentToLatex(nodes: JSONNode[]): string {
   return render(nodes, []).join('\n\n');
 }
 
-/** 출력에 들어간 수식(정규화 후)과 블록 여부. 경고 판정용 */
+/** Formulas included in the output (after normalization) and whether each is block math. For the warning check */
 export function collectMathItems(nodes: JSONNode[]): MathItem[] {
   const math: MathItem[] = [];
   render(nodes, math);
   return math;
 }
 
-/** 출력에 들어간 수식 latex(정규화 후) 목록 */
+/** List of math latex included in the output (after normalization) */
 export function collectMath(nodes: JSONNode[]): string[] {
   return collectMathItems(nodes).map((m) => m.latex);
 }

@@ -290,7 +290,7 @@ const schema = new Schema({
 
 const pm = (j: JSONNode): PMNode => schema.nodeFromJSON(j);
 
-/** 캐럿(from===to) 또는 범위 선택에서의 줄·열 */
+/** Line and column at a caret (from===to) or a range selection */
 function at(d: PMNode, from: number, to = from): { line: number; col: number } {
   const sel = TextSelection.create(d, from, to);
   return cursorInfo(d, sel) as { line: number; col: number };
@@ -340,19 +340,19 @@ describe('cursorInfo', () => {
   });
 
   it('counts the second paragraph as line 2 with the column restarting at 1', () => {
-    // doc: <p>ab</p><p>cd</p>  -> 둘째 문단 시작 = 5
+    // doc: <p>ab</p><p>cd</p>  -> start of the second paragraph = 5
     expect(at(pm(doc(para(text('ab')), para(text('cd')))), 5)).toEqual({ line: 2, col: 1 });
   });
 
   it('counts one inline math as one column', () => {
-    // <p>a [m] b</p>: a=1..2, 수식 2..3, b 3..4. 수식 뒤(3)는 열 3
+    // <p>a [m] b</p>: a=1..2, math 2..3, b 3..4. Right after the math (3) is column 3
     expect(at(pm(doc(para(text('a'), inline('x'), text('b')))), 3)).toEqual({ line: 1, col: 3 });
   });
 
   it('counts a block math as one line', () => {
-    // <p>ab</p><block/><p>c</p>: 둘째 문단은 3번째 줄
+    // <p>ab</p><block/><p>c</p>: the second paragraph is line 3
     const d = pm(doc(para(text('ab')), block('x'), para(text('c'))));
-    // 위치: 문단1 = 0..4, 블록 = 4..5, 문단2 시작 안쪽 = 6
+    // Positions: paragraph 1 = 0..4, block = 4..5, just inside the start of paragraph 2 = 6
     expect(at(d, 6)).toEqual({ line: 3, col: 1 });
   });
 

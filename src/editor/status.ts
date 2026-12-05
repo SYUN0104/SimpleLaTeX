@@ -5,10 +5,10 @@ export type EditorMode = 'text' | 'math';
 export interface EditorStatus {
   readonly mode: EditorMode;
   readonly notice: string | null;
-  /** 상태 표시줄 줄·열 (cursorInfo) */
+  /** Status bar line and column (cursorInfo) */
   readonly line: number;
   readonly col: number;
-  /** 문장 글자 수 (charCount) */
+  /** Character count of the text (charCount) */
   readonly chars: number;
 }
 
@@ -35,7 +35,7 @@ export function setCursor(line: number, col: number, chars: number): void {
   set({ line, col, chars });
 }
 
-/** 상태 표시줄 모드 칸에 안내를 잠깐 보여준다. 같은 안내가 다시 오면 시간을 새로 잰다. */
+/** Briefly shows a notice in the status bar mode cell. If the same notice comes again, the timer restarts. */
 export function showNotice(msg: string, ms = 2000): void {
   clearTimeout(noticeTimer);
   set({ notice: msg });

@@ -11,19 +11,19 @@ interface Row {
   readonly keys: readonly string[];
 }
 
-/** 모드 행의 이름. 키는 commands.ts 의 shortcut 을 읽는다 (4장) */
+/** Names of the "Modes" rows. Keys are read from the shortcut field in commands.ts (docs/spec.md §4) */
 const MODE_COMMANDS: readonly (readonly [CommandId, string])[] = [
   ['edit.inlineMath', '인라인 수식'],
   ['edit.blockMath', '블록 수식'],
 ];
 
-/** 4장에만 있고 메뉴에는 없는 키 */
+/** Keys that are only in docs/spec.md §4 and not in the menus */
 const EXTRA_ROWS: readonly Row[] = [
   { group: '파일·편집', label: '선택 영역을 LaTeX로 복사', keys: ['Ctrl+C'] },
   { group: '보기', label: '확대·축소', keys: ['Ctrl+휠'] },
 ];
 
-/** 메뉴 항목 중 단축키가 있는 명령 → 행 */
+/** Menu items whose command has a keyboard shortcut → rows */
 function menuRows(group: string, menuLabels: readonly string[], skip: ReadonlySet<CommandId>): Row[] {
   const rows: Row[] = [];
   for (const m of menus) {
@@ -53,34 +53,34 @@ function buildRows(): Row[] {
 const rows = buildRows();
 const groupOrder = ['모드', '파일·편집', '보기', ...CATALOG_GROUPS];
 
-/** 검색: 이름 또는 키 글자에 대소문자 무시 부분 일치 */
+/** Search: case-insensitive substring match on the name or the key text */
 function matches(r: Row, q: string): boolean {
   return q === '' || r.label.toLowerCase().includes(q) || r.keys.some((k) => k.toLowerCase().includes(q));
 }
 
 /**
- * 단축키 일람 (PLAN 2.4): 편집 영역 오른쪽 패널. 포커스를 가져가지 않는다 (검색 칸만 예외).
- * 목록은 commands.ts 와 shortcutCatalog.ts 에서 만든다. 검색어는 저장하지 않는다.
+ * Shortcut panel (docs/spec.md §2.4): a panel to the right of the editor area. It does not take the focus (except for the search box).
+ * The list is built from commands.ts and shortcutCatalog.ts. The search query is not saved.
  */
 export function ShortcutPanel() {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
-  /** 검색 칸에 포커스를 넘겨준 편집 중 수식. 돌아갈 때 그 수식으로 간다 (없거나 지워졌으면 편집기 문장) */
+  /** The math being edited that handed the focus to the search box. Focus returns to that math (to the editor's text if there is none or it was deleted) */
   const returnTo = useRef<HTMLElement | null>(null);
 
   const returnFocus = (): void => {
     const back = returnTo.current;
     returnTo.current = null;
-    // 지워진 수식이면 편집기 문장으로 (refocusMath 는 바로 포커스를 옮겨 그 직후 친 글자도 수식에 들어간다)
+    // If the math was deleted, go to the editor's text (refocusMath moves the focus at once, so a character typed right after also goes into the math)
     if (!back || !refocusMath(back)) focusEditor();
   };
 
-  // 검색 칸에 포커스가 있는 채로 패널이 닫히면(Ctrl+/) 편집기로 돌려준다 (레이아웃 정리는 DOM 을 떼기 전에 돈다)
+  // If the panel closes (Ctrl+/) while the search box has the focus, the focus goes back to the editor (layout effect cleanup runs before the DOM is removed)
   useLayoutEffect(
     () => () => {
       if (document.activeElement === inputRef.current) queueMicrotask(returnFocus);
     },
-    [], // returnFocus 는 ref 만 읽는다
+    [], // returnFocus reads only refs
   );
 
   const q = query.trim().toLowerCase();
@@ -93,7 +93,7 @@ export function ShortcutPanel() {
         if (!(e.target instanceof HTMLInputElement)) e.preventDefault();
       }}
     >
-      {/* 제목·검색 칸은 목록을 내려도 위에 남는다 */}
+      {/* The title and search box stay at the top when the list is scrolled down */}
       <div className="keys-top">
         <div className="keys-head">
           <span>단축키 일람</span>
@@ -114,7 +114,7 @@ export function ShortcutPanel() {
             returnTo.current = from instanceof HTMLElement && from.closest('#editor') ? from : null;
           }}
           onKeyDown={(e) => {
-            // Esc: 검색어가 있으면 지우고, 비어 있으면 편집기로 돌아간다
+            // Esc: clears the query if there is one; if it is empty, returns to the editor
             if (e.key !== 'Escape' || e.nativeEvent.isComposing) return;
             e.preventDefault();
             if (query !== '') setQuery('');
@@ -124,7 +124,7 @@ export function ShortcutPanel() {
       </div>
       {groupOrder.map((g) => {
         const groupRows = visible.filter((r) => r.group === g);
-        if (groupRows.length === 0) return null; // 행이 없는 분류는 제목도 숨긴다
+        if (groupRows.length === 0) return null; // A group with no rows also hides its heading
         return (
           <section key={g}>
             <h3>{g}</h3>

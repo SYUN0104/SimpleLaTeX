@@ -15,7 +15,7 @@ function enterMath(view: EditorView, pos: number, where: Where, insertGroup: str
   return true;
 }
 
-/** 선택 끝의 문장 위치. 선택 끝이 문단 밖이면(전체 선택 등) 가장 가까운 문단 안 위치 */
+/** Text position at the selection end. If the selection end is outside a paragraph (select all, etc.), the nearest position inside a paragraph */
 function textPosAtSelectionEnd(state: EditorState): ResolvedPos | null {
   const $to = state.selection.$to;
   if ($to.parent.inlineContent) return $to;
@@ -23,7 +23,7 @@ function textPosAtSelectionEnd(state: EditorState): ResolvedPos | null {
   return $near.parent.inlineContent ? $near : null;
 }
 
-/** Ctrl+M: 커서 위치(선택이 있으면 선택 끝)에 빈 인라인 수식을 넣고 바로 들어간다 */
+/** Ctrl+M: inserts an empty inline math node at the cursor (at the selection end if there is a selection) and enters it at once */
 export function insertInlineMath(view: EditorView): boolean {
   const { state } = view;
   const $to = textPosAtSelectionEnd(state);
@@ -39,8 +39,8 @@ export function insertInlineMath(view: EditorView): boolean {
 }
 
 /**
- * Ctrl+Shift+M: 빈 문단이면 그 문단을 블록 수식으로 바꾼다. 문단 끝이면 뒤에, 맨 앞이면 앞에,
- * 중간이면 문단을 나눠 그 사이에 넣는다. 블록 수식 뒤에는 항상 문단이 하나 있게 한다.
+ * Ctrl+Shift+M: in an empty paragraph, turns that paragraph into block math. At the end of a paragraph it inserts after it, at the start before it,
+ * and in the middle it splits the paragraph and inserts between the halves. A paragraph always follows a block math node.
  */
 export function insertBlockMath(view: EditorView): boolean {
   const { state } = view;
@@ -61,12 +61,12 @@ export function insertBlockMath(view: EditorView): boolean {
     tr.insert(blockPos, block);
   } else {
     tr.split($pos.pos);
-    blockPos = $pos.pos + 1; // 나뉜 두 문단 사이
+    blockPos = $pos.pos + 1; // Between the two split paragraphs
     tr.insert(blockPos, block);
   }
   const after = blockPos + block.nodeSize;
   if (!tr.doc.resolve(after).nodeAfter?.isTextblock) tr.insert(after, state.schema.nodes.paragraph.create());
-  // 문장 커서는 블록 뒤 문단에 둔다 (수식에서 나올 때 다시 정해진다)
+  // The text cursor goes into the paragraph after the block (it is set again on exiting the math)
   tr.setSelection(TextSelection.create(tr.doc, after + 1)).scrollIntoView();
   const group = markMathInsert(tr);
   view.dispatch(tr);
@@ -74,7 +74,7 @@ export function insertBlockMath(view: EditorView): boolean {
   return true;
 }
 
-/** 실행 취소·다시 실행이 편집 중이 아닌 빈 수식을 되살리면 지운다 (removeStrayEmptyMath 참고) */
+/** If undo or redo restores an empty math node that is not being edited, deletes it (see removeStrayEmptyMath) */
 function strayEmptyMathPlugin(): Plugin {
   let afterHistory = false;
   return new Plugin({
@@ -87,7 +87,7 @@ function strayEmptyMathPlugin(): Plugin {
       update(view) {
         if (!afterHistory) return;
         afterHistory = false;
-        // 상태 갱신이 끝나고, 수식 안의 실행 취소가 포커스를 정리한 뒤에 본다
+        // Checks after the state update finishes and after an undo inside math has settled the focus
         queueMicrotask(() => {
           if (!view.isDestroyed) removeStrayEmptyMath(view);
         });
@@ -96,7 +96,7 @@ function strayEmptyMathPlugin(): Plugin {
   });
 }
 
-/** 문장에서 방향키·Backspace·Delete 로 수식에 닿으면 수식 안으로 들어간다 */
+/** When arrow keys, Backspace or Delete in the text reach a math node, enters the math */
 const enterMathPlugin = new Plugin({
   key: new PluginKey('enterMath'),
   props: {

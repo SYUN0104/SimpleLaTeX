@@ -7,7 +7,7 @@ import './styles/theme.css';
 import './styles/app.css';
 
 initMathLive();
-// 노트·세션을 첫 화면 전에 읽는다 (탭·배율·테마·상태 표시줄이 처음부터 맞게)
+// Notes and the session are read before the first screen (so tabs, zoom, theme and status bar are right from the start)
 ensureLoaded();
 
 createRoot(document.getElementById('root')!).render(

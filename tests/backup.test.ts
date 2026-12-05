@@ -232,7 +232,7 @@ describe('mergeBackup', () => {
   });
 });
 
-// ---------- 검토 반영: id 형식, 예외 ----------
+// ---------- Review feedback incorporated: id format, exceptions ----------
 
 describe('note ids from a backup file', () => {
   const wrap = (notes: unknown[], broken: Record<string, unknown> = {}): string =>

@@ -10,10 +10,10 @@ type PMNode = {
   content?: PMNode[];
 };
 
-/** 한 글자씩 실제 키 입력 (keyboard.type / insertText 는 MathLive 단축어를 거치지 않는다) */
+/** Real key presses, one character at a time (keyboard.type / insertText bypass MathLive inline shortcuts) */
 async function pressKeys(page: Page, keys: string): Promise<void> {
-  // 사람이 치는 속도에 가깝게 키 사이를 띄운다. MathLive의 selection-change·input 이벤트가
-  // 수십 ms 늦게 와서, 1ms 간격의 기계 입력에서는 bf·rm 빈칸 스타일 보정이 따라가지 못한다.
+  // Spaces the keys out to roughly human typing speed. MathLive's selection-change and input events
+  // arrive tens of ms late, so with machine input 1 ms apart the bf/rm placeholder style fix cannot keep up.
   for (const ch of keys) {
     await page.keyboard.press(ch);
     await page.waitForTimeout(30);
@@ -31,7 +31,7 @@ async function getDoc(page: Page): Promise<PMNode> {
   );
 }
 
-/** 문서를 한 줄씩 요약: 문단 = 텍스트(인라인 수식은 $latex$), 블록 수식 = $$latex$$ */
+/** Summarizes the document line by line: paragraph = text (inline math as $latex$), block math = $$latex$$ */
 async function docSummary(page: Page): Promise<string[]> {
   const doc = await getDoc(page);
   return (doc.content ?? []).map((n) => {
@@ -69,7 +69,7 @@ async function expectTextMode(page: Page): Promise<void> {
   await expect(modeCell(page)).toContainText('문장 모드');
 }
 
-/** 인라인 수식을 만들고 latex 를 입력한 뒤 Esc 로 수식 뒤로 나온다 */
+/** Creates inline math, types the latex, then exits to just after the math with Esc */
 async function makeInline(page: Page, keys: string): Promise<void> {
   await page.keyboard.press('Control+m');
   await expectMathMode(page);
@@ -85,7 +85,7 @@ test.beforeEach(async ({ page }) => {
   await expect(modeCell(page)).toContainText('문장 모드');
 });
 
-// ---------- 3.1 문장 모드 ----------
+// ---------- docs/spec.md §3.1: text mode ----------
 
 test.describe('3.1 sentence mode', () => {
   test('typing Korean and English text lands in the paragraph', async ({ page }) => {
@@ -103,7 +103,7 @@ test.describe('3.1 sentence mode', () => {
   });
 });
 
-// ---------- 3.2 진입 ----------
+// ---------- docs/spec.md §3.2: entering math ----------
 
 test.describe('3.2 entering math with Ctrl+M', () => {
   test('creates an inline math node and focuses it immediately', async ({ page }) => {
@@ -138,7 +138,7 @@ test.describe('3.2 entering math with Ctrl+M', () => {
   });
 });
 
-// ---------- 3.2 탈출 ----------
+// ---------- docs/spec.md §3.2: exiting math ----------
 
 test.describe('3.2 exiting math', () => {
   async function startInline(page: Page): Promise<void> {
@@ -197,7 +197,7 @@ test.describe('3.2 exiting math', () => {
   });
 });
 
-// ---------- 3.2 문장에서 수식으로 들어가기 ----------
+// ---------- docs/spec.md §3.2: entering math from text ----------
 
 test.describe('3.2 entering math from text', () => {
   test('ArrowLeft right after math enters at its end', async ({ page }) => {
@@ -250,7 +250,7 @@ test.describe('3.2 entering math from text', () => {
   });
 });
 
-// ---------- 빈 수식 삭제 ----------
+// ---------- Deleting empty math ----------
 
 test.describe('3.2 empty math is removed', () => {
   test('on Esc', async ({ page }) => {
@@ -283,7 +283,7 @@ test.describe('3.2 empty math is removed', () => {
   });
 });
 
-// ---------- 블록 수식 ----------
+// ---------- Block math ----------
 
 test.describe('3.2 block math (Ctrl+Shift+M)', () => {
   test('turns an empty paragraph into block math and focuses it', async ({ page }) => {
@@ -350,7 +350,7 @@ test.describe('3.2 block math (Ctrl+Shift+M)', () => {
     await expect(page.locator('div.math-block math-field')).toHaveCount(1);
   });
 
-  // Phase 3: 블록 Enter 는 줄 추가 (자세한 흐름은 multiline.spec.ts). 여기서는 수식 안에 남는지만 본다
+  // Phase 3: Enter in a block adds a line (full flow in multiline.spec.ts). This only checks that focus stays in the math
   test('Enter inside a block stays in the block and adds a row', async ({ page }) => {
     await page.keyboard.press('Control+Shift+m');
     await expectMathMode(page);
@@ -361,7 +361,7 @@ test.describe('3.2 block math (Ctrl+Shift+M)', () => {
   });
 });
 
-// ---------- 한글 차단 ----------
+// ---------- Blocking Korean input ----------
 
 test.describe('Hangul is blocked inside math', () => {
   test('inserting Hangul leaves the value unchanged and shows a notice', async ({ page }) => {
@@ -374,7 +374,7 @@ test.describe('Hangul is blocked inside math', () => {
   });
 });
 
-// ---------- 단축어 ----------
+// ---------- Inline shortcuts ----------
 
 const SHORTCUT_CASES: Array<[keys: string, expected: string | RegExp]> = [
   ['theta', '\\theta'],
@@ -409,34 +409,34 @@ const SHORTCUT_CASES: Array<[keys: string, expected: string | RegExp]> = [
   ['hbar', '\\hbar'],
   ['ell', '\\ell'],
   ['therefore', '\\therefore'],
-  // 끈 항목: 글자 그대로 남아야 한다
+  // Disabled entries: the letters must stay as typed
   ['ii', 'ii'],
   ['xx', 'xx'],
   ['dx', 'dx'],
   ['Tii', 'Tii'],
   ['with', 'with'],
-  // AFTER_NOT_LETTER 충돌 방지
-  // (pin → π n, mint → min t 는 pi·min 단축어가 먼저 걸리는 정상 동작이라 다른 단어로 확인)
+  // AFTER_NOT_LETTER conflict prevention
+  // (pin → π n and mint → min t are correct, since the pi and min shortcuts match first; other words are used instead)
   ['ain', 'ain'],
   ['aint', 'aint'],
   ['abfr', 'a\\mathbf{r}'],
   ['=int', '=\\int'],
   ['x=in', 'x=\\in'],
-  // 정확한 직렬화가 불확실한 항목은 핵심 명령만 확인
+  // Entries whose exact serialization is uncertain: check only the key command
   ['v_rmout', /\\mathrm\{out\}/],
-  // 장식 안 끝에서 글자가 아닌 키를 누르면 장식 밖으로 나간다 (글자는 안에 남는다)
+  // A non-letter key at the end inside an accent exits the accent (the letters stay inside)
   ['veca=vecF/m', '\\vec{a}=\\frac{\\vec{F}}{m}'],
   ['dottheta^2', '\\dot{\\theta}^2'],
   ['ddotx+dotx=0', '\\ddot{x}+\\dot{x}=0'],
   ['vecomega*vecr', '\\vec{\\omega}\\cdot\\vec{r}'],
-  // 글자로 치는 연산 단축어도 장식 밖으로
+  // Operator shortcuts typed as letters also go outside the accent
   ['vecFtimesvecB', '\\vec{F}\\times\\vec{B}'],
-  ['vecFcrossB', '\\vec{F}\\timesB'], // 받은 값의 공백을 지우고 비교한다 (실제 값은 \vec{F}\times B)
+  ['vecFcrossB', '\\vec{F}\\timesB'], // Compared with spaces removed from the received value (real value: \vec{F}\times B)
   ['vecv_0', '\\vec{v}_0'],
-  // 단위 rad: 숫자 뒤에서만 곧은 글씨 (grad 는 ∇ 그대로)
+  // Unit rad: upright only after a number (grad stays ∇)
   ['2rad', '2\\mathrm{rad}'],
   ['grad', '\\nabla'],
-  // 앞 글자의 곧은 글씨가 뒤 글자로 번지지 않는다 (dv 의 \mathrm{d} 뒤 x 는 기울임)
+  // Upright style does not spread from one letter to the next (the x after dv's \mathrm{d} is italic)
   ['dvx', /\\frac\{\\mathrm\{d\}x\}\{\\mathrm\{d\}/],
   ['abs', /\|/],
   ['pdv', /\\frac\{\\partial.*\}\{\\partial.*\}/],
@@ -484,11 +484,11 @@ test('every entry of the live merged shortcut table renders in KaTeX', async ({ 
   expect(failures, `KaTeX failed for:\n${failures.join('\n')}`).toEqual([]);
 });
 
-// ---------- 리뷰 회귀 ----------
+// ---------- Review regressions ----------
 
 type Found = { latex: string; inline: boolean };
 
-/** 문서 안의 모든 수식 노드 (재귀) */
+/** All math nodes in the document (recursive) */
 async function collectMath(page: Page): Promise<Found[]> {
   const doc = await getDoc(page);
   const out: Found[] = [];
@@ -511,7 +511,7 @@ const emptyMaths = async (page: Page): Promise<Found[]> =>
 const inlineLatexes = async (page: Page): Promise<string[]> =>
   (await collectMath(page)).filter((m) => m.inline).map((m) => strip(m.latex));
 
-/** 포커스가 수식 밖일 때 문서에 빈 수식 노드가 없어야 한다 */
+/** When focus is outside math, the document must have no empty math node */
 async function expectNoEmptyMathWhenUnfocused(page: Page): Promise<void> {
   if ((await activeTag(page)) === 'MATH-FIELD') return;
   expect(await emptyMaths(page)).toEqual([]);
@@ -596,7 +596,7 @@ test.describe('review regressions', () => {
     await expect.poll(() => activeTag(page)).toBe('MATH-FIELD');
     await page.keyboard.press('Control+z');
     await page.waitForTimeout(200);
-    // 수식을 넣은 동작과 첫 입력은 한 번의 실행 취소 단위라 수식째 사라질 수 있다. 어느 쪽이든 xy 로 되살아나면 안 된다
+    // Inserting the math and the first input form one undo step, so the math may vanish. Either way it must not return as xy
     const afterUndo = await inlineLatexes(page);
     expect(afterUndo).not.toContain('xy');
     if (afterUndo.length > 0) expect(strip(await mathValue(page))).toBe(afterUndo[0]);
@@ -649,7 +649,7 @@ test.describe('review regressions', () => {
     await expect.poll(() => docSummary(page)).toEqual(['hi']);
   });
 
-  // 재검토(2차)에서 재현된 경우
+  // Case reproduced in the re-review (second round)
   test('undo that removes a bf placeholder does not bold the next letter', async ({ page }) => {
     await page.keyboard.press('Control+m');
     await expectMathMode(page);
@@ -663,7 +663,7 @@ test.describe('review regressions', () => {
     await expect.poll(async () => strip(await mathValue(page))).toBe('xy');
   });
 
-  // 사용자 점검(Phase 1)에서 보고된 경우: `\` 로 LaTeX 명령을 치다가 지우면 수식이 통째로 지워졌다
+  // Case reported in the user check (Phase 1): deleting while typing a LaTeX command with `\` deleted the whole math
   test('Backspace while typing a \\command keeps the math', async ({ page }) => {
     await page.keyboard.press('Control+m');
     await expectMathMode(page);
@@ -690,8 +690,8 @@ test.describe('review regressions', () => {
     expect(await activeTag(page)).toBe('MATH-FIELD');
   });
 
-  // 사용자 점검(Phase 1): 단축어로 바뀐 기호 뒤 Backspace 는 마지막 글자만 지운다 (A안, Desmos 방식).
-  // MathLive 기본은 기호를 통째로 지우면서 입력 기록에 앞 글자를 남겨, 다음 글자에서 기호가 되살아났다.
+  // User check (Phase 1): Backspace after an inline-shortcut symbol deletes only the last letter (option A, Desmos-style).
+  // MathLive's default deleted the whole symbol yet kept the earlier letters in its input history; the next letter revived it.
   const renderedMath = (page: Page) =>
     page.evaluate(
       () => (document.activeElement as HTMLElement).shadowRoot!.querySelector('[part=content]')!.textContent ?? '',
@@ -710,7 +710,7 @@ test.describe('review regressions', () => {
       await pressKeys(page, typed);
       await page.keyboard.press('Backspace');
       await expect.poll(async () => strip(await mathValue(page))).toBe(afterBackspace);
-      // 문서에도 반영되고, 화면에 그려진 것도 값과 같아야 한다 (다시 그리지 않아 옛 기호가 남던 문제)
+      // Must reach the document, and the rendered math must equal the value (the old symbol used to remain, not re-rendered)
       await expect.poll(() => docLatex(page)).toBe(afterBackspace);
       await expect.poll(() => renderedMath(page)).not.toContain(hidden);
       await pressKeys(page, next);
@@ -718,7 +718,7 @@ test.describe('review regressions', () => {
     });
   }
 
-  // 재검토: 단축어 뒤 글자 하나를 더 쳤다 지운 다음 Backspace 도 기호를 되살리지 않는다
+  // Re-review: typing one more letter after an inline shortcut, deleting it, then Backspace still does not restore the symbol
   for (const [typed, afterBackspaces, next, final] of [
     ['x+alphab', 'x+alph', 'a', 'x+\\alpha'],
     ['3kmx', '3k', 'g', '3\\operatorname{\\mathrm{kg}}'],
@@ -726,7 +726,7 @@ test.describe('review regressions', () => {
     test(`Backspace twice after "${typed}" goes back one letter at a time`, async ({ page }) => {
       await page.keyboard.press('Control+m');
       await expectMathMode(page);
-      // 간격 없이 빠르게 친다 (늦게 오는 input 이벤트로 판정하던 구현이 여기서 틀렸다)
+      // Types fast with no gaps (an implementation that relied on late input events failed here)
       for (const ch of typed) await page.keyboard.press(ch);
       await page.keyboard.press('Backspace');
       await page.keyboard.press('Backspace');
@@ -752,7 +752,7 @@ test.describe('review regressions', () => {
     });
   }
 
-  // 독립 검토: 실행 취소로 필드 값이 바뀌어도 단축어 입력 기록이 남아, Backspace 가 지운 내용을 되살렸다
+  // Independent review: the shortcut input history survived an undo that changed the field value, so Backspace restored deleted content
   test('Backspace after undo does not bring back undone shortcut', async ({ page }) => {
     await page.keyboard.press('Control+m');
     await expectMathMode(page);
@@ -768,7 +768,7 @@ test.describe('review regressions', () => {
     expect(await docLatex(page)).not.toContain('alph');
   });
 
-  // 독립 검토: 단축어가 아닌 변환(지수 표기 2e3 → 2×10³, 괄호 자동 닫기)은 MathLive 기본 Backspace
+  // Independent review: non-shortcut conversions (scientific notation 2e3 → 2×10³, auto-closing brackets) keep MathLive's default Backspace
   test('Backspace after scientific notation formatting is not treated as a shortcut', async ({ page }) => {
     await page.keyboard.press('Control+m');
     await expectMathMode(page);

@@ -3,12 +3,12 @@ import { commandForKey } from '../commands/keymap';
 import { formatUpdated } from '../state/notes';
 import { focusEditor, listNotes, openNote, setOpenDialog } from '../state/workspace';
 
-/** 눌러도 편집기의 포커스·선택이 빠지지 않게 한다 */
+/** Keeps the editor's focus and selection when pressed */
 const keepFocus = (e: React.MouseEvent): void => e.preventDefault();
 
 /**
- * 노트 열기 (Ctrl+O): 저장된 노트를 최근 수정 순으로. ↑/↓ 로 고르고 Enter·클릭으로 열기, Esc·바깥 클릭으로 닫기.
- * 포커스는 편집기(수식 포함)에 둔 채로 키를 window capture 에서 먼저 받는다 (수식이 Esc·Enter 를 가져가지 않게).
+ * Open-note dialog (Ctrl+O): saved notes, most recently edited first. ↑/↓ to choose, Enter or click to open, Esc or outside click to close.
+ * The focus stays in the editor (math included) while keys are received first in a window capture listener (so math does not take Esc or Enter).
  */
 export function OpenNoteDialog() {
   const [items] = useState(listNotes);
@@ -19,14 +19,15 @@ export function OpenNoteDialog() {
   useEffect(() => {
     const close = (): void => {
       setOpenDialog(false);
-      // 이름 바꾸기·단축키 검색 칸에서 연 팝업이면 입력칸을 그대로 둔다 (편집기로 포커스를 옮기면 blur 로 이름이 확정된다)
+      // If the dialog was opened from the rename box or the shortcut search box, the input box keeps the focus
+      // (moving the focus to the editor would commit the name on blur)
       if (!(document.activeElement instanceof HTMLInputElement)) focusEditor();
     };
     const onKey = (e: KeyboardEvent): void => {
       if (e.isComposing) return;
       if (e.ctrlKey || e.metaKey || e.altKey) {
-        // 전역 단축키(Ctrl+O, Ctrl+S, Alt+N, 배율 등)는 keymap.ts 가 먼저 처리했다 (팝업을 닫고 실행).
-        // 그 밖의 편집 조합(Ctrl+V/X/Z/Y 등)은 팝업이 떠 있는 동안 뒤의 편집기에 닿지 않게 막는다
+        // Global keyboard shortcuts (Ctrl+O, Ctrl+S, Alt+N, zoom, etc.) were already handled by keymap.ts (it closes the dialog and runs them).
+        // Other editing combinations (Ctrl+V/X/Z/Y, etc.) are blocked while the dialog is open so they do not reach the editor behind it
         if (commandForKey(e, false)) return;
         e.preventDefault();
         e.stopPropagation();
@@ -39,7 +40,8 @@ export function OpenNoteDialog() {
         if (items[sel]) openNote(items[sel].id);
         else close();
       } else if (plain && e.key === 'Escape') close();
-      // 그 밖의 입력 키(글자, Backspace, Delete, Tab 등)는 뒤의 편집기로 들어가지 않게 막는다. F 키·조합 키 자체는 둔다
+      // Other input keys (letters, Backspace, Delete, Tab, etc.) are blocked so they do not go into the editor behind it.
+      // F keys and the modifier keys themselves pass through
       else if (/^(F\d+|Shift|Control|Alt|Meta|CapsLock)$/.test(e.key)) return;
       e.preventDefault();
       e.stopPropagation();
@@ -47,7 +49,7 @@ export function OpenNoteDialog() {
     const onDown = (e: MouseEvent): void => {
       if (!ref.current?.contains(e.target as Node)) setOpenDialog(false);
     };
-    // 한글 조합은 keydown 을 막아도 멈추지 않는다. 조합이 시작되면 팝업을 닫아 가려진 곳에 입력되지 않게 한다
+    // Hangul composition does not stop even if keydown is blocked. When composition starts, the dialog closes so nothing is typed into the hidden spot
     const onComposition = (): void => setOpenDialog(false);
     window.addEventListener('keydown', onKey, true);
     window.addEventListener('mousedown', onDown, true);

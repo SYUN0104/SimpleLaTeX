@@ -13,13 +13,13 @@ const THEMES: readonly (readonly [Theme, string])[] = [
   ['light', '밝게'],
 ];
 
-/** 가져올 백업 파일 크기 상한 */
+/** Size limit for a backup file to import */
 const MAX_BACKUP_BYTES = 20 * 1024 * 1024;
 
-/** 눌러도 편집기의 포커스·선택이 빠지지 않게 한다 */
+/** Keeps the editor's focus and selection when pressed */
 const keepFocus = (e: React.MouseEvent): void => e.preventDefault();
 
-/** 모든 노트 내보내기: simplelatex-backup-YYYY-MM-DD.json 을 내려받는다 */
+/** "Export all notes…": downloads simplelatex-backup-YYYY-MM-DD.json */
 function exportBackup(): void {
   setSettingsOpen(false);
   const now = new Date();
@@ -27,10 +27,10 @@ function exportBackup(): void {
 }
 
 /**
- * 설정 (톱니바퀴, PLAN 2.6): 톱니바퀴 아래 오른쪽 정렬 팝업. 테마 3항목과 백업 2항목.
- * 노트 열기 목록과 같은 방식: 포커스는 편집기에 둔 채 키를 window capture 에서 먼저 받는다. Esc·바깥 클릭으로 닫고
- * (톱니바퀴 아이콘은 명령이 열고 닫기를 바꾼다), 다른 명령은 팝업을 닫고 실행하며(keymap.ts → runCommand),
- * 그 밖의 입력 키는 뒤의 편집기에 들어가지 않게 막는다.
+ * Settings (gear, docs/spec.md §2.6): a right-aligned popover below the gear. 3 theme items and 2 backup items.
+ * Works like the open-note dialog: the focus stays in the editor while keys are received first in a window capture listener. Esc or an outside click closes it
+ * (for the gear icon, the command toggles it open or closed), other commands close the popover and run (keymap.ts → runCommand),
+ * and other input keys are blocked so they do not go into the editor behind it.
  */
 export function SettingsPopover() {
   const { theme } = useWorkspace();
@@ -40,7 +40,7 @@ export function SettingsPopover() {
   useEffect(() => {
     const close = (): void => {
       setSettingsOpen(false);
-      // 이름 바꾸기·단축키 검색 칸에서 연 팝업이면 입력칸에 그대로 둔다
+      // If the popover was opened from the rename box or the shortcut search box, the focus stays in that input box
       if (!(document.activeElement instanceof HTMLInputElement)) focusEditor();
     };
     const onDown = (e: MouseEvent): void => {
@@ -51,17 +51,18 @@ export function SettingsPopover() {
     const onKey = (e: KeyboardEvent): void => {
       if (e.isComposing) return;
       if (e.ctrlKey || e.metaKey || e.altKey) {
-        // 전역 단축키는 keymap.ts 가 먼저 처리했다 (팝업을 닫고 실행). 그 밖의 편집 조합(Ctrl+V/X/Z/Y 등)은 막는다
+        // Global keyboard shortcuts were already handled by keymap.ts (it closes the popover and runs them).
+        // Other editing combinations (Ctrl+V/X/Z/Y, etc.) are blocked
         if (commandForKey(e, false)) return;
       } else if (!e.shiftKey && e.key === 'Escape') {
-        close(); // 수식 편집 중이어도 팝업만 닫고 수식에서 나가지 않는다
+        close(); // Even while math is being edited, only the popover closes; the math is not exited
       } else if (/^(F\d+|Shift|Control|Alt|Meta|CapsLock)$/.test(e.key)) {
         return;
       }
       e.preventDefault();
       e.stopPropagation();
     };
-    // 한글 조합은 keydown 을 막아도 멈추지 않는다. 조합이 시작되면 팝업을 닫아 가려진 곳에 입력되지 않게 한다
+    // Hangul composition does not stop even if keydown is blocked. When composition starts, the popover closes so nothing is typed into the hidden spot
     const onComposition = (): void => setSettingsOpen(false);
     window.addEventListener('mousedown', onDown, true);
     window.addEventListener('keydown', onKey, true);
@@ -73,12 +74,12 @@ export function SettingsPopover() {
     };
   }, []);
 
-  /** 고른 백업 파일을 읽어 가져온다 (파일 고르기를 취소하면 팝업은 그대로) */
+  /** Reads and imports the chosen backup file (if file selection is canceled, the popover stays open) */
   const onFile = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const file = e.currentTarget.files?.[0];
     if (!file) return;
     setSettingsOpen(false);
-    // 저장소(수 MB)에 다 들어가지 못할 만큼 큰 파일은 읽지 않는다 (탭이 멈추지 않게)
+    // A file too large to fit in storage (a few MB) is not read (so the tab does not freeze)
     const fail = (): void => {
       showNotice('백업 파일을 읽지 못했습니다', 4000);
       focusEditor();

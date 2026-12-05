@@ -1,9 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import katex from 'katex';
 
-// Phase 3: 블록 수식 여러 줄 (aligned). 지시서 .omc/plans/phase-3.md 의 e2e 목록을 따른다.
+// Phase 3: multi-line block math (aligned). Follows the e2e list in the instruction doc .omc/plans/phase-3.md.
 
-// ---------- helpers (math-mode.spec.ts / copy.spec.ts 에서 필요한 것만 복사) ----------
+// ---------- helpers (only the ones needed, copied from math-mode.spec.ts / copy.spec.ts) ----------
 
 type PMNode = {
   type: string;
@@ -13,8 +13,8 @@ type PMNode = {
 };
 
 /**
- * 한 글자씩 실제 키 입력. '>' 는 ArrowRight (위·아래 첨자에서 빠져나올 때).
- * `^` 는 첨자로 들어가므로 `v_0^2` 처럼 첨자 뒤에 다시 첨자를 치려면 `v_0>^2` 로 쓴다.
+ * Real key presses, one character at a time. '>' means ArrowRight (to leave a superscript or subscript).
+ * `^` goes into the script, so to type a superscript right after a subscript as in `v_0^2`, write `v_0>^2`.
  */
 async function pressKeys(page: Page, keys: string): Promise<void> {
   for (const ch of keys) {
@@ -24,7 +24,7 @@ async function pressKeys(page: Page, keys: string): Promise<void> {
 }
 
 const strip = (s: string): string => s.replace(/\s+/g, '');
-/** smartFence 가 만든 \left( \right) 를 보통 괄호로 되돌려 비교한다 */
+/** Turns the \left( \right) that smartFence creates back into plain parentheses for comparison */
 const unfence = (s: string): string => s.replaceAll('\\left(', '(').replaceAll('\\right)', ')');
 
 async function getDoc(page: Page): Promise<PMNode> {
@@ -36,7 +36,7 @@ async function getDoc(page: Page): Promise<PMNode> {
   );
 }
 
-/** 문서를 한 줄씩 요약: 문단 = 텍스트(인라인 수식은 $latex$), 블록 수식 = $$latex$$ (공백 제거) */
+/** Summarizes the document line by line: paragraph = text (inline math as $latex$), block math = $$latex$$ (spaces removed) */
 async function docSummary(page: Page): Promise<string[]> {
   const doc = await getDoc(page);
   return (doc.content ?? []).map((n) => {
@@ -49,7 +49,7 @@ async function docSummary(page: Page): Promise<string[]> {
   });
 }
 
-/** docSummary 에서 \left( \right) 를 보통 괄호로 되돌린 것 */
+/** docSummary with \left( \right) turned back into plain parentheses */
 const docSummaryPlain = async (page: Page): Promise<string[]> => (await docSummary(page)).map(unfence);
 
 const activeTag = (page: Page): Promise<string | undefined> =>
@@ -75,7 +75,7 @@ async function expectTextMode(page: Page): Promise<void> {
   await expect(modeCell(page)).toContainText('문장 모드');
 }
 
-// ---------- clipboard (copy.spec.ts 방식) ----------
+// ---------- clipboard (same approach as copy.spec.ts) ----------
 
 const CRLF = String.fromCharCode(13, 10);
 type ClipWindow = { __written: string[] };
@@ -100,7 +100,7 @@ async function installClipboardMock(page: Page): Promise<void> {
 const readClipboard = async (page: Page): Promise<string> =>
   (await page.evaluate(() => (window as unknown as ClipWindow).__written.at(-1) ?? '')).replaceAll(CRLF, '\n');
 
-/** 합성 copy 이벤트를 보내고 DataTransfer 의 text/plain 을 돌려준다 */
+/** Dispatches a synthetic copy event and returns the DataTransfer's text/plain */
 async function fireCopy(page: Page): Promise<string> {
   await page.waitForTimeout(150);
   const text = await page.evaluate(() => {
@@ -115,9 +115,9 @@ async function fireCopy(page: Page): Promise<string> {
   return text.replaceAll(CRLF, '\n');
 }
 
-// ---------- 렌더링 검사 (math-field 의 shadow DOM) ----------
+// ---------- Render checks (the math-field's shadow DOM) ----------
 
-/** 블록 수식 안에서 글자가 `=` 하나뿐인 잎 요소들의 왼쪽 x 좌표 (DOM 순서 = 줄 순서) */
+/** Left x coordinates of the leaf elements in block math whose only text is `=` (DOM order = line order) */
 const equalsXs = (page: Page): Promise<number[]> =>
   page
     .locator(BLOCK)
@@ -132,9 +132,9 @@ const equalsXs = (page: Page): Promise<number[]> =>
     });
 
 /**
- * MathLive 빈칸 표시(□) 요소들의 왼쪽 x 좌표.
- * 0.111.4 는 `\placeholder{}` 를 `<span class="ML__cmr">▢</span>` (U+25A2) 로 그린다 (`.ML__placeholder` 는 다른 종류의 칸).
- * 둘 다 찾는다.
+ * Left x coordinates of MathLive's placeholder box (□) elements.
+ * 0.111.4 renders `\placeholder{}` as `<span class="ML__cmr">▢</span>` (U+25A2) (`.ML__placeholder` is a different kind of box).
+ * Finds both.
  */
 const placeholderXs = (page: Page): Promise<number[]> =>
   page
@@ -156,7 +156,7 @@ async function expectAligned(page: Page, count: number): Promise<void> {
   for (const x of xs) expect(Math.abs(x - xs[0]!)).toBeLessThanOrEqual(1);
 }
 
-// ---------- 시나리오 공통 ----------
+// ---------- Shared scenario steps ----------
 
 const ROW1 = 'v^2=v_0>^2+2as';
 const ROW2 = '=0+2(9.8)(10)';
@@ -169,7 +169,7 @@ async function startBlock(page: Page): Promise<void> {
   await expectMathMode(page);
 }
 
-/** 예시 3줄을 키로 입력한다 (Esc 는 누르지 않음) */
+/** Types the 3-line example with keys (does not press Esc) */
 async function typeExample(page: Page): Promise<void> {
   await startBlock(page);
   await pressKeys(page, ROW1);
@@ -187,7 +187,7 @@ test.beforeEach(async ({ page }) => {
   await expect(modeCell(page)).toContainText('문장 모드');
 });
 
-// ---------- 예시 3줄 ----------
+// ---------- 3-line example ----------
 
 test.describe('three-line example (Ctrl+Shift+M, Enter, Enter, Esc)', () => {
   test('the document holds a 3-row aligned with & right before each =', async ({ page }) => {
@@ -219,7 +219,7 @@ test.describe('three-line example (Ctrl+Shift+M, Enter, Enter, Esc)', () => {
   });
 });
 
-// ---------- 새 줄의 왼쪽 칸 ----------
+// ---------- Left cell of a new line ----------
 
 test.describe('blank cell display', () => {
   test('a new row shows no □ in its empty left cell', async ({ page }) => {
@@ -229,7 +229,7 @@ test.describe('blank cell display', () => {
     await page.waitForTimeout(150);
     await expectAligned(page, 1);
     const alignX = (await equalsXs(page))[0]!;
-    // 빈칸 표시가 있다면 오른쪽 칸(= 의 왼쪽 경계 이후)에만 있다. 왼쪽 칸(= 보다 왼쪽)에는 없다.
+    // Any placeholder box is only in the right cell (from the left edge of = onward), never in the left cell (left of =).
     for (const x of await placeholderXs(page)) expect(x).toBeGreaterThanOrEqual(alignX - 1);
   });
 
@@ -253,7 +253,7 @@ test.describe('blank cell display', () => {
   });
 });
 
-// ---------- Enter 동작 ----------
+// ---------- Enter behavior ----------
 
 test.describe('Enter in block math', () => {
   test('does nothing on an empty block', async ({ page }) => {
@@ -313,7 +313,7 @@ test.describe('Enter in block math', () => {
   });
 });
 
-// ---------- 빈 줄 Backspace ----------
+// ---------- Backspace on an empty line ----------
 
 test.describe('Backspace on an empty row', () => {
   test('deletes the row and puts the caret at the end of the previous row', async ({ page }) => {
@@ -346,7 +346,7 @@ test.describe('Backspace on an empty row', () => {
   });
 });
 
-// ---------- 나가기 ----------
+// ---------- Exiting ----------
 
 test.describe('leaving a multi-row block', () => {
   async function twoRows(page: Page): Promise<void> {
@@ -400,7 +400,7 @@ test.describe('leaving a multi-row block', () => {
   });
 });
 
-// ---------- 왼쪽 칸에 = ----------
+// ---------- = in the left cell ----------
 
 test.describe('a relation typed in the left cell', () => {
   test('lines up on the = after leaving the math', async ({ page }) => {
@@ -420,7 +420,7 @@ test.describe('a relation typed in the left cell', () => {
   });
 });
 
-// ---------- 복사 ----------
+// ---------- Copy ----------
 
 test.describe('copy of a multi-row block', () => {
   const EXPECTED_BLOCK = `$$${EXPORT_3}$$`;
@@ -468,7 +468,7 @@ test.describe('copy of a multi-row block', () => {
   });
 });
 
-// ---------- 인라인 회귀 ----------
+// ---------- Inline regressions ----------
 
 test.describe('inline math regression', () => {
   test('Enter in inline math still exits after the math', async ({ page }) => {
@@ -482,9 +482,9 @@ test.describe('inline math regression', () => {
   });
 });
 
-// ---------- 검토 회귀 (캐럿이 배열 밖, 빈 aligned, 실행 취소 묶음) ----------
+// ---------- Review regressions (caret outside the array, empty aligned, undo grouping) ----------
 
-/** 블록 수식 a=b / =c 를 만든다 (Esc 는 누르지 않음) */
+/** Creates the block math a=b / =c (does not press Esc) */
 async function typeTwoRows(page: Page): Promise<void> {
   await startBlock(page);
   await pressKeys(page, 'a=b');
@@ -579,7 +579,7 @@ test.describe('review regressions: empty aligned and undo', () => {
     await page.keyboard.press('Escape');
     await expectTextMode(page);
     await expect.poll(() => docSummary(page)).toEqual(['$$a=b+c$$', '']);
-    await page.keyboard.press('Control+z'); // Enter + 나갈 때 정리
+    await page.keyboard.press('Control+z'); // Enter + the cleanup on exit
     await page.keyboard.press('Control+z'); // +c
     await expect.poll(async () => (await docSummary(page))[0]).toBe('$$a=b$$');
   });

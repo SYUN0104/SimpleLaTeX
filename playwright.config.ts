@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-// 시스템에 설치된 Chrome을 쓴다 (브라우저를 따로 내려받지 않음).
+// Uses the Chrome installed on the system (no separate browser download).
 export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 30_000,

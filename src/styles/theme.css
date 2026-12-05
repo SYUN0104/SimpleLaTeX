@@ -1,4 +1,4 @@
-/* 색·크기 변수. 값은 design/mockup.html 과 같다. 기본은 어두운 테마, OS가 밝으면 밝은 테마, [data-theme] 가 있으면 그것으로 고정. */
+/* Color and size variables. Values match docs/mockup.html. Dark theme by default, light theme if the OS is light, fixed to [data-theme] if it is set. */
 :root {
   --tabstrip: #202020;
   --surface: #272727;

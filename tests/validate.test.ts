@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-// status.ts 는 React 훅을 쓰므로 알림만 가로챈다
+// status.ts uses React hooks, so only the notice (showNotice) is mocked
 vi.mock('../src/editor/status', () => ({ showNotice: vi.fn() }));
 
 import { countInvalidMath, warnInvalidMath } from '../src/editor/serialize/validate';

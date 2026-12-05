@@ -399,7 +399,7 @@ describe('formatAlignedForExport', () => {
   });
 });
 
-// ---------- 출력은 KaTeX 디스플레이 모드에서 파싱된다 ----------
+// ---------- The output parses in KaTeX display mode ----------
 
 describe('aligned output parses in KaTeX (display mode)', () => {
   const inputs = [

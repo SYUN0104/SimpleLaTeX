@@ -11,8 +11,8 @@ import { LatexClipboard } from './serialize/clipboard';
 import { attachEditor, devNotes } from '../state/workspace';
 
 /**
- * 문장과 수식을 함께 편집하는 영역. Tiptap 인스턴스는 React 밖에서 직접 만들고, 노트를 바꿀 때도 하나를 계속 쓴다
- * (노트별 state 를 바꿔 끼운다, noteSwitch.ts). fontSize 는 배율을 곱한 편집 영역 글자 크기(px).
+ * Editor area for text and math together. The Tiptap instance is created directly outside React, and the same one is kept when the note changes
+ * (each note's state is swapped in, noteSwitch.ts). fontSize is the editor area font size (px) with the zoom applied.
  */
 export function Editor({ fontSize }: { fontSize: number }) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -23,9 +23,9 @@ export function Editor({ fontSize }: { fontSize: number }) {
       extensions: [Document, Paragraph, Text, UndoRedo, MathInline, MathBlock, MathKeymap, LatexClipboard],
       content: { type: 'doc', content: [{ type: 'paragraph' }] },
     });
-    // 선택된 노트를 열고 편집기에 포커스를 준다
+    // Opens the selected note and focuses the editor
     const detach = attachEditor(editor);
-    // 테스트가 문서·노트 상태를 읽을 수 있게 개발 모드에서만 노출한다
+    // Exposed only in dev mode so tests can read the document and note state
     const devWindow = window as unknown as { __simplelatex?: { editor: TiptapEditor; notes: typeof devNotes } };
     if (import.meta.env.DEV) devWindow.__simplelatex = { editor, notes: devNotes };
     return () => {

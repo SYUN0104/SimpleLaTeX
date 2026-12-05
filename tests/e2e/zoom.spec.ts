@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-// Phase 4 B: 배율 (3.7). 50%–300%, 10% 단위, 편집 영역 글자 크기 = 15px × 배율.
+// Phase 4 B: zoom (docs/spec.md §3.7). 50%–300% in 10% steps; editor area font size = 15px × zoom.
 
 async function pressKeys(page: Page, keys: string): Promise<void> {
   for (const ch of keys) {
@@ -118,7 +118,7 @@ test.describe('keyboard zoom', () => {
         new Promise<boolean>((resolve) => {
           window.addEventListener('keydown', (e) => resolve(e.defaultPrevented), { once: false, capture: false });
           window.dispatchEvent(new KeyboardEvent('keydown', { key: '=', ctrlKey: true, bubbles: true, cancelable: true }));
-          // 위 이벤트는 같은 단계에서 동기 처리되므로 바로 결과가 나온다
+          // The event above is handled synchronously in the same step, so the result is available immediately
         }),
     );
     expect(prevented).toBe(true);

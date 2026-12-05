@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { CATALOG_GROUPS, shortcutCatalog } from '../src/editor/mathlive/shortcutCatalog';
 import { CUSTOM_SHORTCUTS, REMOVED_SHORTCUTS } from '../src/editor/mathlive/shortcuts';
 
-// 5장 I 보정 항목: 사용자가 치는 단축어가 아니라 내장 항목의 출력만 바꾼 것이라 카탈로그에 없다.
+// docs/spec.md §5 I compatibility fixes only change the output of built-in entries and are not inline shortcuts the user
+// types, so the catalog does not include them.
 const CORRECTION_KEYS = new Set(["''", '∂', '∆', '?=', '//']);
 
 const allTriggers = shortcutCatalog.flatMap((e) => e.triggers);
@@ -61,7 +62,7 @@ describe('shortcutCatalog consistency', () => {
   });
 });
 
-// 5장 A-G 의 대표 입력이 분류별로 들어 있는지 (PLAN.md 5장 표)
+// Whether each category holds the representative inputs of docs/spec.md §5 A–G (the §5 tables)
 const REPRESENTATIVES: Record<string, string[]> = {
   구조: ['/', '^', '_', 'sqrt', 'cbrt', 'nthroot', '(', '[', '{', 'abs', 'norm', 'pmat', 'bmat'],
   함수: [

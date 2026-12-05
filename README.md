@@ -1,21 +1,23 @@
 # SimpleLaTeX
 
-문제 풀이용 간편 LaTeX 입력기. 메모장처럼 문장을 쓰다가 `Ctrl+M` 으로 수식에 들어가면 `sqrt`, `/`, `alpha` 같은 단축어가 바로 수식으로 바뀌고, 복사하면 `$...$` 가 섞인 LaTeX 텍스트로 나온다. Obsidian, Notion 처럼 LaTeX 를 렌더하는 곳에 그대로 붙여 넣을 수 있다.
+English | [한국어](README.ko.md)
 
-> **프로토타입 (v0.1.0)** — 계획한 기능은 모두 동작하지만 실사용 피드백 전 단계다. 브라우저에서 도는 로컬 웹앱이며 서버로 아무것도 보내지 않는다.
+A minimal LaTeX input editor for writing out problem solutions. You write text as in Notepad, and when you enter math with `Ctrl+M`, inline shortcuts such as `sqrt`, `/` and `alpha` turn into math as you type. Copying produces LaTeX text mixed with `$...$`, which you can paste as is into apps that render LaTeX, such as Obsidian and Notion.
 
-## 기능
+> **Prototype (v0.1.0)** — Every planned feature works, but the app has not yet had feedback from real use. It is a local web app that runs in the browser and sends nothing to a server.
 
-- **문장 + 수식 편집**: 인라인 수식(`Ctrl+M`), 블록 수식(`Ctrl+Shift+M`). 수식 편집기는 [MathLive](https://mathlive.io/), 문서 편집기는 [Tiptap](https://tiptap.dev/).
-- **수식 단축어**: 분수 `/`, 첨자 `^` `_`, `sqrt`, 그리스 문자(`alpha`, `theta` …), 미적분(`int`, `sum`, `lim` …), 벡터·물리 표기(`vec`, `hat`, `dot` …), 단위(`3mm`, `5kg` …). 전체 목록은 앱의 단축키 일람(`Ctrl+/`)에서 검색할 수 있다.
-- **여러 줄 정렬**: 블록 수식에서 `Enter` 로 줄을 더하면 첫 관계 연산자(`=` 등) 기준으로 맞춰지고 `aligned` 환경으로 나간다.
-- **LaTeX 로 복사·내보내기**: 선택 영역 `Ctrl+C`, 노트 전체 `Ctrl+Shift+C`, `.md` 파일로 내보내기 `Ctrl+S`. 다른 곳에서 렌더되지 않을 명령은 표준 명령으로 바꾸거나 상태 표시줄에 경고한다.
-- **노트 탭**: 여러 노트를 탭으로 열고, 브라우저 저장소(localStorage)에 자동 저장한다. 새로고침해도 탭·내용·배율이 그대로다.
-- **설정**: 테마(시스템 따름 / 어둡게 / 밝게), 모든 노트를 JSON 파일로 내보내기·가져오기(백업).
+## Features
 
-## 시작하기
+- **Text + math editing**: inline math (`Ctrl+M`), block math (`Ctrl+Shift+M`). The math editor is [MathLive](https://mathlive.io/), the document editor is [Tiptap](https://tiptap.dev/).
+- **Inline shortcuts**: fractions `/`, superscripts and subscripts `^` `_`, `sqrt`, Greek letters (`alpha`, `theta` …), calculus (`int`, `sum`, `lim` …), vector and physics notation (`vec`, `hat`, `dot` …), units (`3mm`, `5kg` …). The full list is searchable in the app's shortcut panel (`Ctrl+/`).
+- **Multi-line alignment**: in block math, lines added with `Enter` are aligned at the first relation operator (`=` and the like), and the output uses the `aligned` environment.
+- **Copy and export as LaTeX**: selection `Ctrl+C`, whole note `Ctrl+Shift+C`, export to a `.md` file `Ctrl+S`. Commands that would not render elsewhere are replaced with standard commands, or a warning appears in the status bar.
+- **Note tabs**: open several notes in tabs; they are saved automatically to browser storage (localStorage). Tabs, content and zoom survive a reload.
+- **Settings**: theme (`시스템 따름` (Follow system) / `어둡게` (Dark) / `밝게` (Light)), export and import of all notes as a JSON file (backup).
 
-필요한 것: [Node.js](https://nodejs.org/) 22.12 이상(개발은 24에서 확인), npm, Chrome(확인은 Chrome 에서만 했다).
+## Getting started
+
+Requirements: [Node.js](https://nodejs.org/) 22.12 or later (development verified on 24), npm, Chrome (tested only in Chrome).
 
 ```bash
 git clone https://github.com/SYUN0104/SimpleLaTeX.git
@@ -24,75 +26,78 @@ npm install
 npm run dev
 ```
 
-브라우저에서 <http://localhost:5173> 을 연다.
+Open <http://localhost:5173> in the browser.
 
-배포용으로 빌드해 쓰려면:
+To build for deployment:
 
 ```bash
-npm run build     # dist/ 에 정적 파일 생성
-npm run preview   # 빌드 결과를 http://localhost:4173 에서 확인
+npm run build     # writes static files to dist/
+npm run preview   # serves the build at http://localhost:4173 for checking
 ```
 
-`dist/` 는 정적 파일뿐이라 아무 정적 웹 서버에 올려도 된다.
+`dist/` contains only static files, so any static web server can host it.
 
-## 사용법
+## Usage
 
-| 분류 | 동작 | 키 |
+| Category | Action | Keys |
 |---|---|---|
-| 모드 | 인라인 수식 넣기 / 나가기 | `Ctrl+M` |
-| | 블록 수식 넣기 | `Ctrl+Shift+M` |
-| | 수식에서 나가기 | `Esc` |
-| | 블록 수식에서 줄 추가 | `Enter` |
-| 파일 | 새 노트 | `Alt+N` |
-| | 노트 열기 | `Ctrl+O` |
-| | 이름 바꾸기 | `F2` |
-| | `.md` 파일로 내보내기 | `Ctrl+S` |
-| 편집 | 실행 취소 / 다시 실행 | `Ctrl+Z` / `Ctrl+Y` |
-| | 선택 영역을 LaTeX 로 복사 | `Ctrl+C` |
-| | 전체를 LaTeX 로 복사 | `Ctrl+Shift+C` |
-| 보기 | 단축키 일람 | `Ctrl+/` |
-| | 확대 / 축소 / 원래 크기 | `Ctrl+휠`, `Ctrl` + `+` / `-` / `0` |
+| `모드` (Modes) | `인라인 수식 넣기 / 나가기` (Insert / exit inline math) | `Ctrl+M` |
+| | `블록 수식 넣기` (Insert block math) | `Ctrl+Shift+M` |
+| | `수식에서 나가기` (Exit math) | `Esc` |
+| | `블록 수식에서 줄 추가` (Add a line in block math) | `Enter` |
+| `파일` (File) | `새 노트` (New note) | `Alt+N` |
+| | `노트 열기` (Open note) | `Ctrl+O` |
+| | `이름 바꾸기` (Rename) | `F2` |
+| | `파일로 내보내기` (Export to file; writes a `.md` file) | `Ctrl+S` |
+| `편집` (Edit) | `실행 취소 / 다시 실행` (Undo / Redo) | `Ctrl+Z` / `Ctrl+Y` |
+| | `선택 영역을 LaTeX로 복사` (Copy selection as LaTeX) | `Ctrl+C` |
+| | `전체를 LaTeX로 복사` (Copy all as LaTeX) | `Ctrl+Shift+C` |
+| `보기` (View) | `단축키 일람` (Shortcut panel) | `Ctrl+/` |
+| | `확대 / 축소 / 원래 크기` (Zoom in / Zoom out / Original size) | `Ctrl+휠` (Ctrl + mouse wheel), `Ctrl` + `+` / `-` / `0` |
 
-- `Ctrl+N`, `Ctrl+T`, `Ctrl+W` 는 브라우저가 먼저 가져가므로 새 노트는 `Alt+N`, 탭 닫기는 마우스로 한다.
-- 수식 안에서는 영문 입력 상태여야 단축어가 동작한다. 한글 입력 상태로 치면 상태 표시줄에 안내가 뜬다.
+- The browser takes `Ctrl+N`, `Ctrl+T` and `Ctrl+W` first, so a new note is `Alt+N` and tabs are closed with the mouse.
+- Inside math, inline shortcuts work only in English input mode. Typing in Korean input mode shows a notice in the status bar.
 
-예: 문장 `원의 방정식은 ` 을 치고 `Ctrl+M` → 수식에 `x^2+y^2=r^2` → `Esc` → `Ctrl+Shift+C` 로 복사하면 `원의 방정식은 $x^2+y^2=r^2$`.
+Example: type the text `원의 방정식은 ` (example input, "The equation of the circle is "), then `Ctrl+M` → `x^2+y^2=r^2` in the math → `Esc` → copy with `Ctrl+Shift+C`, and you get `원의 방정식은 $x^2+y^2=r^2$`.
 
-### 저장과 백업
+### Saving and backup
 
-노트는 이 브라우저의 localStorage 에만 저장된다. 브라우저 데이터를 지우면 노트도 사라지므로, 톱니바퀴 → **모든 노트 내보내기** 로 가끔 백업 파일(`simplelatex-backup-YYYY-MM-DD.json`)을 받아 두자. 다른 브라우저·PC 에서는 **가져오기** 로 옮길 수 있다. 같은 노트가 있으면 더 최근에 고친 쪽을 남긴다.
+Notes are stored only in this browser's localStorage. Clearing the browser data deletes the notes too, so download a backup file (`simplelatex-backup-YYYY-MM-DD.json`) now and then with the gear icon → **`모든 노트 내보내기…`** (Export all notes…). In another browser or on another PC, bring the notes over with **`가져오기…`** (Import…). Where the same note exists, the more recently edited copy is kept.
 
-## 개발
+## Development
 
-| 명령 | 내용 |
+| Command | Purpose |
 |---|---|
-| `npm run dev` | 개발 서버 (http://localhost:5173) |
-| `npm run typecheck` | 타입 검사 |
-| `npm test` | 단위 테스트 (Vitest) |
-| `npm run test:e2e` | 브라우저 테스트 (Playwright, 시스템에 설치된 Chrome 사용. 전체 약 15분) |
-| `npm run build` | 타입 검사 + 빌드 |
+| `npm run dev` | Dev server (http://localhost:5173) |
+| `npm run typecheck` | Type check |
+| `npm test` | Unit tests (Vitest) |
+| `npm run test:e2e` | Browser tests (Playwright, uses the system Chrome; the full run takes about 15 minutes) |
+| `npm run build` | Type check + build |
 
-수식 단축어 표는 `src/editor/mathlive/shortcuts.ts`, 단축키 일람에 보이는 목록은 `src/editor/mathlive/shortcutCatalog.ts` 에 있다. 둘이 어긋나면 테스트가 실패한다.
+The confirmed spec (screen, features, all keyboard shortcuts and inline shortcuts, structure) is in [`docs/spec.md`](docs/spec.md), the screen mockup in [`docs/mockup.html`](docs/mockup.html), and the manual checklist for items that automation cannot verify in [`docs/manual-checklist.md`](docs/manual-checklist.md). Guidance for coding agents is in [`AGENTS.md`](AGENTS.md).
+
+The inline shortcut table is in `src/editor/mathlive/shortcuts.ts`, and the list shown in the shortcut panel is in `src/editor/mathlive/shortcutCatalog.ts`. A test fails when the two drift apart.
 
 ```
 src/
-  shell/      탭 줄, 메뉴, 상태 표시줄, 단축키 일람, 설정 팝업 (React)
-  commands/   모든 동작·단축키 정의, 전역 키 처리, 복사·내보내기
-  editor/     Tiptap 편집기, 수식 노드(MathLive), 단축어, LaTeX 변환
-  state/      노트·세션 저장, 자동 저장, 백업
-  styles/     테마 색·크기, 화면 배치
-tests/        Vitest 단위 테스트, e2e/ Playwright 테스트
+  shell/      tab bar, menus, status bar, shortcut panel, settings popover (React)
+  commands/   definitions of all actions and keyboard shortcuts, global key handling, copy and export
+  editor/     Tiptap editor, math nodes (MathLive), inline shortcuts, LaTeX conversion
+  state/      saving notes and the session, autosave, backup
+  styles/     theme colors and sizes, screen layout
+tests/        Vitest unit tests, e2e/ Playwright tests
+docs/         spec, screen mockup, manual checklist
 ```
 
-기술 스택: TypeScript, React, Vite, Tiptap 3, MathLive 0.111.4(0.x 라 버전 고정), KaTeX(렌더 가능 여부 검사), Tabler Icons.
+Tech stack: TypeScript, React, Vite, Tiptap 3, MathLive 0.111.4 (version pinned because it is 0.x), KaTeX (checks whether math renders elsewhere), Tabler Icons.
 
-## 알려진 제한
+## Known limitations
 
-- 여러 줄 수식에서 `End` 는 지금 줄이 아니라 마지막 줄 끝으로 가고, 칸 맨 앞 `Backspace` 로 윗줄과 합쳐지지 않는다.
-- 상태 표시줄을 숨기면 저장 실패 알림이 보이지 않는다.
-- 앱을 브라우저 탭 두 개에 열면 한쪽의 저장을 다른 쪽이 덮을 수 있다.
-- 모바일·터치 입력은 고려하지 않았다.
+- In multi-line math, `End` goes to the end of the last line instead of the current line, and `Backspace` at the start of a cell does not merge the line with the one above.
+- When the status bar is hidden, the `저장 실패` (Save failed) notice is not visible.
+- If the app is open in two browser tabs, one tab's saves can overwrite the other's.
+- Mobile and touch input were not considered.
 
-## 라이선스
+## License
 
 [MIT](LICENSE)

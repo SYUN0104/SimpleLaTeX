@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimpleLaTeX screen mockup (confirmed, 2nd revision)</title>
+<!--
+  Static mockup of the confirmed UI design. It is not app code; it is the reference for shape, dimensions and colors.
+  - The three menus and the keyboard icon can be clicked. Typing does not work.
+  - Math is drawn with KaTeX. The real app uses MathLive.
+  - The theme follows the OS setting. Append ?theme=dark or ?theme=light to the URL to fix it.
+  See spec.md §2 for dimensions and colors.
+-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root {
+  --tabstrip: #202020;
+  --surface: #272727;
+  --surface-hover: rgba(255, 255, 255, 0.07);
+  --popup: #2c2c2c;
+  --text: #ffffff;
+  --text-2: #c5c5c5;
+  --text-3: #8a8a8a;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --accent: #60cdff;
+  --accent-wash: rgba(96, 205, 255, 0.12);
+  --warn: #ffb347;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --tabstrip: #f3f3f3;
+    --surface: #ffffff;
+    --surface-hover: rgba(0, 0, 0, 0.05);
+    --popup: #ffffff;
+    --text: #1a1a1a;
+    --text-2: #5f5f5f;
+    --text-3: #8a8a8a;
+    --line: rgba(0, 0, 0, 0.08);
+    --line-strong: rgba(0, 0, 0, 0.16);
+    --accent: #005fb8;
+    --accent-wash: rgba(0, 95, 184, 0.08);
+    --warn: #9a5b00;
+  }
+}
+:root[data-theme="light"] {
+  --tabstrip: #f3f3f3;
+  --surface: #ffffff;
+  --surface-hover: rgba(0, 0, 0, 0.05);
+  --popup: #ffffff;
+  --text: #1a1a1a;
+  --text-2: #5f5f5f;
+  --text-3: #8a8a8a;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.16);
+  --accent: #005fb8;
+  --accent-wash: rgba(0, 95, 184, 0.08);
+  --warn: #9a5b00;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--surface);
+  color: var(--text);
+  font-family: "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+/* Tab bar: 33px */
+.tabs { display: flex; align-items: flex-end; height: 33px; padding: 5px 6px 0; background: var(--tabstrip); flex: none; overflow-x: auto; }
+.app-icon { display: flex; align-items: center; height: 28px; padding: 0 8px 0 4px; color: var(--accent); font-size: 15px; }
+.tab { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex: none; width: 150px; height: 28px; padding: 0 8px 0 10px; color: var(--text-2); border-radius: 6px 6px 0 0; cursor: pointer; white-space: nowrap; }
+.tab .ti { font-size: 12px; visibility: hidden; }
+.tab:hover .ti, .tab.on .ti { visibility: visible; }
+.tab.on { background: var(--surface); color: var(--text); font-weight: 600; }
+.tab-new { display: flex; align-items: center; height: 28px; padding: 0 10px; color: var(--text-2); font-size: 14px; cursor: pointer; }
+
+/* Menu bar: 30px */
+.bar { display: flex; align-items: center; height: 30px; padding: 0 6px; position: relative; flex: none; border-bottom: 1px solid var(--line); }
+.menu { position: relative; padding: 3px 8px; border-radius: 4px; line-height: 18px; cursor: pointer; }
+.menu:hover, .menu.open, .icon:hover { background: var(--surface-hover); }
+.icon { display: flex; align-items: center; justify-content: center; width: 26px; height: 24px; border-radius: 4px; color: var(--text-2); font-size: 15px; cursor: pointer; }
+.bar-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; }
+.bar-right { margin-left: auto; display: flex; gap: 2px; }
+.dd { display: none; position: absolute; top: 26px; left: 0; min-width: 210px; padding: 3px; background: var(--popup); border: 1px solid var(--line-strong); border-radius: 6px; z-index: 5; font-weight: 400; }
+.menu.open .dd { display: block; }
+.dd-item { display: flex; justify-content: space-between; gap: 20px; padding: 4px 9px; border-radius: 4px; }
+.dd-item:hover { background: var(--surface-hover); }
+.dd-item span:last-child { color: var(--text-3); }
+.dd-sep { height: 1px; background: var(--line); margin: 3px 0; }
+
+/* Editor area + shortcut panel */
+.main { display: flex; flex: 1; min-height: 0; }
+.editor { flex: 1; min-width: 0; padding: 14px 18px; font-size: 15px; line-height: 2; overflow: auto; user-select: text; }
+.math-editing { outline: 1px solid var(--accent); background: var(--accent-wash); border-radius: 3px; padding: 1px 3px; }
+.caret { border-left: 1.5px solid var(--accent); margin-left: 1px; }
+.block-math { text-align: center; margin: 8px 0; }
+.keys { display: none; flex: none; width: 214px; padding: 8px 12px 12px; border-left: 1px solid var(--line); overflow: auto; }
+.keys.open { display: block; }
+.keys-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.keys input { width: 100%; height: 26px; margin-top: 6px; padding: 0 8px; font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line-strong); border-radius: 4px; outline: none; }
+.keys input:focus { border-color: var(--accent); }
+.keys h3 { font-size: 11px; font-weight: 400; color: var(--text-3); margin: 10px 0 3px; }
+.keys-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 0; }
+kbd { font-family: Consolas, monospace; font-size: 11px; background: var(--surface-hover); border-radius: 3px; padding: 1px 5px; white-space: nowrap; }
+
+/* Status bar: 24px */
+.status { display: flex; align-items: center; height: 24px; flex: none; font-size: 11px; color: var(--text-2); background: var(--tabstrip); border-top: 1px solid var(--line); }
+.status span { padding: 0 12px; }
+.status span + span { border-left: 1px solid var(--line); }
+.status .mode-math { color: var(--accent); }
+.status .right { margin-left: auto; }
+</style>
+</head>
+<body>
+
+<div class="tabs">
+  <div class="app-icon"><i class="ti ti-notes"></i></div>
+  <div class="tab">전자기 과제 <i class="ti ti-x"></i></div>
+  <div class="tab on">역학 3번 <i class="ti ti-x"></i></div>
+  <div class="tab-new" title="새 노트 (Alt+N)"><i class="ti ti-plus"></i></div>
+</div>
+
+<div class="bar">
+  <div class="menu">파일
+    <div class="dd">
+      <div class="dd-item"><span>새 노트</span><span>Alt+N</span></div>
+      <div class="dd-item"><span>노트 열기</span><span>Ctrl+O</span></div>
+      <div class="dd-item"><span>이름 바꾸기</span><span>F2</span></div>
+      <div class="dd-sep"></div>
+      <div class="dd-item"><span>파일로 내보내기</span><span>Ctrl+S</span></div>
+      <div class="dd-sep"></div>
+      <div class="dd-item"><span>노트 삭제</span><span></span></div>
+    </div>
+  </div>
+  <div class="menu">편집
+    <div class="dd">
+      <div class="dd-item"><span>실행 취소</span><span>Ctrl+Z</span></div>
+      <div class="dd-item"><span>다시 실행</span><span>Ctrl+Y</span></div>
+      <div class="dd-sep"></div>
+      <div class="dd-item"><span>인라인 수식 넣기</span><span>Ctrl+M</span></div>
+      <div class="dd-item"><span>블록 수식 넣기</span><span>Ctrl+Shift+M</span></div>
+      <div class="dd-sep"></div>
+      <div class="dd-item"><span>전체를 LaTeX로 복사</span><span>Ctrl+Shift+C</span></div>
+    </div>
+  </div>
+  <div class="menu">보기
+    <div class="dd">
+      <div class="dd-item" data-toggle-keys><span>단축키 일람</span><span>Ctrl+/</span></div>
+      <div class="dd-sep"></div>
+      <div class="dd-item"><span>확대</span><span>Ctrl++</span></div>
+      <div class="dd-item"><span>축소</span><span>Ctrl+-</span></div>
+      <div class="dd-item"><span>원래 크기</span><span>Ctrl+0</span></div>
+      <div class="dd-sep"></div>
+      <div class="dd-item"><span>상태 표시줄</span><span></span></div>
+    </div>
+  </div>
+
+  <div class="bar-center">
+    <div class="icon" title="인라인 수식 (Ctrl+M)"><i class="ti ti-math-function"></i></div>
+    <div class="icon" title="블록 수식 (Ctrl+Shift+M)"><i class="ti ti-square-root-2"></i></div>
+    <div class="icon" title="전체를 LaTeX로 복사 (Ctrl+Shift+C)"><i class="ti ti-copy"></i></div>
+  </div>
+
+  <div class="bar-right">
+    <div class="icon" title="단축키 일람 (Ctrl+/)" data-toggle-keys><i class="ti ti-keyboard"></i></div>
+    <div class="icon" title="설정"><i class="ti ti-settings"></i></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="editor">
+    <div>질량 <span data-tex="m"></span> 인 물체에 힘이 작용하므로 <span class="math-editing"><span data-tex="\vec{F} = m\vec{a}"></span><span class="caret">&nbsp;</span></span></div>
+    <div>등가속도 운동이므로 <span data-tex="v = v_0 + at"></span> 이다.</div>
+    <div class="block-math" data-display data-tex="\begin{aligned} v^2 &= v_0^2 + 2as \\ &= 0 + 2(9.8)(10) \\ &= 196 \end{aligned}"></div>
+    <div>따라서 <span data-tex="v = \sqrt{196} = 14"></span> 이다.</div>
+  </div>
+
+  <div class="keys" id="keys">
+    <div class="keys-head">
+      <span>단축키 일람</span>
+      <div class="icon" style="width:22px;height:20px;font-size:13px" data-toggle-keys title="닫기"><i class="ti ti-x"></i></div>
+    </div>
+    <input type="text" placeholder="sqrt" aria-label="단축키 검색">
+    <h3>모드</h3>
+    <div class="keys-row"><span>인라인 수식</span><kbd>Ctrl+M</kbd></div>
+    <div class="keys-row"><span>블록 수식</span><kbd>Ctrl+Shift+M</kbd></div>
+    <div class="keys-row"><span>수식에서 나가기</span><kbd>Esc</kbd></div>
+    <h3>수식 입력</h3>
+    <div class="keys-row"><span>분수</span><kbd>/</kbd></div>
+    <div class="keys-row"><span>제곱근</span><kbd>sqrt</kbd></div>
+    <div class="keys-row"><span>벡터</span><kbd>vec</kbd></div>
+    <div class="keys-row"><span>시간 미분</span><kbd>dot</kbd></div>
+    <div class="keys-row"><span>쌍곡선 사인</span><kbd>sinh</kbd></div>
+    <div class="keys-row" style="color:var(--text-3)"><span>… 분류별로 이어짐</span></div>
+  </div>
+</div>
+
+<div class="status">
+  <span>줄 1, 열 24</span>
+  <span>132자</span>
+  <span class="mode-math">수식 모드</span>
+  <span class="right">100%</span>
+  <span>자동 저장됨</span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+(function () {
+  var theme = new URLSearchParams(location.search).get('theme');
+  if (theme === 'dark' || theme === 'light') document.documentElement.setAttribute('data-theme', theme);
+
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    var tex = el.getAttribute('data-tex');
+    if (window.katex) katex.render(tex, el, { displayMode: el.hasAttribute('data-display'), throwOnError: false });
+    else el.textContent = tex;
+  });
+
+  var menus = document.querySelectorAll('.menu');
+  function closeMenus() { menus.forEach(function (m) { m.classList.remove('open'); }); }
+  menus.forEach(function (m) {
+    m.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var wasOpen = m.classList.contains('open');
+      closeMenus();
+      if (!wasOpen) m.classList.add('open');
+    });
+  });
+  document.addEventListener('click', closeMenus);
+
+  var keys = document.getElementById('keys');
+  document.querySelectorAll('[data-toggle-keys]').forEach(function (el) {
+    el.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      closeMenus();
+      keys.classList.toggle('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>

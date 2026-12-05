@@ -1,4 +1,4 @@
-// 세션: 열린 탭, 선택된 탭, 배율, 테마, 패널·상태 표시줄 보임 (PLAN 8장 저장 데이터).
+// Session: open tabs, selected tab, zoom, theme, panel and status bar visibility (stored data in docs/spec.md §8).
 import { readItem, SESSION_KEY } from './storage';
 import { clampZoom, ZOOM_DEFAULT } from './zoom';
 
@@ -28,8 +28,8 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
 /**
- * 저장된 세션 문자열 → Session. 깨진 JSON, 객체가 아님, 버전이 다르면 null.
- * 버전이 맞으면 항목 하나가 이상해도 그 항목만 기본값으로 둔다.
+ * Stored session string → Session. null for broken JSON, a non-object, or a different version.
+ * If the version matches, an invalid field falls back to its default on its own; the rest is kept.
  */
 export function parseSession(raw: string | null): Session | null {
   if (raw === null || raw === '') return null;

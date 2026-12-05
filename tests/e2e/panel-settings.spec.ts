@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { shortcutCatalog } from '../../src/editor/mathlive/shortcutCatalog';
 
-// Phase 5 B: 단축키 일람 패널(열고 닫기·검색·실제 동작), 설정 팝업(테마), 백업 내보내기·가져오기.
-// 지시서 .omc/plans/phase-5.md 의 "테스트" 목록을 따른다. 구현은 보지 않고 명세(DOM 계약)로만 쓴다.
+// Phase 5 B: shortcut panel (open and close, search, real behavior), settings popover (theme), backup export and import.
+// Follows the "tests" list in the instruction doc .omc/plans/phase-5.md. Written from the spec (DOM contract), not the implementation.
 
 // ---------- helpers ----------
 
@@ -31,7 +31,7 @@ async function expectMathMode(page: Page): Promise<void> {
   await expect(modeCell(page)).toContainText('수식 모드');
 }
 
-/** 포커스가 본문 편집기(ProseMirror) 안에 있다 */
+/** Focus is inside the main editor (ProseMirror) */
 const inEditor = (page: Page): Promise<boolean> =>
   page.evaluate(() => document.activeElement?.closest('.ProseMirror') != null);
 
@@ -72,13 +72,13 @@ const noteKeys = (page: Page): Promise<string[]> =>
 const storedRaw = (page: Page, key: string): Promise<string | null> =>
   page.evaluate((k) => localStorage.getItem(k), key);
 
-// 패널
+// Panel
 const panel = (page: Page) => page.locator('.keys');
 const searchBox = (page: Page) => page.locator('.keys input');
 const rows = (page: Page) => page.locator('.keys .keys-row');
 const keyboardIcon = (page: Page) => page.locator('[title^="단축키 일람"]:not(.dd-item)').first();
 
-// 설정
+// Settings
 const settings = (page: Page) => page.locator('.settings');
 const gearIcon = (page: Page) => page.locator('[title^="설정"]:not(.dd-item)').first();
 const themeItem = (page: Page, choice: 'system' | 'dark' | 'light') =>
@@ -99,7 +99,7 @@ async function pickTheme(page: Page, choice: 'system' | 'dark' | 'light'): Promi
   await themeItem(page, choice).click();
 }
 
-// 백업 파일 만들기
+// Building backup files
 const para = (text: string): PMNode => ({ type: 'paragraph', content: [{ type: 'text', text }] });
 const mkNote = (id: string, text: string, updatedAt: number, title = text) => ({
   version: 1,
@@ -109,7 +109,7 @@ const mkNote = (id: string, text: string, updatedAt: number, title = text) => ({
   doc: { type: 'doc', content: [para(text)] },
   updatedAt,
 });
-/** 테스트는 node 에서 돈다. tsconfig 에 node 타입이 없어 전역 Buffer 를 이렇게 꺼낸다 (setInputFiles 는 Buffer 를 받는다) */
+/** Tests run in node. tsconfig has no node types, so the global Buffer is fetched this way (setInputFiles takes a Buffer) */
 const NodeBuffer = (globalThis as unknown as { Buffer: { from(s: string): Uint8Array } }).Buffer;
 const backupFile = (notes: unknown[], broken: Record<string, string> = {}, extra: Record<string, unknown> = {}) => ({
   name: 'simplelatex-backup-test.json',
@@ -122,7 +122,7 @@ const rawFile = (text: string) => ({
   buffer: NodeBuffer.from(text),
 });
 
-/** confirm 을 기록하고 accept/dismiss 한다. 호출 뒤 messages 로 확인 */
+/** Records each confirm and accepts/dismisses it. Check them through messages after the call */
 function handleDialogs(page: Page, accept: boolean): string[] {
   const messages: string[] = [];
   page.on('dialog', (d) => {
@@ -135,7 +135,7 @@ function handleDialogs(page: Page, accept: boolean): string[] {
 const IMPORT_CONFIRM = (n: number): string =>
   `노트 ${n}개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다.`;
 
-/** 숨은 file input 에 파일을 넣는다 (정확한 위치는 명세에 없어 input[type=file] 하나로 본다) */
+/** Puts a file into the hidden file input (the spec does not give its exact place, so it is taken as the single input[type=file]) */
 async function importFile(page: Page, file: { name: string; mimeType: string; buffer: Uint8Array }): Promise<void> {
   await openSettings(page);
   await page.locator('input[type=file]').setInputFiles(file);
@@ -149,7 +149,7 @@ test.beforeEach(async ({ page }) => {
   await expect(modeCell(page)).toContainText('문장 모드');
 });
 
-// ---------- 패널 열고 닫기 ----------
+// ---------- Opening and closing the panel ----------
 
 test.describe('shortcut panel: open and close', () => {
   test('is closed by default (no .keys in the DOM)', async ({ page }) => {
@@ -271,7 +271,7 @@ test.describe('shortcut panel: open and close', () => {
   });
 });
 
-// ---------- 패널 내용 ----------
+// ---------- Panel content ----------
 
 test.describe('shortcut panel: content', () => {
   test.beforeEach(async ({ page }) => {
@@ -320,7 +320,7 @@ test.describe('shortcut panel: content', () => {
   });
 });
 
-// ---------- 검색 ----------
+// ---------- Search ----------
 
 test.describe('shortcut panel: search', () => {
   test.beforeEach(async ({ page }) => {
@@ -458,7 +458,7 @@ test.describe('shortcut panel: search', () => {
     await page.keyboard.type('vec');
     await page.keyboard.press('Escape');
     await page.keyboard.press('Escape');
-    await page.keyboard.press('y'); // 기다리지 않고 바로
+    await page.keyboard.press('y'); // Right away, without waiting
     await expect.poll(async () => strip(await mathValue(page))).toBe('xy');
     await expect(searchBox(page)).toHaveValue('');
     expect(await activeTag(page)).toBe('MATH-FIELD');
@@ -470,7 +470,7 @@ test.describe('shortcut panel: search', () => {
     await pressKeys(page, 'a=b');
     await page.keyboard.press('Enter');
     await pressKeys(page, 'c=d');
-    await page.keyboard.press('Enter'); // 빈 줄: 검색 칸으로 나가면 정리된다
+    await page.keyboard.press('Enter'); // Empty line: it is cleaned up when focus moves to the search box
     await searchBox(page).click();
     await page.keyboard.press('Escape');
     await page.keyboard.press('e');
@@ -497,9 +497,9 @@ test.describe('shortcut panel: search', () => {
   });
 });
 
-// ---------- 카탈로그와 실제 단축어 표 ----------
+// ---------- The catalog vs the real inline shortcut table ----------
 
-// 키 입력 자체로 동작해 단축어 표에 없는 trigger (A 단계 결과)
+// Triggers that work through plain key input and so are not in the inline shortcut table (Stage A result)
 const NOT_IN_TABLE = new Set(['/', '^', '_', '(', '[', '{']);
 
 test.describe('catalog vs the live shortcut table', () => {
@@ -518,7 +518,7 @@ test.describe('catalog vs the live shortcut table', () => {
   });
 });
 
-// ---------- 실제로 쳐 보기 ----------
+// ---------- Actually typing them ----------
 
 const TYPED_CASES: Array<[group: string, keys: string, expected: string | RegExp]> = [
   ['구조', 'sqrtx', '\\sqrt{x}'],
@@ -558,7 +558,7 @@ test.describe('catalog entries typed one key at a time in a formula', () => {
   });
 });
 
-// ---------- 패널에 표시된 명령 단축키 ----------
+// ---------- Command keyboard shortcuts shown in the panel ----------
 
 test.describe('command shortcuts shown in the panel really work', () => {
   test('Alt+N adds a tab (새 노트)', async ({ page }) => {
@@ -590,7 +590,7 @@ test.describe('command shortcuts shown in the panel really work', () => {
   });
 });
 
-// ---------- 설정 팝업 ----------
+// ---------- Settings popover ----------
 
 test.describe('settings popup', () => {
   test('is closed by default', async ({ page }) => {
@@ -677,7 +677,7 @@ test.describe('settings popup', () => {
   });
 });
 
-// ---------- 테마 ----------
+// ---------- Theme ----------
 
 test.describe('theme', () => {
   test('defaults to 시스템 따름 with no data-theme', async ({ page }) => {
@@ -742,7 +742,7 @@ test.describe('theme', () => {
   });
 });
 
-// ---------- 백업: 내보내기 ----------
+// ---------- Backup: export ----------
 
 async function exportBackup(page: Page): Promise<{ name: string; json: Record<string, unknown> }> {
   await openSettings(page);
@@ -851,7 +851,7 @@ test.describe('backup export', () => {
   });
 });
 
-// ---------- 백업: 가져오기 ----------
+// ---------- Backup: import ----------
 
 test.describe('backup import', () => {
   const FUTURE = Date.now() + 10 * 24 * 3600 * 1000;
@@ -1011,7 +1011,7 @@ test.describe('backup import', () => {
     await expect(modeCell(page)).toContainText('노트 2개를 가져왔습니다');
     expect(await storedRaw(page, 'simplelatex:note:q1:broken')).toBe('raw one');
     expect(await storedRaw(page, 'simplelatex:note:q2:broken')).toBe('local original');
-    // 노트 없이 원본만 있는 것도 남긴다 (다음 내보내기에 담긴다)
+    // An original that has no note is kept too (the next export includes it)
     expect(await storedRaw(page, 'simplelatex:note:orphan:broken')).toBe('raw orphan');
     expect(await storedRaw(page, 'simplelatex:note:a:b:broken')).toBeNull();
   });
@@ -1147,12 +1147,12 @@ test.describe('backup import', () => {
     await expect(modeCell(page)).toContainText('노트 1개를 가져왔습니다');
     await expect(page.locator('#editor .ProseMirror')).toContainText('NEW CONTENT');
     await expect(page.locator('#editor .ProseMirror')).not.toContainText('old content');
-    // 자동 저장이 옛 내용으로 되돌려 쓰지 않는다
+    // Autosave does not write the old content back
     await page.waitForTimeout(1200);
     const stored = JSON.parse((await storedRaw(page, key))!);
     expect(JSON.stringify(stored.doc)).toContain('NEW CONTENT');
     expect(JSON.stringify(stored.doc)).not.toContain('old content');
-    // 새로 읽은 상태에서 이어 쓸 수 있다
+    // Editing can continue from the newly loaded state
     await page.locator('#editor .ProseMirror').click();
     await page.keyboard.press('Control+End');
     await page.keyboard.type('!');
@@ -1175,7 +1175,7 @@ test.describe('backup import', () => {
   });
 });
 
-// ---------- 보조: 정리 ----------
+// ---------- Auxiliary: cleanup ----------
 
 test('the page has no console errors while the panel and settings are used', async ({ page }) => {
   const errors: string[] = [];

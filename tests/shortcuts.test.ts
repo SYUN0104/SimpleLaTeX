@@ -10,17 +10,17 @@ import {
 
 const valueOf = (v: ShortcutValue): string => (typeof v === 'string' ? v : v.value);
 
-// PLAN.md 5장 H (끄는 내장 단축어) — 손으로 옮겨 적은 기대값
+// docs/spec.md §5 H (disabled built-in shortcuts) — expected values copied by hand
 const EXPECTED_REMOVED = [
   'ch', 'sh', 'th', 'tg', 'ctg', 'cth', 'cotg', 'cosec', 'arctg',
   'ii', 'jj', 'ee',
   'vv', 'nn', 'uu', 'AA', 'EE', 'xx',
   'dx', 'dy', 'dt',
   'lb', 'mi', 'ft', 'inch',
-  '>->>', '::', // KaTeX에 없는 명령을 낸다 (Phase 1 실측으로 5장 H에 추가)
+  '>->>', '::', // Produce commands KaTeX does not have (added to docs/spec.md §5 H after measurement in Phase 1)
 ];
 
-// PLAN.md 5장에서 구분이 "추가" 또는 "변경"인 입력 (A–F) + 지시서의 in
+// Inputs whose Type is "added" or "changed" in docs/spec.md §5 (A–F), plus 'in' from the instruction doc
 const EXPECTED_CUSTOM_KEYS = [
   // A
   'abs', 'norm', 'pmat', 'bmat',
@@ -34,7 +34,7 @@ const EXPECTED_CUSTOM_KEYS = [
   'ket', 'bra', 'braket', 'avg', 'dag', 'hbar', 'ell', 'rm',
   // F
   '-+', 'approx', 'sim', 'propto', '>>', '<<', 'perp', 'para', 'ang', 'therefore',
-  // 지시서: AFTER_NOT_LETTER 충돌 대응으로 덮어씀
+  // Instruction doc: overridden to resolve the AFTER_NOT_LETTER conflict
   'in',
 ];
 

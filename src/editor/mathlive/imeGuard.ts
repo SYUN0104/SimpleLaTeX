@@ -3,9 +3,9 @@ import type { MathfieldElement } from 'mathlive';
 const HANGUL = /[ᄀ-ᇿ㄰-㆏가-힯]/;
 
 /**
- * 수식 안 한글 입력을 막는다.
- * MathLive는 내용을 바꾸기 전에 호스트에 취소 가능한 beforeinput 을 보낸다. data 에 한글이 있으면 취소한다.
- * IME 조합이 시작될 때도 안내한다. 반환값은 해제 함수.
+ * Blocks Korean input inside math.
+ * MathLive sends a cancelable beforeinput to the host before changing its content. It is canceled if data contains Hangul.
+ * The notice is also shown when an IME composition starts. Returns a detach function.
  */
 export function attachImeGuard(mf: MathfieldElement, onBlocked: () => void): () => void {
   const onBeforeInput = (e: Event) => {

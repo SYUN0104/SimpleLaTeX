@@ -5,7 +5,7 @@ import { normalizeLatex } from '../src/editor/serialize/normalize';
 
 const valueOf = (v: ShortcutValue): string => (typeof v === 'string' ? v : v.value);
 const strip = (s: string): string => s.replace(/\s+/g, '');
-/** 공백 차이는 무시하고 비교 (구현이 치환 자리에 공백을 남겨도 통과) */
+/** Compares ignoring whitespace (passes even if the implementation leaves a space where it substitutes) */
 const norm = (s: string): string => strip(normalizeLatex(s));
 const parses = (latex: string): void => {
   expect(() => katex.renderToString(latex, { throwOnError: true })).not.toThrow();
@@ -222,8 +222,8 @@ describe('normalizeLatex over the whole shortcut table', () => {
 });
 
 describe('normalizeLatex: trailing control space', () => {
-  // 끝의 `\ ` 를 남기면 닫는 `$` 앞이 공백이라 Pandoc·Obsidian 이 수식으로 읽지 않고(`$a\ $`),
-  // 공백만 자르면 `\` 가 닫는 `$` 를 가린다(`$a\$`). 보이지 않는 끝 공백이므로 통째로 지운다 (Phase 2 재검토)
+  // Keeping the trailing `\ ` leaves a space before the closing `$`, so Pandoc and Obsidian do not read it as math (`$a\ $`);
+  // trimming only the space lets `\` escape the closing `$` (`$a\$`). Being invisible, the whole `\ ` is dropped (Phase 2 re-review)
   it('drops a trailing control space (a\\ ) so the closing $ stays valid', () => {
     expect(normalizeLatex('a\\ ')).toBe('a');
     expect(normalizeLatex('a\\ \\ ')).toBe('a');
@@ -234,7 +234,7 @@ describe('normalizeLatex: trailing control space', () => {
     expect(normalizeLatex('a\\')).toBe('a\\');
   });
 
-  // Phase 3: 최상위 끝의 줄바꿈 `\\` 는 보이지 않으므로 공백과 함께 지운다 ($a\\$ 방지)
+  // Phase 3: a line break `\\` at the end of the top level is invisible, so drop it together with its space (avoids $a\\$)
   it('drops a trailing double backslash with its space (a\\\\ )', () => {
     expect(normalizeLatex('a\\\\ ')).toBe('a');
   });
@@ -291,7 +291,7 @@ describe('normalizeLatex: unicode that would make a special character', () => {
   }
 });
 
-// ---------- Phase 3: 여러 줄 aligned ----------
+// ---------- Phase 3: multi-line aligned ----------
 
 describe('normalizeLatex: aligned export', () => {
   const COMPACT_3 = '\\begin{aligned}v^2&=v_0^2+2as\\\\&=0+2(9.8)(10)\\\\&=196\\end{aligned}';
@@ -353,13 +353,13 @@ describe('normalizeLatex: aligned export', () => {
   });
 
   it('drops a trailing \\\\ right after the aligned environment', () => {
-    // 순서(정리 전 제거 / 후 제거)는 지시서가 정하지 않았으므로 형식 공백은 비교하지 않는다
+    // The instruction doc does not fix the order (drop before or after cleanup), so formatting whitespace is not compared
     const out = normalizeLatex('\\begin{aligned}a&=b\\\\&=c\\end{aligned}\\\\');
     expect(out.trimEnd().endsWith('\\end{aligned}')).toBe(true);
     expect(strip(out)).toBe('\\begin{aligned}a&=b\\\\&=c\\end{aligned}');
   });
 
-  // 지시서: aligned 밖 최상위 끝의 `\\` 는 정규화에서 지운다 ($a\\$ 방지).
+  // Instruction doc: normalization drops a `\\` at the end of the top level outside aligned (avoids $a\\$).
   it('drops a trailing top-level \\\\ (and its space) outside any aligned', () => {
     expect(normalizeLatex('x=1\\\\')).toBe('x=1');
     expect(normalizeLatex('x=1\\\\ ')).toBe('x=1');

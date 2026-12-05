@@ -1,4 +1,4 @@
-/** 메뉴·아이콘·전역 단축키(keymap.ts)가 함께 읽는 명령 정의. 모두 같은 `run` 을 부른다. */
+/** Command definitions shared by the menus, icons and global keyboard shortcuts (keymap.ts). All of them call the same `run`. */
 import { getEditor } from '../editor/noteSwitch';
 import { focusedMathHistory, focusedMathPos, leaveFocusedMath } from '../editor/nodes/mathNodeView';
 import { insertBlockMath, insertInlineMath } from '../editor/nodes/mathKeymap';
@@ -41,7 +41,7 @@ export interface Command {
   readonly run?: () => void;
 }
 
-/** 실행 취소·다시 실행: 수식 편집 중이면 수식 안 Ctrl+Z/Y 와 같은 경로, 아니면 문서의 기록 */
+/** Undo / redo: while math is being edited, the same path as Ctrl+Z/Y inside the math field; otherwise the document history */
 function history(kind: 'undo' | 'redo'): void {
   if (focusedMathHistory(kind)) return;
   const ed = getEditor();
@@ -51,7 +51,7 @@ function history(kind: 'undo' | 'redo'): void {
   else ed.commands.redo();
 }
 
-/** 인라인·블록 수식 넣기: Ctrl+M / Ctrl+Shift+M 과 같다 (수식 안에서 Ctrl+M 은 나가기, Ctrl+Shift+M 은 아무 일도 안 함) */
+/** Insert inline / block math: same as Ctrl+M / Ctrl+Shift+M (inside math, Ctrl+M exits and Ctrl+Shift+M does nothing) */
 function insertMath(display: 'inline' | 'block'): void {
   const ed = getEditor();
   if (!ed) return;
@@ -102,7 +102,7 @@ export const commands: Readonly<Record<CommandId, Command>> = Object.fromEntries
   list.map((c) => [c.id, c]),
 ) as Record<CommandId, Command>;
 
-/** 메뉴 항목 목록. 'sep' 은 구분선. */
+/** Menu item list. 'sep' is a divider. */
 export type MenuEntry = CommandId | 'sep';
 
 export interface MenuDef {
@@ -122,13 +122,13 @@ export const menus: readonly MenuDef[] = [
   },
 ];
 
-/** 메뉴 줄 가운데·오른쪽 아이콘이 가리키는 명령 */
+/** Commands behind the icons in the center and at the right of the menu bar */
 export const centerIcons: readonly CommandId[] = ['edit.inlineMath', 'edit.blockMath', 'edit.copyLatex'];
 export const rightIcons: readonly CommandId[] = ['view.shortcuts', 'app.settings'];
 
 /**
- * 명령 실행. 메뉴·아이콘·전역 단축키·탭 줄·상태 표시줄이 모두 이것을 부른다.
- * 노트 열기·설정 팝업이 떠 있으면 먼저 닫는다 (노트 열기·설정 자체는 열고 닫기를 바꾼다).
+ * Runs a command. The menus, icons, global keyboard shortcuts, tab bar and status bar all call this.
+ * If the open-note dialog or the settings popover is open, it is closed first ("Open note" and "Settings" themselves toggle it open or closed).
  */
 export function runCommand(id: CommandId): void {
   if (id !== 'note.open' && getWorkspace().openDialog) setOpenDialog(false);
@@ -136,7 +136,7 @@ export function runCommand(id: CommandId): void {
   commands[id].run?.();
 }
 
-/** 아이콘 버튼의 title: 이름과 단축키 */
+/** Title of an icon button: name and keyboard shortcut */
 export function commandTitle(c: Command): string {
   return c.shortcut ? `${c.label} (${c.shortcut})` : c.label;
 }

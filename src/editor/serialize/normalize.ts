@@ -1,8 +1,8 @@
-// MathLive 전용 LaTeX 를 표준(KaTeX·MathJax 가 아는) 형태로 바꾼다 (PLAN.md 5장 I).
-// DOM·MathLive 를 import 하지 않는 순수 함수 모듈.
+// Converts MathLive-only LaTeX into standard form (known to KaTeX and MathJax) (docs/spec.md §5 I).
+// A pure function module that does not import the DOM or MathLive.
 import { formatAlignedForExport, tidyAligned } from './aligned';
 
-/** 이름만 바꾸면 되는 명령 (이름 경계는 스캐너가 보장: 뒤따르는 영문자까지 한 이름으로 읽는다) */
+/** Commands that only need a rename (the scanner guarantees name boundaries: following Latin letters are read as part of one name) */
 const SIMPLE_COMMANDS: Readonly<Record<string, string>> = {
   differentialD: '\\mathrm{d}',
   capitalDifferentialD: '\\mathrm{D}',
@@ -21,7 +21,7 @@ function skipSpaces(s: string, i: number): number {
   return i;
 }
 
-/** s[i] 가 '{' 일 때 짝이 맞는 '}' 뒤 위치를 돌려준다. 짝이 없으면 -1. `\{` 같은 이스케이프는 건너뛴다 */
+/** When s[i] is '{', returns the position after the matching '}'. -1 if unmatched. Escapes such as `\{` are skipped */
 function groupEnd(s: string, i: number): number {
   if (s[i] !== '{') return -1;
   let depth = 0;
@@ -34,7 +34,7 @@ function groupEnd(s: string, i: number): number {
   return -1;
 }
 
-/** out 이 위첨자(`^x`, `^\alpha`, `^{…}`)로 끝나는가 */
+/** Whether out ends with a superscript (`^x`, `^\alpha`, `^{…}`) */
 function endsWithSuperscript(out: string): boolean {
   const t = out.trimEnd();
   if (t.endsWith('}')) {
@@ -48,7 +48,7 @@ function endsWithSuperscript(out: string): boolean {
   return /\^(\\[A-Za-z]+|[^\s{}\\^_])$/.test(t);
 }
 
-/** out 이 `^` 로, 또는 `^{` 로 막 열린 상태인가 (위첨자 안쪽 첫 자리) */
+/** Whether out has just opened with `^` or `^{` (the first position inside a superscript) */
 function inSuperscriptHead(out: string): 'bare' | 'braced' | null {
   const t = out.trimEnd();
   if (t.endsWith('^')) return 'bare';
@@ -56,7 +56,7 @@ function inSuperscriptHead(out: string): 'bare' | 'braced' | null {
   return null;
 }
 
-/** `\unicode{"1F600}` / `\unicode"1F600` 의 코드 값 문자열을 문자로. 실패하면 null */
+/** Turns the code value string of `\unicode{"1F600}` / `\unicode"1F600` into a character. null on failure */
 function parseUnicode(code: string): string | null {
   const m = /^(?:"([0-9A-Fa-f]+)|'([0-7]+)|(\d+))$/.exec(code.trim());
   if (!m) return null;
@@ -64,19 +64,19 @@ function parseUnicode(code: string): string | null {
   if (!Number.isFinite(n) || n > 0x10ffff || (n >= 0xd800 && n <= 0xdfff)) return null;
   try {
     const ch = String.fromCodePoint(n);
-    // LaTeX·Markdown 특수 문자를 만드는 값은 치환하지 않는다
+    // Values that produce LaTeX or Markdown special characters are not substituted
     return '${}\\%#&^_~'.includes(ch) ? null : ch;
   } catch {
     return null;
   }
 }
 
-/** 끝이 제어어(`\sin` 등, 이름 없는 제어 기호 `\\` 는 제외)로 끝나는가 */
+/** Whether the string ends with a control word (`\sin`, etc.; a nameless control symbol such as `\\` does not count) */
 function endsWithControlWord(out: string): boolean {
   return /(?:^|[^\\])(?:\\\\)*\\[A-Za-z]+$/.test(out);
 }
 
-/** 지운·바꾼 자리에 piece 를 붙인다. 제어어와 영문자가 맞붙어 이름이 바뀌면 공백 하나를 끼운다 */
+/** Appends piece where something was removed or replaced. If a control word and a Latin letter would merge and change the name, inserts one space */
 function splice(out: string, piece: string, next: string | undefined): string {
   if (piece !== '' && isLetter(piece[0]) && endsWithControlWord(out)) out += ' ';
   out += piece;
@@ -84,12 +84,15 @@ function splice(out: string, piece: string, next: string | undefined): string {
   return out;
 }
 
-/** 앞뒤 공백을 지운다. 끝의 제어 공백 `\ ` 는 공백 하나를 남긴다 (안 그러면 뒤의 `$` 가 이스케이프됨) */
+/**
+ * Trims leading and trailing spaces. A trailing control space `\ ` is removed together with its `\`
+ * (cutting only the space would leave a `\` that escapes the following `$`)
+ */
 function trimLatex(s: string): string {
   let t = s.trim();
-  // 끝의 제어 공백 `\ ` 은 공백만 자르면 `\` 가 남아 닫는 `$` 를 가리고(`$a\$`), 남겨 두면 닫는 `$` 앞이 공백이라
-  // Pandoc·Obsidian 이 수식으로 읽지 않는다(`$a\ $`). 보이지 않는 끝 공백이므로 `\` 까지 지운다.
-  let cut = t.length < s.trimStart().length; // 끝 공백을 잘랐는지
+  // For a trailing control space `\ `, cutting only the space leaves `\`, which hides the closing `$` (`$a\$`); keeping it puts a space before
+  // the closing `$`, so Pandoc and Obsidian do not read it as math (`$a\ $`). It is an invisible trailing space, so the `\` is removed too.
+  let cut = t.length < s.trimStart().length; // Whether trailing spaces were cut
   while (cut && /\\*$/.exec(t)![0].length % 2 === 1) {
     const next = t.slice(0, -1).trimEnd();
     cut = next.length < t.length - 1;
@@ -108,7 +111,7 @@ function scan(s: string): string {
       i++;
       continue;
     }
-    // 이름 없는 제어 기호(`\\`, `\{`, `\$` 등)는 그대로 통과
+    // Nameless control symbols (`\\`, `\{`, `\$`, etc.) pass through unchanged
     if (!isLetter(s[i + 1])) {
       out += s.slice(i, i + 2);
       i += 2;
@@ -126,7 +129,7 @@ function scan(s: string): string {
       }
       const end = groupEnd(s, k);
       if (end < 0) {
-        // 인자 없는 `\placeholder` 는 자리만 지운다
+        // A `\placeholder` without an argument is simply removed
         i = j;
         continue;
       }
@@ -220,22 +223,22 @@ function scan(s: string): string {
       continue;
     }
 
-    // 그 밖의 명령은 그대로 (사용자가 직접 친 명령)
+    // Any other command stays as is (a command the user typed directly)
     out += s.slice(i, j);
     i = j;
   }
   return out;
 }
 
-/** out 이 `^`/`_` 로 끝나 인자 자리를 기다리는 중인가 */
+/** Whether out ends with `^`/`_` and is waiting for an argument */
 function endsWithOpenScript(out: string): boolean {
   const t = out.trimEnd();
   return t.endsWith('^') || t.endsWith('_');
 }
 
 /**
- * 끝의 줄바꿈 `\\` 를 지운다. 보이지 않는 끝 줄바꿈이고, 남겨 두면 `$a\\$` 처럼 닫는 `$` 를 가린다.
- * (aligned 안의 줄 구분은 `\end{aligned}` 앞에 있으므로 건드리지 않는다)
+ * Removes trailing line breaks `\\`. They are invisible, and if kept they hide the closing `$`, as in `$a\\$`.
+ * (Line separators inside aligned come before `\end{aligned}`, so they are not touched)
  */
 function dropTrailingLineBreaks(s: string): string {
   let t = s;
@@ -246,9 +249,12 @@ function dropTrailingLineBreaks(s: string): string {
   }
 }
 
-/** MathLive 가 낸 latex 를 복사·내보내기용 표준 LaTeX 로 바꾸고 앞뒤 공백을 지운다. 여러 줄은 3.3 정리 뒤 출력 형식으로 */
+/**
+ * Converts latex from MathLive into standard LaTeX for copy and export, and trims surrounding spaces.
+ * Multi-line math gets the docs/spec.md §3.3 cleanup, then the output format.
+ */
 export function normalizeLatex(latex: string): string {
-  // 끝 줄바꿈은 정리 전에 지운다(`…\end{aligned}\\` 도 aligned 로 읽히게). 한 줄로 풀린 값은 앞뒤 공백을 다시 정리한다
+  // Trailing line breaks are removed before cleanup (so `…\end{aligned}\\` is also read as aligned). A value reduced to one line has its surrounding spaces trimmed again
   const tidy = trimLatex(tidyAligned(dropTrailingLineBreaks(trimLatex(scan(latex)))));
   return dropTrailingLineBreaks(formatAlignedForExport(tidy));
 }

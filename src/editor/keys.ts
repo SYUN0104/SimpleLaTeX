@@ -1,8 +1,8 @@
 /**
- * Ctrl·Cmd 단축키의 글자 (소문자). 영문 한 글자로 오면 e.key 를 쓴다(자판 배열마다 위치가 다름).
- * 한글 입력 상태면 e.key 가 'Process'(조합 중)나 자모('ㄴ')로 올 수 있어, 그때만 물리 키(e.code)로 본다.
- * ASCII 기호(AZERTY 의 KeyM 자리 ',' 등)는 물리 키로 바꾸지 않는다 (prosemirror-keymap 과 같은 기준).
- * 글자 키가 아니면 ''.
+ * Letter of a Ctrl/Cmd keyboard shortcut (lowercase). If e.key is a single Latin letter, use it (its position differs by keyboard layout).
+ * In Korean input mode e.key can arrive as 'Process' (composing) or a Hangul jamo (such as U+3134), so only then use the physical key (e.code).
+ * ASCII symbols (such as ',' on the KeyM position in AZERTY) are not mapped to the physical key (same rule as prosemirror-keymap).
+ * '' if it is not a letter key.
  */
 export function shortcutLetter(e: KeyboardEvent): string {
   if (/^[a-z]$/i.test(e.key)) return e.key.toLowerCase();

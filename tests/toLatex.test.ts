@@ -261,7 +261,7 @@ describe('docToLatex: delimiter safety', () => {
   });
 });
 
-// ---------- Phase 3: 여러 줄 aligned 출력 ----------
+// ---------- Phase 3: multi-line aligned output ----------
 
 describe('docToLatex: multi-line aligned block', () => {
   const COMPACT_3 =
