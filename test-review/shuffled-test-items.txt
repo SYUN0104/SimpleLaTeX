@@ -1,0 +1,1834 @@
+Enter in an empty block math does nothing: no line is added and the field stays empty
+ArrowLeft at the start of the first line of aligned block math leaves the math to the end of the paragraph before it
+Typing arccosh in an inline math field converts it to \operatorname{arccosh}
+Ctrl+/ opens the shortcut panel to the right of the editor without taking focus, and pressing it again closes the panel
+The backup includes the preserved original of an unreadable note
+Shift+Enter does not insert a line break inside a paragraph
+With a forward range selection the status bar position reports the selection end
+Escape in block math moves the caret into the paragraph after the block so typing continues there
+Typing oint inside math produces \oint
+Searching for a key combination text such as ctrl+shift finds the rows whose keys contain it
+Typing { in math inserts an auto-sized pair of braces
+Typing cbrt in math converts to a cube root with an empty radicand
+Cutting a selection with Ctrl+X removes it from the note and puts its LaTeX on the clipboard
+Typing dv in math converts to a derivative fraction d□/d□ with upright d
+The disabled MathLive shortcut EE does not convert when typed in math (input EE), so the characters stay as typed
+Choosing 밝게 switches to the light theme
+Pasting an internal payload whose math latex is not a string is rejected and the plain text is pasted instead
+The block math icon in the menu bar inserts a block math
+Typing ~~ inside math produces \approx
+In inline math, typing para produces \parallel
+Typing vec F times B inside math moves the converted \times out of the accent: \vec{F}\times B
+Typing gcd in an inline math field converts it to \gcd
+Copying drops a trailing line break \\ at the end of a formula so it cannot hide the closing $
+Backspace in an otherwise empty math field while typing a backslash command does not delete the math node
+Typing in a multi-line block math while the caret is at the very end never attaches characters outside the aligned environment
+Pasting an internal-format payload whose math latex is not a string falls back to the plain-text payload
+Typing QQ inside math produces \mathbb{Q}
+Typing rank in an inline math field converts it to \operatorname{rank}
+Typing a?=b inside math produces a \overset{?}{=} b
+Backspace right after the shortcut alpha returns to the letters alph
+Ctrl+S downloads the note as Markdown named after the auto title with forbidden file-name characters replaced by underscores
+Typing arccsch inside math produces \operatorname{arccsch}
+Copying replaces \unicode{"41} with the character A
+Clicking outside the settings popover closes it
+Pressing Home right after leaving an inline math with Esc moves the caret to the start of the line
+With a touchpad pinch or two-finger Ctrl scroll the zoom changes gradually, not on every tiny event
+ArrowUp from the paragraph below a block math enters the block with the caret at its end
+ArrowRight at the end of an inline math exits to the text after it
+Typing hbar in an inline math field converts it to \hbar
+Holding Alt+N (key repeat) creates only one new note
+Typing delta inside math produces \delta
+Clicking another tab while renaming commits the name and switches tabs
+Ctrl+M in text inserts an empty inline math node at the caret and moves keyboard focus into it
+Ctrl+S, Ctrl+O and Ctrl+= never open the browser's own save, open or zoom features
+The status bar character count does not count the break between paragraphs
+편집 menu items 실행 취소 and 다시 실행 undo and redo text edits and leave focus in the editor
+Typing \alpha then Enter completes the command and stays in the math field
+While an inline math field is being edited the status bar position shows the math node's position
+Typing gamma inside math produces \gamma
+Typing mod in an inline math field converts it to \bmod\placeholder{}
+ArrowLeft out of an empty inline math deletes the empty math
+Typing defint in math converts to an integral with lower and upper limit placeholders
+Small Ctrl+wheel deltas are accumulated until they reach one notch
+Typing epsilon in an inline math field converts it to the Greek letter \epsilon
+Several unreadable notes are counted together in one notice
+Ctrl+O in the search box opens the open-note dialog
+Ctrl+M while typing a backslash command completes the command and leaves the math
+In inline math, typing oint produces the contour integral \oint
+In inline math, typing trace converts tr at the start and leaves ace as plain letters
+Typing oo in an inline math field converts it to \infty
+Typing vartheta inside math produces \vartheta
+Alt+N creates a new note even when the Korean IME is active
+Ctrl+Numpad0 resets the zoom to 100%
+In real Chrome Ctrl+= and Ctrl+- change the editor zoom and leave Chrome's page zoom at 100%
+Retyping within 500 ms postpones the autosave until 500 ms after the last keystroke
+In inline math, typing two less-than signs produces \ll
+While a math field has focus the status bar mode cell reads 수식 모드 and has the accent class mode-math
+The search box shows the placeholder sqrt
+The shortcut panel lists groups 모드, 파일·편집, 보기, 구조, 함수, 그리스 문자, 미적분·벡터해석, 물리 표기, 관계·연산 기호, 단위 in that order
+Typing Phi inside math produces \Phi
+Typing * inside math produces \cdot
+The modified time stored for a note only moves forward even if the stored time is in the future
+Typing times inside math produces \times
+A two-line aligned block math copies as \begin{aligned} a &=b \\ &=c \end{aligned} inside $$
+Alt+Enter inside inline math does nothing
+The disabled MathLive shortcut :: does not convert when typed in math (input a::b), so the characters stay as typed
+Double-clicking an inactive tab switches to it and opens its rename box
+In inline math, typing approx produces \approx
+Ctrl+= from the search box zooms the editor
+Shift+Enter in text does not insert a line break or a new paragraph
+Typing oint in an inline math field converts it to \oint
+Pasting HTML that contains span.math-inline with a data-latex attribute creates an inline math node
+Typing lg inside math produces \lg
+Ctrl+S pressed while a backslash command is still being typed should include that command in the file
+Closing a tab discards that note's undo history, so after reopening it Ctrl+Z does nothing
+Typing zeta in an inline math field converts it to the Greek letter \zeta
+After vec F, typing = leaves the vector accent so the result is \vec{F}=m rather than \vec{F=m}
+ArrowLeft at the start of a block math that is the first node of the document inserts an empty paragraph before it and moves the caret there
+Edit menu → 실행 취소 while an inline math has focus undoes through the document history and keeps editing the math
+In inline math, typing mm at the very start of an empty math field also converts it to an upright unit although the panel says units work right after a number
+Backspace while typing a backslash command deletes only the last typed character of the command, not the whole math
+Copying part of a paragraph with Ctrl+C puts only the selected characters in text/plain
+Typing cot in an inline math field converts it to \cot
+Shift+ArrowLeft from text after an inline math extends the text selection over the math instead of entering it
+A stored zoom of 123 is snapped to 120
+Typing xx inside math stays the letters xx because the built-in times shortcut is disabled
+In inline math, typing ee stays as the plain characters e e because that built-in shortcut is disabled
+Typing sqrt in math converts to a square root with an empty placeholder for the radicand
+Clicking elsewhere in the text while an empty inline math has focus deletes the empty math
+The math field editing an inline math has an accent outline and wash background only while focused
+Typing Sigma inside math produces \Sigma
+Typing lim in math converts to a limit with placeholders for variable and target
+A failed session write shows 저장 실패 and clears on the next successful session write
+ArrowDown twice then Enter in the open-note dialog opens the third listed note
+Typing abs inside math produces absolute value bars around a placeholder
+Alt+N creates a new note while the Korean IME is in Korean mode
+Copy all omits an aligned block math whose lines are all empty
+A note edited in an earlier year shows the year in the open-note list
+Ctrl+Shift+C works while a Korean IME composition is in progress in text
+Typing cot inside math produces \cot
+Typing 3rad inside math produces 3\mathrm{rad}
+Ctrl+Shift+M in the middle of a paragraph splits it and inserts the block math between the halves
+In multi-line block math the End key moves to the end of the last line instead of the current line (documented limitation)
+Esc in the settings popover opened while editing math closes only the popover and keeps editing the math
+Typing 1/2 inside math creates the fraction \frac12 and it copies as $\frac12$
+Ctrl+Z pressed inside an inline math undoes the last committed input from the document history and keeps focus in the math
+Typing NN in an inline math field converts it to \mathbb{N}
+Typing psi inside math produces \psi
+ArrowDown on the last line of a block math leaves it into the paragraph below
+Clicking the zoom percentage while editing math resets the zoom and keeps typing in the math
+Copying omits an empty inline math node entirely
+The 파일·편집 group lists the menu commands that have keys plus 선택 영역을 LaTeX로 복사 Ctrl+C
+A backup copy of a note that is older than the local copy is not imported
+Filling localStorage close to its quota with real data makes autosave show 저장 실패
+F2 pressed in the rename box does not restart the rename or lose the typed text
+Ctrl+S in the search box neither exports the note nor opens the browser save-page dialog
+Edit menu → 인라인 수식 넣기 inserts an inline math and focuses it
+Typing cth inside math stays the letters cth because that built-in shortcut is disabled
+After storage recovers, the save cell keeps showing 저장 실패 until the next note edit even if another setting is saved successfully
+Typing vec a + inside math (operator typed as a symbol) exits the accent before +
+보기 → 상태 표시줄 hides the status bar and stores the choice
+A plain notice in the status bar disappears after about 2 seconds
+Copying converts 30\degree to the standard 30^{\circ}
+With the status bar hidden, save failures and notices are not visible anywhere
+Typing tanh inside math produces \tanh
+Typing sum in math converts to a summation with lower and upper limit placeholders
+Typing a->b in an inline math field converts it to a\to b
+Zooming while editing math keeps the focus in the math field
+Typing sec in an inline math field converts it to \sec
+Typing Korean with a real IME inside math shows the notice when composition starts and inserts nothing
+Typing Pi inside math produces \Pi
+Typing omega inside math produces \omega
+An unknown theme value in the session falls back to 시스템 따름
+Typing cbrt inside math produces a cube root
+With completely empty storage the app opens one new 제목 없음 tab and writes only the session
+Typing 3km, Backspace, g inside math gives the unit kg (3\operatorname{\mathrm{kg}})
+Ctrl+Shift+M in an empty paragraph turns that paragraph into block math followed by an empty paragraph and focuses the math
+Typing phi in an inline math field converts it to the Greek letter \phi
+The disabled MathLive shortcut xx does not convert when typed in math (input xx), so the characters stay as typed
+Reloading while a math field is being edited saves the math being typed
+Typing Re inside math produces \operatorname{Re}
+Typing lg in an inline math field converts it to \lg
+Clearing a block math with Ctrl+A and Backspace keeps the old latex in the document until exit, then Esc deletes the block
+Typing a backslash command in math (\alpha) and pressing Esc completes the command and keeps focus in the math; a second Esc exits
+Double-clicking a tab's × does not open the rename box
+A block math copies as $$...$$ on its own paragraph
+A stored note that is not valid JSON is skipped with a notice and left in storage
+Typing nabla in an inline math field converts it to \nabla
+Ctrl+Shift+M pressed inside math does nothing
+In inline math, typing sup produces the supremum \sup rather than the superset symbol
+Ctrl+NumpadSubtract zooms out by 10%
+ArrowRight at the end of the last line of a multi-line block math exits the block to the paragraph after it
+Deleting a note also deletes its :broken original backup key
+The chosen theme is restored after a reload
+Typing norm in math converts to double norm bars with an empty placeholder inside
+Typing arctan inside math produces \arctan
+Typing arccsc inside math produces \operatorname{arccsc}
+The auto title shows inline math as its normalised LaTeX source
+A digit typed at the end of a hat accent goes after the accent so hat x 2 gives \hat{x}2
+Clicking the copy icon while editing math copies the whole note including the uncommitted math and keeps focus in the math
+In inline math, typing exclamation mark then equals produces \ne
+Ctrl+S joins paragraphs with a blank line, drops empty paragraphs and ends the file with exactly one line feed
+Typing prod in math converts to a product with lower and upper limit placeholders
+Ctrl+A followed by Ctrl+M does nothing when the document ends with a block math node
+Typing perp inside math produces \perp
+Enter after a=b in block math creates an aligned second line with the caret in its right cell
+A failed note save is retried when another note saves successfully, so the first note's latest text reaches storage
+The right-hand menu-bar icons carry the tooltips 단축키 일람 (Ctrl+/) and 설정
+The × in the shortcut panel header closes the panel
+Backspace right after the sinh shortcut goes back to the sin function
+Closing the active tab in the middle selects the tab to its right
+Home on the third line of a multi-line block math jumps to the start of the whole formula instead of the start of that line
+When localStorage.setItem throws, the save cell shows 저장 실패 with the warn style
+Stored empty notes that are not open are deleted at startup
+Enter in an empty block math does nothing
+\degree right after a superscript is output as {}^{\circ} so the superscripts do not collide
+A round trip of export then clear storage then import restores all notes with their content and titles
+Typing != inside math produces \ne
+Typing xi inside math produces \xi
+Copy all keeps a user-typed \operatorname{abc} unchanged
+Delete at the end of the paragraph directly above a block math enters the block math at its start
+Copy all removes an empty middle line of aligned block math
+Importing a file that is not JSON shows 백업 파일을 읽지 못했습니다
+Typing <= inside math produces \le
+Shift+ArrowLeft across an inline math extends a text selection and does not enter the math
+In the shortcut panel the Greek row for phi shows the glyph that \phi actually renders
+ArrowRight from the text directly before an inline math enters the math with the caret at its start
+Copying converts \doubleprime to ^{\prime\prime}
+A note that starts with block math is titled with that formula's LaTeX
+Escape on an empty block math deletes the block and leaves an empty paragraph with the caret in it
+Ctrl+= zooms the editor text in by 10% to 110% (16.5px font)
+The shortcut panel shows group headings 모드, 파일·편집, 보기, 구조, 함수, 그리스 문자, 미적분·벡터해석, 물리 표기, 관계·연산 기호, 단위 in that order
+A line with \le is aligned at \le when Enter is pressed
+Typing nu in an inline math field converts it to the Greek letter \nu
+Ctrl+0 resets the zoom to 100%
+Ctrl+M with a text selection inserts the math at the selection end and leaves the selected text unchanged
+Importing JSON whose app field is not simplelatex shows 백업 파일을 읽지 못했습니다
+Ctrl+Enter and Alt+Enter inside inline math do nothing (no new row and no exit)
+Leading and trailing spaces in the search query are ignored
+Typing coth inside math produces \coth
+Cancelling the import confirmation changes nothing
+Typing approx in an inline math field converts it to \approx
+Ctrl+A followed by Ctrl+M inserts inline math at the end of the last paragraph
+A stored session that is not valid JSON is ignored without a notice
+Shift+Backspace after a shortcut is left to MathLive and does not apply the go-back rule
+Math holding only an empty bold placeholder (typed bf) is treated as empty and removed on Esc
+In inline math, typing curl produces the curl operator \nabla\times
+Typing avg in an inline math field converts it to \left\langle\placeholder{}\right\rangle
+In inline math, typing liminf, which the shortcut panel lists, should produce \liminf
+Error notices such as 백업 파일을 읽지 못했습니다 stay visible for about 4 seconds
+Opening the open-note dialog while typing in a math field saves first, so the current note is listed with its latest title
+The 모드 group lists inline math, block math, exit math and add line in block math with their keys
+Ctrl+O with key Process (IME composing) on the physical O key opens the dialog
+Closing an inactive tab removes only that tab and keeps the current note, caret and focus
+Reloading the page while a backslash command is being typed saves the completed command
+Clicking elsewhere while a non-empty inline math has focus keeps the math with its typed content
+Typing min inside math produces \min
+Hovering a tab shows its full title as a tooltip
+Ctrl+O pressed again closes the open-note dialog
+Esc in block math exits to the paragraph after the block
+Home moves the caret to the line start even when the caret is right after an inline math node at the end of the paragraph
+Scrolling the shortcut panel keeps the title and search box pinned at the top
+편집 → 실행 취소 from the menu undoes like Ctrl+Z
+Ctrl+C inside a block math field copies the selected formula as $$...$$ text
+Clicking the gear while the open-note dialog is shown replaces the dialog with the settings popover
+Pressing Ctrl+M a second time while editing inline math exits the math and places the caret right after it
+The disabled MathLive shortcut tg does not convert when typed in math (input tg), so the characters stay as typed
+Typing tau in an inline math field converts it to the Greek letter \tau
+Backspace on an empty second line of a block math deletes that line and puts the caret at the end of the line above
+Ctrl+M on an AZERTY layout uses the M letter key, not the comma on the physical M position
+Typing ZZ in an inline math field converts it to \mathbb{Z}
+Switching the browser window away and back while editing a math field keeps the math focused with its content, so typing continues inside it
+Backspace while typing a backslash command deletes the typed characters one by one and does not delete the math node
+Esc closes the open-note dialog and the editor keeps keyboard focus
+Typing sinh inside math produces \sinh
+Ctrl + one mouse wheel notch up zooms in by 10% and does not change the browser page zoom
+In inline math, typing two tildes produces \approx
+While a block math node in the second block is being edited the status bar shows line 2 column 1
+Closing a tab whose note is empty and untitled deletes that note from storage and from the open-note list
+Typing sqrt inside math produces a square root with an empty placeholder
+Ctrl+A then Backspace in text deletes text and math together, and Ctrl+Z restores both
+After deleting all content of a math field with Backspace, Ctrl+Z restores the last committed content into the field
+Typing kappa inside math produces \kappa
+Typing infty in an inline math field converts it to \infty
+Backspace right after the -> arrow shortcut goes back to the minus sign
+Escape with the settings popover open while editing math closes only the popover and stays in math
+Ctrl+Shift+M at the start of a non-empty paragraph inserts block math before that paragraph
+편집 → 블록 수식 넣기 from the menu inserts block math
+A backup exported from the app restores the note after storage has been wiped
+Ctrl+N, Ctrl+T and Ctrl+W are taken by the browser and do not create or close notes inside the app
+Pasting an internal slice whose math latex is not a string is rejected and falls back to plain text
+While editing an inline math the status bar position shows the line and column of the math node itself
+Ctrl+- zooms the editor text out by 10% to 90%
+The disabled MathLive shortcut ctg does not convert when typed in math (input ctg), so the characters stay as typed
+Korean text typed outside math, in the normal text area, is inserted normally and counted in the character count
+Ctrl+A inside a math field selects only the math content, and typing replaces it
+Formatting shortcuts such as Ctrl+B have no effect because the editor has no formatting marks
+Ctrl plus one mouse-wheel notch up zooms in one step
+Backspace right after the unit shortcut 3km returns to 3k
+Holding Ctrl+= repeats the zoom step
+Typing nn inside math stays the letters nn because that built-in shortcut is disabled
+Ctrl+Shift+M at the end of a non-empty paragraph inserts the block math after that paragraph
+In inline math, typing th stays as the plain characters t h because that built-in shortcut is disabled
+Typing plain text updates the character count in the status bar
+The disabled MathLive shortcut arctg does not convert when typed in math (input arctg), so the characters stay as typed
+Copying leaves \operatorname* from argmax untouched
+When writing to the clipboard fails, copy all shows 복사하지 못했습니다
+Typing +- inside math produces \pm
+Esc closes an open menu without leaving the math being edited
+Two aligned lines typed in block math copy as \begin{aligned} a &=b \\ &=c \end{aligned} inside $$
+Ctrl+S on a note with unknown math commands still downloads and warns with the number of invalid formulas
+Alt+N while the rename box is open commits the typed name and opens a new note
+Importing a backup asks for confirmation, adds missing notes, replaces older ones and opens no new tabs
+Typing a<=b in an inline math field converts it to a\le b
+Typing chi inside math produces \chi
+Inline math in the first line appears in the auto title as its normalised LaTeX
+The disabled MathLive shortcut mi does not convert when typed in math (input mi), so the characters stay as typed
+Clicking the zoom cell in the status bar resets the zoom to 100%
+Importing a newer copy of a note open in an inactive tab updates that tab's title and content
+In inline math, typing hat produces a hat accent over a placeholder
+Ctrl+Shift+M with the caret in the middle of a paragraph splits the paragraph and inserts the block math between the halves
+Typing ( in math inserts an auto-sized pair of parentheses
+With the real Korean IME active Alt+N creates a new note
+In real Chrome Ctrl+Shift+C copies the note and does not open the DevTools element picker
+The close icon of a tab is hidden on an inactive tab that is not hovered and visible on the active tab and on hover
+A manually renamed title no longer follows the note content when the content changes
+Typing sin inside math produces the function \sin
+Pressing Enter while typing a backslash command completes the command and does not exit the inline math
+An aligned with one real line and one empty line is output as the single line without aligned
+Letters, Enter and Ctrl+Z typed while the settings popover is open do not reach the note
+Clicking an item in the dialog opens that note
+Leaving the search box with Escape returns focus to the math field that was being edited
+Typing ii inside math stays the letters ii because the built-in imaginary-unit shortcut is disabled
+파일 → 이름 바꾸기 opens the rename box of the active tab
+Typing :. in an inline math field converts it to \therefore
+Typing ee inside math stays the letters ee because that built-in shortcut is disabled
+Ctrl+Y inside block math after undoing a line add restores the empty second line and keeps focus in the math
+A note whose document does not fit the editor schema opens empty with a notice, keeps its stored title, and its original is copied to a :broken key before the first save
+Ctrl+O pressed in the search box opens the open-note dialog and keeps focus in the box
+Typing nthroot inside math produces a root with an index placeholder
+\differentialD is output as \mathrm{d}
+After pressing Enter and then Esc in a single-line block math (which tidies it back unchanged), one Ctrl+Z should undo the previous real edit
+In inline math, typing dx stays as the plain characters d x because that built-in shortcut is disabled
+Typing lap inside math produces the Laplacian \nabla^{2}
+A storage-full failure is shown as 저장 실패 and the text is kept in memory
+Typing arcosh inside math produces \operatorname{arcosh}
+보기 → 단축키 일람 in the menu toggles the panel
+Backspace from text right after an inline math enters the math instead of deleting it
+Pressing Cancel in the file chooser keeps the settings popover open
+In inline math, typing lb stays as the plain characters l b because that built-in shortcut is disabled
+Block math lines are aligned before \overset{?}{=} produced by the ?= shortcut
+Typing rho inside math produces \rho
+Backspace from the text position directly after an inline math enters the math at its end instead of deleting the math
+Enter in text starts a new paragraph and the status bar line number increases
+The auto title is cut to 40 characters and the trailing space left by the cut is removed
+Returning to a tab restores its vertical scroll position in the editor area
+Typing rm in an inline math field converts it to \mathrm{\placeholder{}}
+Pressing on the tab bar while editing math does not take the focus out of the math field
+When a copied formula contains a command KaTeX cannot render, Ctrl+Shift+C still copies but shows 수식 1개에 알 수 없는 명령이 있습니다 instead of the success notice
+Clicking the empty area of the editor below the text gives the editor focus
+In inline math, typing Gamma with a capital G produces the capital Greek letter \Gamma
+Typing sup inside math produces \sup and not \supset
+Ctrl+Shift+C copies the whole note as text mixed with $...$ math and shows the notice 전체를 LaTeX로 복사했습니다
+Typing max inside math produces \max
+Typing nthroot in math converts to an n-th root with placeholders for index and radicand
+Searching the shortcut panel is case-insensitive
+Ctrl+M in text inserts an empty inline math node at the caret and focuses its math field
+Typing prod inside math produces \prod with limit placeholders
+With an empty workspace the backup export produces a file with an empty notes array
+Ctrl+S while the rename box is open exports using the old title and leaves the rename box open with the typed text
+The × close button of an inactive tab is hidden until the tab is hovered, while the active tab always shows its ×
+A renamed title has its surrounding spaces trimmed and inner whitespace runs collapsed
+Pressing Esc in an empty block math inserted at the start of a paragraph leaves the document exactly as it was
+Very long notes (5,000 paragraphs) still type without visible lag and autosave completes
+The focused math field shows an accent-coloured outline and light background while unfocused math looks like plain text
+Ctrl+= typed in the shortcut panel search box still zooms and keeps focus in the box
+Zooming out stops at 50%
+Pressing Enter on an unchanged name does not mark the title as manually edited
+Typing arccot inside math produces \operatorname{arccot}
+Typing pdv in math converts to a partial derivative fraction ∂□/∂□
+Emptying a note whose earlier save failed and then restoring storage removes the old stored content instead of leaving stale text
+Typing xrad in math does not convert rad after a letter
+The inline math icon in the menu bar inserts an inline math at the caret
+The rm shortcut keeps several typed letters upright
+The rename collapses inner whitespace runs and trims both ends
+The shortcut panel lists 121 rows in 10 groups in a fixed order
+Search text with leading and trailing spaces is trimmed before matching
+Pasting plain text that contains $x^2$ from outside the app inserts it as literal text without converting it to math
+The two right-hand icons of the menu bar have tooltips 단축키 일람 (Ctrl+/) and 설정
+Typing grad in an inline math field converts it to \nabla
+Ctrl+N, Ctrl+T and Ctrl+W keep their browser meaning and are not used by the app
+The search query is cleared when the panel is closed and opened again
+Typing QQ in an inline math field converts it to \mathbb{Q}
+The unknown-command warning counts every invalid formula: one invalid inline and one invalid block math give 수식 2개에 알 수 없는 명령이 있습니다
+Ctrl+/ opens the shortcut panel on the right without taking the focus from the editor
+In inline math, typing less-than then equals produces \le
+In a multi-line block math, End moves to the end of the last line rather than the current line (documented known limitation)
+Typing 3rad in math converts rad after the number to an upright unit \mathrm{rad}
+A corrupt session string starts with a single new empty tab and default settings
+Typing <=> inside math produces \iff
+Ctrl+S of a note with math unknown to KaTeX still downloads and shows the warning
+In inline math, typing a, slash, b produces the fraction \frac{a}{b}
+Changing the operating system between light and dark mode while the app is open with 시스템 따름 switches the app theme live
+In inline math, typing sqrt then x produces the square root \sqrt{x}
+The backup export includes the in-memory content of a note whose save failed
+Ctrl+S keeps Hangul characters of the title in the file name
+Copying text that contains \$ doubles the backslash and escapes the dollar
+A second Esc after completing a \command exits the math to the text
+Typing { inside math produces auto-sized braces \left\lbrace\right\rbrace
+Typing csch in an inline math field converts it to \operatorname{csch}
+In inline math, typing a, asterisk, b produces a centred multiplication dot
+Ctrl+Z inside a math field after selecting all and deleting restores the last committed value
+Undoing the deletion of a non-empty inline math restores it with its content, not as an empty math
+Malformed note entries in a backup should be reported, but they are skipped silently
+Preserved originals in a backup are restored under :broken keys, and invalid ids are skipped
+In inline math, typing tr directly after a letter (s, t, r) is not converted to the trace operator
+Closing the tab of a note whose save failed keeps the note in memory and it is written once storage works again
+Typing erf in an inline math field converts it to \operatorname{erf}
+Holding Ctrl+S (key repeat) downloads only one file
+In the shortcut panel the Greek row for epsilon shows the glyph that \epsilon actually renders
+Ctrl+Shift+C pressed in the tab rename box copies the note and keeps the rename box focused
+Typing prop inside math produces \propto
+An empty unedited note that is not open is deleted from storage at startup
+Delete at the end of the paragraph before a block math enters the block at its start
+Typing eta inside math produces \eta
+The status bar character count excludes math content
+In inline math, typing in directly after a letter (a, i, n) is not converted to \in
+Typing with the Korean IME in a math field shows 영문으로 전환하세요 and inserts no Hangul
+Switching tabs while an empty math field has focus deletes the empty math so it does not remain in the note
+Typing tau inside math produces \tau
+Typing after a manual rename does not change the title any more
+Typing ker in an inline math field converts it to \ker
+The MathLive virtual keyboard toggle and menu toggle are not visible in the math field
+ArrowDown inside an inline math exits to the text after the math
+보기 → 확대, 축소 and 원래 크기 in the menu change the zoom
+The keyboard icon in the menu bar toggles the shortcut panel
+Ctrl+C in the text on a selection containing an unknown command shows the unknown-command warning
+Open tabs, their order and the selected tab are restored after a reload
+Copying two adjacent inline formulas puts a space between them so they do not form $$
+Copy all turns f\doubleprime into f^{\prime\prime}
+Typing str in math keeps the letters s, t, r because tr is not converted after a letter
+A trailing \\ line break inside inline math is removed from the copied output
+Copy all while a \command is still being typed in math includes that command in the copied text
+Typing zeta inside math produces \zeta
+Ctrl+M in an empty note inserts an empty inline math field, moves keyboard focus into it and switches the status bar mode to 수식 모드
+Copying converts MathLive's \differentialD to the standard \mathrm{d}
+Enter in single-line block math converts it to an aligned environment with a new empty line and the caret in its right cell
+A stored note that contains only block math opens with an empty paragraph after it
+Letters keep going inside an accent so dot theta gives \dot{\theta}
+Edit menu → 실행 취소 and 다시 실행 undo and redo text edits
+Importing a backup with an unsupported version number shows 백업 파일을 읽지 못했습니다
+In inline math, typing del produces \partial
+Copy all leaves block math that is not a single aligned environment unchanged
+Clicking the status bar does not take focus away from the editor
+Typing arcsec inside math produces \operatorname{arcsec}
+Typing norm inside math produces double norm bars around a placeholder
+Ctrl+Shift+C pressed inside a math field includes the latest typed content even before MathLive's late input event
+The disabled MathLive shortcut cth does not convert when typed in math (input cth), so the characters stay as typed
+The 모드 group lists inline math Ctrl+M, block math Ctrl+Shift+M, leaving math Esc and adding a block line Enter
+Typing Korean (Hangul) characters inside a math field is rejected and the status bar shows the notice 영문으로 전환하세요
+Ctrl+- zooms the editor out in steps of 10%
+A tab shows the full note title as its tooltip
+Esc in plain text (outside math) does nothing
+Importing a backup file larger than 20 MB is refused without reading it
+Each tab restores its own scroll position when switching back to it
+The disabled MathLive shortcut cosec does not convert when typed in math (input cosec), so the characters stay as typed apart from other still-enabled shortcuts
+In inline math, typing 5kg produces the number 5 with an upright kilogram unit
+In inline math, typing >->> (a removed shortcut) yields > followed by the still-active ->> arrow
+The status bar column counts an emoji as one column
+Importing a backup with version 2 is rejected as unreadable
+보기 menu items 확대, 축소 and 원래 크기 change the zoom and keep focus in the editor
+Ctrl+M inserts inline math from text while the Korean IME is active
+In inline math, typing less-than, equals, greater-than produces \iff
+ArrowLeft at the very start of inline math moves the caret out to the text position just before the math
+Pressing Esc in an empty block math that was inserted in the middle of a paragraph should restore the original unsplit paragraph
+Pressing Ctrl+Home right after leaving an inline math with Esc moves the caret to the start of the document
+Typing rm then several letters keeps all of them upright in one group: rm a b gives \mathrm{ab}
+The End key in a paragraph containing inline math moves the caret to the end of the line
+Closing an inactive tab leaves the selected tab and its content unchanged
+Typing ell inside math produces \ell
+Typing cross inside math produces \times
+In inline math, typing ddot produces a double-dot accent over a placeholder
+Clicking into the note while the rename box is open commits the typed name
+Ctrl+C on a text selection writes text/plain as Markdown+LaTeX and the internal JSON format, and writes no text/html
+In multi-line block math Backspace at the start of a non-empty cell does not merge the line with the one above (documented limitation)
+Pressing Enter to confirm a Korean IME composition in the rename box does not commit the rename early
+편집 → 실행 취소 clicked while a math field has focus uses the document history and can remove the just-inserted math
+Copy all separates paragraphs with one blank line
+Typing rank inside math produces \operatorname{rank}
+\error{2} right after ^ is unwrapped to a braced group {2} on output
+Typing the character ∂ in a math field produces \partial instead of MathLive's \differentialD
+Typing in at the start of a math field converts to the element-of symbol ∈
+Typing 3 rm k g produces an upright kg unit after 3
+Typing mint in math does not convert the trailing int to an integral because it follows a letter
+Zoom in stops at 300% (45px)
+Block math lines are aligned before \not= when the first relation is a negated equals
+In real Chrome Ctrl+Shift+C copies the note and does not open the DevTools element picker
+Ctrl+S pressed inside a math field exports the latest math and leaves keyboard focus in that math field
+Typing only bf in a new inline math and pressing Esc removes the math because a lone bold placeholder counts as empty
+Typing x<<y inside math produces x\ll y
+In inline math, typing oo produces the infinity sign
+Empty notes are not listed in the open-note dialog
+A stored note with version 2 is skipped as unreadable
+Typing theta in an inline math field converts it to the Greek letter \theta
+Escape with a menu open while editing math closes only the menu and stays in math
+In inline math, typing int produces a bare integral sign without limit placeholders
+Pressing Esc in a freshly inserted empty inline math deletes the math node and leaves the caret where Ctrl+M was pressed
+Typing ddot inside math produces \ddot with an empty placeholder
+Stored notes with an invalid id, another version, a negative time or a non-string math latex are skipped
+Exporting the backup while typing a \command in math completes it and includes it
+Typing [ inside math produces auto-sized brackets \left\lbrack\right\rbrack
+Typing tr inside empty math produces \operatorname{tr}
+Typing upsilon inside math produces \upsilon
+With Ctrl+A selecting everything the status bar position shows the end of the selection
+Escape closes the open-note dialog and leaves focus in the editor
+Alt+N from the search box creates a new note
+The inline-math icon clicked inside empty math leaves and deletes the math
+Clicking the gear icon again closes the settings popover
+파일 → 노트 삭제 asks for confirmation with the note title
+Clicking elsewhere after clearing a non-empty inline math deletes the math node
+Typing arcoth in an inline math field converts it to \operatorname{arcoth}
+Clicking away while typing a \command completes it instead of losing the typed characters
+Typing arg inside math produces \arg
+Ctrl+C inside a block math field copies its content wrapped in double dollars
+In inline math, typing AA stays as the plain characters A A because that built-in shortcut is disabled
+The auto title skips empty and whitespace-only first lines and uses the first non-empty line
+Reloading with only an unused empty note shows a fresh empty note and stores nothing but the session
+Edit menu → 전체를 LaTeX로 복사 copies the whole note as LaTeX just like Ctrl+Shift+C
+The backup file leaves out empty untitled notes
+Typing Lambda inside math produces \Lambda
+A latex value that only looks like aligned (aligned followed by more math) is not treated as aligned
+A standalone \error{q} is unwrapped to q on output
+Selecting an already open note in the open-note dialog switches to its existing tab instead of opening a duplicate
+Quick typing followed by a math insert within 500 ms is undone together in one Ctrl+Z
+Cancelling the 노트 삭제 confirmation keeps the note and tab and returns focus to the editor
+ArrowUp at the start of the second line's right cell moves the caret to the first line
+The disabled MathLive shortcut cotg does not convert when typed in math (input cotg), so the characters stay as typed apart from other still-enabled shortcuts
+Renaming to the same text as the current automatic title keeps the title automatic so it still follows later edits
+Ctrl+= in the search box zooms the editor and keeps focus in the search box
+Typing avg inside math produces ⟨□⟩
+The disabled MathLive shortcut dx does not convert when typed in math (input dx), so the characters stay as typed
+Ctrl+Numpad+ and Ctrl+Numpad- zoom in and out, and Ctrl+Numpad0 resets
+\degree in math is output as ^{\circ}
+The 보기 group lists 단축키 일람 Ctrl+/, 확대 Ctrl++, 축소 Ctrl+-, 원래 크기 Ctrl+0 and 확대·축소 Ctrl+휠
+Alt+N pressed in the search box opens a new note and focuses the editor
+A note with an empty content array opens as an empty note with the could-not-read notice
+Switching tabs while a backslash command is being typed completes the command into the math
+Typing exists inside math produces \exists
+Every shortcut listed in the panel produces the documented result when typed in math
+With no saved notes the dialog shows 저장된 노트가 없습니다
+보기 → 단축키 일람 opens the panel and the keyboard icon closes it
+Typing csch inside math produces \operatorname{csch}
+Starting a Korean IME composition while the settings popover is open closes it
+The save cell shows 저장 중… right after a keystroke and 자동 저장됨 about 500 ms after the last keystroke
+Copy all doubles a backslash at the end of text that directly precedes an inline math
+파일 → 이름 바꾸기 from the menu opens the rename box
+Typing pmat inside math produces a 2x2 pmatrix of placeholders
+Math still being edited survives a reload
+Ctrl+Shift+M in an empty paragraph turns it into block math and focuses the math field
+With no saved notes the open-note dialog shows 저장된 노트가 없습니다 and Enter closes it
+Ctrl+Y inside a math field redoes using the document history
+Typing lcm in an inline math field converts it to \operatorname{lcm}
+Pasting HTML that contains span.math-inline[data-latex] creates a real inline math node with that LaTeX
+The disabled MathLive shortcut jj does not convert when typed in math (input jj), so the characters stay as typed
+Holding Ctrl+= down zooms in repeatedly while the key auto-repeats
+Selecting a note that is not open in the open-note dialog opens it in a new tab to the right of the current tab
+Leaving a block math to the left when the block before it is another block math inserts a new empty paragraph between them
+Enter on a non-last line of a multi-line block math inserts a new empty line directly after that line without splitting it
+After vec F, typing / makes the whole accented vector the numerator, giving \frac{\vec{F}}{m}
+Ctrl+Shift+M in the middle of a paragraph splits it and puts the block math between the halves
+Ctrl+= zooms the editor to 110% and the editor font grows to 16.5px
+After inserting an empty inline math and leaving it with Esc, one Ctrl+Z should undo the previous real edit instead of spending an invisible undo step
+Holding Ctrl+Shift+C (key repeat) copies only once
+Typing vec in math converts to a vector arrow accent with an empty placeholder
+In inline math, typing colon then period produces \therefore
+Ctrl+M after Ctrl+A (select all) inserts the inline math at the end of the last paragraph
+With an AZERTY layout Ctrl plus the key labelled O opens the dialog (letters follow the layout, not the physical position)
+An equals sign inside braces or a fraction is not used as the alignment point of a block math line
+Typing Theta in an inline math field converts it to the Greek letter \Theta
+After bf F, the next letter typed inside math is not bold: \mathbf{F}x
+The disabled MathLive shortcut vv does not convert when typed in math (input vv), so the characters stay as typed
+Typing para inside math produces \parallel
+The disabled MathLive shortcut ft does not convert when typed in math (input ft), so the characters stay as typed
+After moving the caret away and back, Backspace after a converted alpha deletes the whole symbol (default MathLive behaviour)
+Escape in the search box first clears the query and only a second Escape returns focus to the editor
+Ctrl+M with a text selection inserts the math at the end of the selection and keeps the selected text
+Choosing a note that is already open switches to its tab instead of opening a duplicate
+Typing f'' inside math produces f^{\prime\prime} instead of the KaTeX-unknown \doubleprime
+Edit menu → 블록 수식 넣기 inserts a block math and focuses it
+An empty note that has been renamed is kept and is listed in the open-note dialog
+Pasting an internal-format payload that does not fit the schema falls back to the plain-text payload
+Clicking the block-math icon in the menu bar from text inserts block math
+Clicking the gear again closes the settings popover
+With one menu open, clicking another menu label switches to that menu
+In inline math, typing defint produces an integral with lower and upper limit placeholders
+In inline math, typing mod produces \bmod followed by a placeholder
+When the clipboard write is refused Ctrl+Shift+C shows 복사하지 못했습니다
+Typing cos inside math produces \cos
+Typing dim in an inline math field converts it to \dim
+Clicking a menu or icon does not take focus out of the math being edited
+In inline math, typing supset yields \sup followed by s, e, t because sup now converts first
+A hidden status bar stays hidden after reload
+A stored note whose math node has a non-string latex attribute is skipped as unreadable
+Typing artanh inside math produces \operatorname{artanh}
+The 보기 group lists 단축키 일람, 확대, 축소, 원래 크기 and 확대·축소 Ctrl+휠
+A block math line without any relation operator is aligned with an empty left cell and exported as &x+y
+ArrowRight at the end of an inline math leaves the math to the text after it
+Clicking elsewhere in the editor while an empty inline math has focus deletes the empty math
+ArrowRight at the end of the paragraph before a block math enters the block at its start
+Whether the panel is open is restored after a reload
+Importing the same backup again reports 가져올 새 노트가 없습니다 without asking
+Pressing Backspace in an empty inline math deletes the math node and the caret stays at the text position before it
+View menu → 상태 표시줄 hides the status bar, the choice survives a reload, and choosing it again shows the bar
+Typing forall in an inline math field converts it to \forall
+Typing Xi in an inline math field converts it to the Greek letter \Xi
+Typing th inside math stays the letters th because that built-in shortcut is disabled
+Delete at the end of the paragraph right before a block math enters the block at its start
+Enter with the caret in the middle of a line does not split the line and adds an empty line after it
+After inserting and abandoning an empty inline math the next Ctrl+Z should undo earlier typing instead of doing nothing visible
+The Ctrl+wheel accumulator resets after 300 ms without wheel events
+Ctrl+M still toggles inline math while the OS input method is in Korean mode
+Editing a note whose stored time lies in the future still moves its time forward by at least one millisecond
+Typing sim in an inline math field converts it to \sim
+Typing \alpha then Ctrl+M completes the command and exits the math in one step
+A stored session with version 2 is ignored and defaults are used
+Zoom changes only the editor area, not the tab bar, menu bar or status bar
+When the page becomes hidden the pending save is written immediately
+Ctrl+Enter inside block math is blocked and adds neither a MathLive placeholder row nor an aligned line
+Typing => inside math produces \Rightarrow
+Enter right after an inline math at the end of a line starts a new paragraph without touching the math
+Typing pdv inside math produces the partial derivative fraction ∂□/∂□
+Converting an empty paragraph to block math, typing, exiting and pressing Ctrl+Z returns to a single empty paragraph
+Typing while the settings popover is open does not change the note
+Typing lim inside math produces \lim with a subscript x→a placeholder pair and copies as $\lim_{\to}$
+Ctrl+/ in the search box closes the panel and returns focus to the editor
+Clicking in the editor while the rename box is open commits the typed title
+Typing arcsech in an inline math field converts it to \operatorname{arcsech}
+In inline math, typing ang produces \angle
+The 파일 menu lists its items with their shortcuts and separators
+Zooming in stops at 300%
+Importing a file that is not JSON shows 백업 파일을 읽지 못했습니다
+ArrowRight at the end of the last line of a multi-line block math exits after the block
+The close button of the shortcut panel closes it and returns focus to the math being edited
+A note edited today shows its time as 오늘 HH:MM
+Typing Re in an inline math field converts it to \operatorname{Re}
+Pressing a function key such as F5 while the settings popover is open is not blocked
+Typing a digit after a letter inside the vec accent exits the accent first: vec F 2 gives \vec{F}2
+Searching the shortcut panel matches Korean labels
+A newer backup copy of the open note replaces its content in the editor
+Typing rm followed by kg with nothing before produces an upright kg
+Typing bf then F inside math gives bold \mathbf{F}
+Typing cosh inside math produces \cosh
+시스템 따름 follows the operating system's dark or light preference
+Hiding the page (switching browser tab) saves immediately
+Typing RR in an inline math field converts it to \mathbb{R}
+Ctrl+Z and Backspace pressed while the settings popover is open do not change the note
+Typing 3+rad in math does not convert rad after a plus sign
+Alt+N while the open-note dialog is shown closes it and opens a new note
+Typing vec F, Backspace, 2 inside math keeps the digit inside the emptied accent: \vec{2}
+Typing \alpha then Esc completes the command and stays in the math field
+Copy all writes aligned block math with spaces around each cell and line separator and splits the row before \le
+The shortcut panel has 121 rows in total
+Copy all joins paragraphs with a blank line and drops empty and whitespace-only paragraphs
+Typing -+ in an inline math field converts it to \mp
+A manually entered title has no length limit, unlike the 40-character automatic title
+Ctrl+Enter in block math does not add a MathLive placeholder row
+The README example 원의 방정식은 plus x^2+y^2=r^2 copies as 원의 방정식은 $x^2+y^2=r^2$
+The session zoom is snapped to the nearest step of 10 and clamped to 50–300 on load
+Ctrl+X on a selection containing text and math removes the selection and puts its LaTeX on the clipboard
+ArrowLeft at the start of an inline math leaves the math to the text before it
+Typing forall inside math produces \forall
+Typing arg in an inline math field converts it to \arg
+Deleting a note also removes its :broken backup copy
+An unknown backslash command is kept and Ctrl+Shift+C warns 수식 1개에 알 수 없는 명령이 있습니다 instead of the success notice
+The caret position is restored when returning to a tab
+Light theme, hidden status bar and an open shortcut panel stored in the session are all restored on load
+Searching a group heading such as 그리스 finds no rows and shows 찾는 단축키가 없습니다
+Typing times in an inline math field converts it to \times
+In inline math, typing 2rad produces 2 with an upright rad unit
+In inline math, typing bra produces a Dirac bra around a placeholder
+In inline math, typing partial produces \partial
+Typing CC inside math produces \mathbb{C}
+Ctrl+Z inside a math field undoes in the document history and leaves the math when the node disappears
+Confirming delete of the only note removes it from storage and opens a new empty note
+An inline math node counts as one column in the status bar position
+Ctrl+Shift+S does not export the note
+Typing sinh in an inline math field converts it to \sinh
+Typing tr at the start of a math field converts to the trace operator \operatorname{tr}
+Clicking outside the settings popover closes it and keeps focus in the editor
+Typing varepsilon in an inline math field converts it to the Greek letter \varepsilon
+ArrowUp in a block math with a paragraph above moves the caret to the end of that paragraph
+Deleting a note also removes its preserved unreadable original
+Esc closes the settings popover without exiting the math being edited
+Ctrl+M with a text range selected inserts the inline math at the end of the selection and does not delete the selected text
+Ctrl+M after Ctrl+A inserts the math at the end of the last paragraph
+Ctrl+X cuts the selection, puts the LaTeX on the clipboard and removes it from the document
+In real Chrome Ctrl+/ toggles the shortcut panel and is not intercepted by the browser
+Typing liminf in math, which the shortcut panel lists, should produce \liminf
+편집 → 실행 취소 while editing math undoes through the math path and keeps the math focused when the node survives
+The disabled MathLive shortcut AA does not convert when typed in math (input AA), so the characters stay as typed
+Typing the character ∆ in a math field produces \Delta instead of MathLive's \differentialD
+Typing arcosh in an inline math field converts it to \operatorname{arcosh}
+The backup file holds app, version, exportedAt, notes newest first and the broken originals
+A stored zoom that is not a multiple of 10 is snapped, and an out-of-range zoom is clamped
+Block math is displayed centred in the editor
+Typing a<<b in an inline math field converts it to a\ll b
+With theme 시스템 따름 the app uses light colours when the OS prefers light and dark colours when the OS prefers dark
+ArrowDown and ArrowUp move the selection in the dialog and stop at the ends
+The disabled MathLive shortcut dy does not convert when typed in math (input dy), so the characters stay as typed
+A space typed inside an accent does not leave the accent
+The unknown-command warning after copy all disappears after about 2 seconds
+Backspace in the text directly after an inline math enters the math at its end instead of deleting it
+Esc pressed in the text editor does nothing
+In inline math, typing lim produces a limit with an x-to-a subscript template
+Typing a//b inside math produces a literal slash a/b
+A backslash right before a literal dollar in text is doubled and the dollar escaped
+File menu → 노트 삭제 asks for confirmation and, when accepted, deletes the note from storage and closes its tab
+Closing a tab and reopening the note starts with an empty undo history
+In inline math, typing sin produces the upright function \sin
+Pasting HTML keeps only plain paragraphs and text, drops formatting, and turns span.math-inline[data-latex] into inline math
+With localStorage disabled by the browser the app still opens with an empty note and shows 저장 실패 after typing
+When localStorage refuses writes the status bar shows 저장 실패 in warning style, and it returns to 자동 저장됨 once writes work again
+A filled placeholder after ^ keeps its braces: x^\placeholder{y} becomes x^{y}
+In inline math, typing prod produces a product with limit placeholders
+Restarting Chrome restores tabs, active tab, zoom, theme and panel state exactly as left
+Copy all turns \degree after an existing superscript into {}^{\circ} to avoid a double superscript
+Typing tan inside math produces \tan
+Typing propto in an inline math field converts it to \propto
+Copying an aligned block math that has only one non-empty line outputs that line without the aligned environment
+Backspace while typing a \command deletes typed characters one by one and only removes the math when it is truly empty
+Esc on an empty block math deletes the block and leaves one empty paragraph
+Importing does not open new tabs; imported notes appear only in the open-note dialog
+After dot, typing the letters of theta stays inside the accent so the result is \dot{\theta}
+ArrowRight out of an empty inline math deletes the empty math
+Double-clicking the active tab opens the rename box
+Block math is rendered horizontally centred in the editor area
+ArrowUp at the start of an empty line in a multi-line block math moves the caret to the end of the same cell on the line above
+ArrowDown from the last line of a paragraph directly above a block math enters the block math at its start
+In inline math, typing ii stays as the plain characters i i because that built-in shortcut is disabled
+Clicking outside the menu bar closes an open menu
+Pasting $...$-wrapped text into a math field drops the dollar signs
+Typing iint inside math produces \iint
+In inline math, typing log produces plain \log without a subscript placeholder
+A search with no match shows 찾는 단축키가 없습니다 and hides all group headings
+The 편집 menu lists 실행 취소, 다시 실행, 인라인 수식 넣기, 블록 수식 넣기 and 전체를 LaTeX로 복사 with their shortcuts
+Searching the shortcut panel is case-insensitive: SQRT finds the 제곱근 row
+Switching tabs while typing in a math field commits the math value into the note before switching
+Typing sum inside math produces \sum with lower and upper limit placeholders and copies as $\sum_{}^{}$
+When imported notes cannot be stored the notice says how many failed and the save cell shows 저장 실패
+Backspace right after the km unit shortcut gives 3k and typing g then produces the kg unit
+In inline math, typing rank produces \operatorname{rank}
+Typing jj inside math stays the letters jj because that built-in shortcut is disabled
+ArrowLeft at the start of an inline math exits to the text before it
+An explicit dark theme stays dark when the OS prefers light
+Deleting the only open note leaves a fresh empty tab
+Typing alpha in an inline math field converts it to the Greek letter \alpha
+Ctrl+S downloads the note as <title>.md with the LaTeX text and one trailing newline
+Cancelling the import confirmation changes nothing
+Typing arsinh in an inline math field converts it to \operatorname{arsinh}
+Typing Sigma in an inline math field converts it to the Greek letter \Sigma
+In inline math, typing pdv produces a partial derivative fraction with two placeholders
+A note that is unreadable by the schema is not overwritten when its backup copy cannot be written
+Typing a<=>b in an inline math field converts it to a\iff b
+Double-clicking an inactive tab first activates it and then opens its rename box
+Typing uu inside math stays the letters uu because that built-in shortcut is disabled
+Text copied with Ctrl+Shift+C pastes into Obsidian and renders the inline and block formulas
+Typing Im in an inline math field converts it to \operatorname{Im}
+At a narrow window width (600 px) with the shortcut panel open the editor remains usable and nothing overlaps the text
+Ctrl+N, Ctrl+T and Ctrl+W act on the browser, not on notes
+Typing int inside math produces a plain \int without limit placeholders
+Typing rad at the very start of a math field should stay as letters because units are meant to convert only right after a number
+Reloading the page while a backslash command is half typed in a math field saves the typed command into the note
+Undo history is kept per tab, so Ctrl+Z after switching back undoes only that tab's typing
+The open-note dialog does not list an empty untitled note
+The disabled MathLive shortcut th does not convert when typed in math (input th), so the characters stay as typed
+In inline math, typing div produces the divergence operator \nabla\cdot
+Typing sgn inside math produces \operatorname{sgn}
+Typing dim inside math produces \dim
+In inline math, typing arccot produces \operatorname{arccot}
+ArrowUp inside an inline math exits to the text before the math
+The mouse wheel without Ctrl scrolls the editor and does not zoom
+Ctrl+= is default-prevented so the browser page zoom does not change
+\exponentialE is output as \mathrm{e}
+In inline math, typing limsup, which the shortcut panel lists, should produce \limsup
+Copying an empty note writes an empty string to the clipboard and still reports success
+ArrowRight from text right before an inline math enters the math with the caret at its start
+Settings → 모든 노트 내보내기… downloads simplelatex-backup-YYYY-MM-DD.json with app, version, exportedAt, notes (newest first) and broken, and closes the popover
+Pasting plain text containing $x$ keeps it as literal text and does not create math
+Ctrl+S pressed while the rename box is open exports with the old title
+Typing ZZ inside math produces \mathbb{Z}
+ArrowLeft at the very start of a block math exits to the end of the paragraph before it
+If a backup lists the same note id twice, only the copy with the larger updatedAt is imported
+Typing tg inside math stays the letters tg because that built-in shortcut is disabled
+In inline math, typing cross produces the cross product sign \times
+ArrowLeft from the text directly after an inline math enters the math with the caret at its end
+A touchpad pinch gesture zooms the editor text in small steps instead of zooming the whole page
+Shift+Enter in text neither splits the paragraph nor inserts a line break
+Ctrl+A then typing replaces all content including math
+Typing / alone inside empty math creates an empty fraction with two placeholders
+A stored note with broken JSON is skipped with the notice 읽을 수 없는 노트 1개를 건너뛰었습니다 and is not deleted
+Typing Delta inside math produces \Delta
+On a fresh start the editor already has keyboard focus so typed characters appear without clicking
+Ctrl+Shift+C while a math field has been emptied by deletion omits that math from the copied text even though the document still holds its old value
+In inline math, typing ket produces a Dirac ket around a placeholder
+An imported note whose document does not fit the schema opens empty with the 원본은 보관 notice and its original is kept as :broken
+Copy all drops an inline math whose only content is a bare \error without argument
+Typing dag inside math produces the dagger superscript ^{\dagger}
+Opening the dialog from inside math lists the current note with its latest math title and keeps focus in the math
+Small Ctrl+wheel deltas (touchpad) are accumulated to one step of 50 px
+Typing ln inside math produces \ln
+Ctrl+C inside an inline math field copies the selection as $...$ text
+Typing csc in an inline math field converts it to \csc
+Typing + after hat x exits the hat accent: hat x + 1 gives \hat{x}+1
+F2 pressed while the open-note dialog is open closes the dialog and starts renaming the active tab
+Inside a vec accent a typed equals sign leaves the accent so vec F = ma gives \vec{F}=ma
+When a note cannot be written the save cell shows 저장 실패 in warning style and recovers on the next successful save
+A trailing space at the 40-character cut of the auto title is removed
+Typing x^2 in math produces x with superscript 2
+The disabled MathLive shortcut uu does not convert when typed in math (input uu), so the characters stay as typed
+Typing tilde in an inline math field converts it to \tilde{\placeholder{}}
+Ctrl+Enter inside inline math is blocked and does not add a MathLive row or \displaylines
+Reloading the page within 500 ms of typing still keeps the typed text because the save is flushed on page hide
+Ctrl+= zooms the editor to 110% and sets the editor font size to 16.5px
+Clicking another tab while the rename box is open commits the typed title and then switches to the clicked tab
+Typing inside inline math writes the latex into the document while still editing
+Ctrl + one mouse wheel notch down zooms out by 10%
+Ctrl+Z pressed while a just-inserted empty inline math has focus removes the math and returns to the text without undoing earlier typing
+A block math node counts as one line in the status bar line number
+Pressing Esc in an empty block math inserted at the end of the last paragraph should not leave an extra empty paragraph behind
+The auto title is cut to 40 characters
+Backspace, Delete, Tab, Ctrl+V and Ctrl+X pressed while the open-note dialog is shown do not change the note
+Enter in inline math exits the math to the text after it instead of adding a line
+The character count excludes the content of math nodes
+After an import replaced the open note, Ctrl+Z does not bring back the old content
+Typing in inside empty math produces \in
+Enter pressed to confirm a Hangul syllable in the rename box does not commit the rename early
+Closing the active middle tab with its × selects the tab to its right and keeps the closed note in storage
+Alt+N in the search box creates a new note and moves focus to the editor
+Ctrl+NumpadAdd zooms in by 10%
+Typing pi inside math produces \pi
+Ctrl+Z inside aligned block math first undoes the typing on the new line and then removes the added line
+Typing +- in an inline math field converts it to \pm
+Importing a JSON file whose app is not simplelatex shows 백업 파일을 읽지 못했습니다
+ArrowDown from an empty first-row cell moves to the end of the same cell on the next row
+A note edited on another day shows M월 D일
+Typing varepsilon inside math produces \varepsilon
+A block math that holds only empty aligned cells is treated as empty and removed when it loses focus
+Typing a//b in math should produce a plain slash a/b as configured for the // shortcut
+After a failed save, typing again once storage works clears 저장 실패 and stores the latest text
+Text copied with Ctrl+C from a selection pastes into Notion and the $...$ parts become inline equations
+In inline math, typing xin produces x \in through a MathLive built-in shortcut
+파일 → 파일로 내보내기 from the menu downloads the .md file
+Typing mu in an inline math field converts it to the Greek letter \mu
+The disabled MathLive shortcut sh does not convert when typed in math (input sh), so the characters stay as typed
+The auto title of a note that starts with single-line block math is the formula
+Typing limsup in math, which the shortcut panel lists, should produce \limsup
+With no saved notes the open-note dialog shows 저장된 노트가 없습니다 and Enter closes it
+Ctrl+M inside block math exits the block to the following paragraph
+Clicking a row in the panel does not take the focus out of the editor or math
+Typing arcsec in an inline math field converts it to \operatorname{arcsec}
+Ctrl+S writes aligned block math in the same spaced aligned format as copy all, followed by one line feed
+Importing while the rename box of a note that will be replaced is open cancels the rename so the imported title is kept
+An aligned stored without & markers is realigned at the first relation of each line on output
+Typing :: inside math stays two colons because the \Colon shortcut is disabled
+Deleting the only block math of a document by Backspace on its empty field leaves exactly one empty paragraph
+Opening the settings popover closes an open open-note dialog
+Typing ft inside math stays the letters ft because that built-in shortcut is disabled
+Renaming to an empty value restores the automatic title
+After selecting all content of a math field and deleting it, Ctrl+Z restores the previous content in the field
+One Ctrl+mouse-wheel notch up zooms in by one step instead of zooming the browser page
+Typing xmm inside math does not convert mm because it does not follow a number
+Typing exp in an inline math field converts it to \exp
+Ctrl+Shift+C pressed while a backslash command is still being typed should include that command on the clipboard
+Committing a Korean rename with the IME and Enter stores the Korean title without a trailing jamo
+Copy all turns \degree directly after a bare caret into \circ
+Typing erfc inside math produces \operatorname{erfc}
+Clicking the block-math icon while editing inline math does nothing
+With a range selection the status bar shows the position of the selection end
+A stored note whose id differs from its key is skipped as unreadable
+Typing cross in an inline math field converts it to \times
+Deleting the letter inside vec F with Backspace and typing 2 puts the 2 inside the empty accent: \vec{2}
+Ctrl+wheel over the menu bar, tab bar or shortcut panel also zooms the editor instead of the page
+Ctrl+C with an empty selection in text does not overwrite the clipboard
+Holding Ctrl+S down (auto-repeat) downloads only one file
+A letter typed after the upright d of the dv template is not made upright
+Closing the only open tab replaces it with a new empty 제목 없음 tab and the closed note stays in storage
+Ctrl+Shift+M at the start of a non-empty paragraph inserts the block math before that paragraph
+A math field holding only an empty bold placeholder from the bf shortcut counts as empty and is deleted on Escape
+Typing sgn in an inline math field converts it to \operatorname{sgn}
+파일 → 새 노트 from the menu opens a new note tab
+Clicking outside the open-note dialog closes it
+When only the session cannot be written the save cell shows 저장 실패 and recovers after the next state change
+In inline math, typing log then x gives \log followed by x outside any subscript
+Ctrl+O opens the open-note dialog listing saved notes newest first with their modified time, and the first row is selected
+Typing erfc in an inline math field converts it to \operatorname{erfc}
+Typing oo inside math produces \infty
+Malformed notes in an otherwise valid backup are skipped silently while the valid notes are imported
+The 보기 menu lists the shortcut panel, zoom items and the status bar toggle
+Typing lap in math converts to the Laplacian ∇²
+Ctrl+Z pressed while the open-note dialog is open does not undo anything in the note behind it
+The open state of the shortcut panel survives a reload
+The backup lists notes most recently edited first and leaves out empty notes
+Clicking an open menu title again closes the menu
+Typing ang in an inline math field converts it to \angle
+A session with broken JSON or another version is ignored and a new 제목 없음 tab opens
+In inline math, typing two greater-than signs produces \gg
+Ctrl+Shift+Z redoes in the text editor
+Typing vec a = b inside math exits the accent before = so the result is \vec{a}=b
+A non-boolean stored shortcutPanelOpen is treated as closed
+Typing 2e3 inside math is converted about one second later to 2\times10^{3}
+Typing sup in math converts to the supremum operator \sup and not to the subset symbol \supset
+ArrowRight at the very end of inline math moves the caret out to the text position just after the math
+Holding Alt+N down (key auto-repeat) creates only one new note
+In inline math, typing cbrt then x produces the cube root \sqrt[3]{x}
+Ctrl+S on an untitled empty note offers the file name 제목 없음.md with content of a single newline
+Typing arccsch in an inline math field converts it to \operatorname{arccsch}
+A new note tab is inserted immediately to the right of the current tab, not at the end
+After Enter then Escape in block math a single Ctrl+Z returns to the state before the Enter
+ArrowLeft from text right after an inline math enters the math with the caret at its end
+After adding a second block-math line with Enter and typing =c, the first Ctrl+Z removes only the typed =c and keeps the empty second line
+In inline math, typing theta produces \theta
+In inline math, typing abs produces auto-sized absolute value bars around a placeholder
+Ctrl+Y inside a math field redoes the undone input
+Typing Pi in an inline math field converts it to the Greek letter \Pi
+Ctrl+Shift+M with the caret at the end of a non-empty paragraph inserts the block math after that paragraph
+Leaving an empty untitled note for a new note keeps its tab open but does not store it
+Ctrl+Shift+Z after undoing a math insertion brings the filled math back
+\mleft and \mright are output as \left and \right
+Continuous typing keeps postponing the save so nothing is written until 500 ms after the last keystroke
+Importing a JSON file from another app is rejected as unreadable
+Typing sec inside math produces \sec
+Closing the active tab when it is the rightmost selects the tab to its left
+Holding Alt+N down creates only one new note
+Typing in the search box filters rows by name or key text, ignoring case
+Typing x_1 in math produces x with subscript 1
+Ctrl+/ pressed again closes the shortcut panel
+Ctrl+M pressed inside block math leaves the block to the paragraph after it
+Delete from text right before an inline math enters the math at its start
+Typing arcsinh in an inline math field converts it to \operatorname{arcsinh}
+Copying turns a placeholder right after ^ into an empty group x^{} so the output stays valid
+Typing sigma inside math produces \sigma
+ArrowUp from an empty cell of the second line moves the caret to the end of the same cell on the first line
+Deleting a note while editing math in it does not leave the math or the note behind
+Ctrl+Z inside a math field while the Korean IME is in Korean mode uses the document undo history
+Esc in the open-note dialog opened from a math field closes only the dialog and leaves the math focused
+Clicking the + button in the tab bar opens a new 제목 없음 tab to the right of the current tab
+A backup whose notes are all malformed reports a read failure rather than "no new notes"
+Ctrl+/ opens the shortcut panel without taking focus from the editor
+\doubleprime is output as ^{\prime\prime}
+A display-only command such as \tag inside block math is accepted without a warning when copying
+Missing, duplicate and non-string ids in the stored session are dropped from the tab list
+Typing argmax inside math produces an arg max operator with a subscript placeholder and copies without a KaTeX warning
+Closing the only tab opens a fresh 제목 없음 note while the closed note stays in storage and in the open-note list
+Typing 5km inside math produces the upright unit km
+Ctrl+O while renaming keeps the rename box focused, and Escape closes the dialog without cancelling the rename
+Two inline math nodes typed back to back stay two nodes and copy as $a$ $b$ with a space
+Starting a Korean IME composition inside a math field shows 영문으로 전환하세요 and no Hangul reaches the formula
+The current note appears in the list with its latest title even before autosave runs
+Zooming in stops at 300%
+Typing det in an inline math field converts it to \det
+Starting a Korean IME composition while the settings popover is open closes the popover
+End inside a multi-line block math jumps to the end of the last line instead of the current line
+Backspace at the start of a non-empty second line does not merge it with the first line
+The block-math icon inserts block math after the current paragraph
+Escape in the rename box cancels the rename and keeps the old title
+Deleting all text of a note and switching away removes it from storage
+Deleting the only open note leaves a new empty 제목 없음 tab
+The Home key in a paragraph that contains an inline math node fails to move the caret to the start of the line
+Ctrl+Enter inside block math does nothing
+파일 → 노트 삭제 asks for confirmation quoting the note title
+Importing a backup with version 2 shows 백업 파일을 읽지 못했습니다
+Typing therefore in an inline math field converts it to \therefore
+Typing ket in math converts to a ket |□⟩
+In inline math, typing x, underscore, 1 produces the subscript x_1
+Typing artanh in an inline math field converts it to \operatorname{artanh}
+Typing hat inside math produces \hat with an empty placeholder
+ArrowDown on the last line of the paragraph above a block math enters the block at its start
+Typing iota in an inline math field converts it to the Greek letter \iota
+An aligned with only empty cells is treated as empty and omitted from the output
+Typing arctan in an inline math field converts it to \arctan
+Typing a>=b in an inline math field converts it to a\ge b
+Backspace right after the shortcut -> returns to a minus sign
+In inline math, typing greater-than then equals produces \ge
+편집 → 전체를 LaTeX로 복사 copies the whole note and closes the menu
+Typing gcd inside math produces \gcd
+Backspace right after the alpha shortcut goes back to the letters alph
+Zoom changes only the editor text size, not the tab bar, menu bar or status bar
+Typing while a menu is open still types into the note and leaves the menu open
+In inline math, typing ft stays as the plain characters f t because that built-in shortcut is disabled
+Typing a character over a selection that contains math replaces the whole selection
+A math whose latex is only \placeholder{} is omitted from the output
+Starting a Korean IME composition while the open-note dialog is open closes the dialog
+Ctrl+Shift+C pressed while the open-note dialog is open closes the dialog and copies the note
+The chosen theme survives a reload
+Typing ddot in an inline math field converts it to \ddot{\placeholder{}}
+Closing the active rightmost tab selects the tab to its left
+F2 opens a rename box on the active tab with the whole title selected
+Backspace in an empty inline math field deletes the math node and returns to the text
+Esc in a non-empty block math moves the text caret to the start of the paragraph that follows the block
+Pressing Enter inside inline math exits the math to the text after it without creating a new paragraph
+Each note keeps its own undo history when switching tabs, so Ctrl+Z only undoes edits of the active note
+The auto title skips empty and blank leading lines
+Alt+N opens a new 제목 없음 tab directly to the right of the current tab, selects it and focuses the editor
+Typing a second letter inside the tilde accent keeps it inside: tilde ab gives \tilde{ab}
+In real Chrome F2 renames the active tab
+Tab inside a fraction moves from the numerator to the denominator
+Tab at the end of an inline math leaves the math, and the next typed key goes into the text after it
+Typing grad inside math produces \nabla
+In inline math, typing sh stays as the plain characters s h because that built-in shortcut is disabled
+Typing a Korean query with the real IME in the shortcut search box filters the rows live
+Typing ln in an inline math field converts it to \ln
+Backspace at the start of the paragraph right after a block math enters the block at its end
+In inline math, typing tilde produces a tilde accent over a placeholder
+Typing partial inside math produces \partial
+Copying removes empty \placeholder{} boxes from a fraction, leaving \frac{}{2}
+Typing a?=b in math produces a questioned equals \overset{?}{=} instead of MathLive's \questeq
+Ctrl+Shift+C shows 복사하지 못했습니다 when the browser refuses to write to the clipboard
+Ctrl+Shift+M inside block math does nothing
+Delete from the text position directly before an inline math enters the math at its start instead of deleting the math
+On a fresh start the app shows exactly one active tab titled 제목 없음 with the caret in the empty editor
+Cmd (Meta) works in place of Ctrl for the global shortcuts
+In inline math, typing sum produces a summation with lower and upper limit placeholders
+Cancelling the import confirmation leaves storage unchanged
+Typing arctanh inside math produces \operatorname{arctanh}
+A session whose active tab id is not among its open tabs selects the first tab
+Characters not allowed in file names are replaced by _ in the exported file name
+\unicode for a LaTeX special character such as $ is left unchanged and triggers the unknown-command warning
+ArrowDown at the start of an empty line in a multi-line block math moves the caret to the same cell on the line below
+Letter keys, Backspace and Ctrl+V/Ctrl+Z are blocked from the editor while the dialog is open
+Clicking the active tab keeps the current note and returns focus to the editor
+Clicking any status bar cell does not take focus away from the editor
+Clicking the zoom percentage in the status bar resets to 100% and the editor keeps focus
+Typing arcsin inside math produces \arcsin
+Typing a>>b in an inline math field converts it to a\gg b
+Pasting content cut inside the app restores inline and block math as math nodes
+Reloading the page within 500 ms of typing inside a math field still saves the typed formula
+The gear icon opens a popover with three theme choices and two backup items, with the current theme checked
+ArrowLeft from the text position directly after an inline math enters the math with the caret at its end
+Typing in the editor while a menu dropdown is open closes the dropdown
+모든 노트 내보내기… downloads simplelatex-backup-YYYY-MM-DD.json with all non-empty notes
+Clicking the + button at the end of the tab bar opens a new note tab
+A session with another version number is ignored
+Ctrl+O, Ctrl+S and Ctrl+Shift+C work while the Korean IME is in Korean mode (physical key fallback)
+Backspace at the start of the paragraph after a block math enters the block at its end without deleting anything
+Clicking an inactive tab switches the editor to that note and focuses the editor
+A stored note with broken JSON is skipped with the notice 읽을 수 없는 노트 1개를 건너뛰었습니다 and its key is kept
+Ctrl+Z undoes typed text in the text editor
+Typing epsilon inside math produces \epsilon
+Typing cosh in an inline math field converts it to \cosh
+In inline math, typing grad produces \nabla
+Typing arcsinh inside math produces \operatorname{arcsinh} even though arcsin converts first
+ArrowDown past the last item of the open-note dialog keeps the last item selected
+Ctrl+M inside inline math exits the math (toggle) and places the caret after it
+The disabled MathLive shortcut >->> does not convert when typed in math (input x>->>), so the characters stay as typed apart from other still-enabled shortcuts
+Typing ket inside math produces |□⟩
+Left-clicking on a rendered inline math enters it for editing
+Typing lcm inside math produces \operatorname{lcm}
+Notes with an id containing characters outside letters, digits, _ and - are treated as unreadable
+Copying keeps \unicode{"24} unchanged because the dollar sign is a special character, and warns about it
+The open-note dialog does not list empty untitled notes but does list an empty note that was given a title
+The plus button at the end of the tab bar has the tooltip 새 노트 (Alt+N)
+Typing sin in an inline math field converts it to \sin
+Typing bf F = m keeps only F bold and m upright italic: \mathbf{F}=m
+The settings popover lists 테마 with three choices, a separator and 백업 with two actions
+Typing lambda inside math produces \lambda
+Pressing End right after leaving an inline math placed mid-line moves the caret to the end of the line
+Typing prop in an inline math field converts it to \propto
+Typing psi in an inline math field converts it to the Greek letter \psi
+Cmd (Meta) works like Ctrl for the global shortcuts
+While an inline math field is being edited the status bar position shows the column where that math node starts
+Typing sqrt then 2 inside math puts 2 under the root
+The display-only command \tag inside inline math triggers the unknown-command warning when copying
+A renamed title no longer follows the note's first line
+Merely hovering another menu label while a menu is open does not switch menus
+The copy icon in the centre of the menu bar copies the whole note as LaTeX just like Ctrl+Shift+C
+Typing NN inside math produces \mathbb{N}
+In inline math, typing x then dag produces the adjoint superscript x^{\dagger}
+In inline math, typing Re produces \operatorname{Re}
+Cancelling the delete confirmation keeps the note and returns focus to the editor
+Ctrl+Shift+C copies the whole note as LaTeX and shows 전체를 LaTeX로 복사했습니다
+Enter in the dialog switches to the selected note's tab when it is already open
+A status bar notice disappears about 2 seconds after it appears
+A stored statusBarVisible false hides the status bar on load
+Enter in an empty block math does nothing
+When many tabs overflow the tab bar, the newly selected tab is scrolled into view
+The auto title is cut to 40 characters
+Pasting multi-line plain text creates one paragraph per line
+A note whose first block is block math gets the math latex as its auto title
+Ctrl+S typed in the shortcut panel search box neither downloads a file nor opens the browser save dialog
+In inline math, typing inch (a removed unit shortcut) yields \in followed by c, h
+Ctrl+M inserts and exits inline math while the Korean input mode is active
+The disabled MathLive shortcut inch does not convert when typed in math (input inch), so the characters stay as typed apart from other still-enabled shortcuts
+Typing ( inside math produces auto-sized parentheses \left(\right)
+Typing coth in an inline math field converts it to \coth
+Zoom out stops at 50% (7.5px)
+Typing a-=b in an inline math field converts it to a\equiv b
+In inline math, typing lap produces the Laplacian \nabla^{2}
+Enter in a non-empty block math converts it to an aligned environment with a new empty second line aligned at the first relation operator
+Clicking a row of the shortcut panel does not take focus from the editor
+Clicking an item in the open-note dialog opens that note
+Copy all ignores a relation operator nested inside braces when choosing the alignment point
+Typing a~~b in an inline math field converts it to a\approx b
+Ctrl+S uses a manually set note title rather than the text of the note for the file name
+Esc closes the dialog and the next key types into the editor
+Math holding only an empty square root placeholder (typed sqrt) is kept on Esc and copies as \sqrt{}
+Typing phi inside math produces \phi
+After Ctrl+A in text the status bar position reports the end of the last paragraph
+Ctrl+Z undoes text typed after a pause of more than 500 ms as a separate step and Ctrl+Y redoes it
+Backspace on an empty second line deletes the line and puts the caret at the end of the first line
+Right-clicking a tab shows only the browser context menu and changes nothing in the app
+Copy all removes \placeholder with an optional argument and keeps its body
+Clicking an empty area of the tab bar while the search box has focus leaves keyboard focus nowhere
+Ctrl+S while typing in a math field commits the math first, so both the file content and the auto title include it, and focus stays in the math
+Typing tan in an inline math field converts it to \tan
+\operatorname{\mathrm{kg}} is output as \mathrm{kg}
+Ctrl+O while renaming keeps the rename box focused, and opening a note commits the name
+Alt+N while the dialog is open closes it and opens a new note
+Pressing Ctrl+M while typing a backslash command completes the command, commits it and exits the inline math
+F2 while the settings popover is open closes the popover and opens the rename box
+A trailing control space (backslash space) is removed with its backslash on output
+An operator produced by a letter shortcut at the end of an accent is moved out so vec F times B gives \vec{F}\times B
+The 편집 menu lists undo, redo, both math inserts and copy-all with shortcuts
+Typing arccos inside math produces \arccos
+In dev mode window.__simplelatex exposes the editor and read-only note state
+Typing vartheta in an inline math field converts it to the Greek letter \vartheta
+Shift+Backspace right after a shortcut does not trigger the partial restore to the typed letters
+Typing ang inside math produces \angle
+Ctrl+S in the search box neither exports the note nor opens the browser save dialog
+Copying converts \degree directly after a superscript to {}^{\circ} so it does not create a double superscript
+Importing a backup whose notes do not fit in localStorage reports how many could not be saved
+Typing Gamma in an inline math field converts it to the Greek letter \Gamma
+Typing braket inside math produces ⟨□|□⟩ as listed in the shortcut panel
+Clicking a rendered inline math with the mouse enters it for editing and the status bar shows 수식 모드 with the math position
+In inline math, typing plus then minus produces the plus-minus sign
+Choosing 밝게 sets the light theme with a white background
+Pasting plain LaTeX text into a math field inserts it as math
+Letters and Backspace typed while the open-note dialog is open are blocked and do not change the note behind it
+Ctrl+C on a text selection puts Markdown+LaTeX in text/plain and the slice JSON in the internal type, with no text/html
+Esc closes the settings popover and the editor keeps focus
+In inline math, typing perp produces \perp
+Ctrl+Shift+C does not open the Chrome DevTools element picker
+Typing -> inside math produces \to
+Copy-all output pasted into Notion keeps the LaTeX text intact
+Copy all drops empty paragraphs and paragraphs containing only spaces
+Typing arcsech inside math produces \operatorname{arcsech}
+Enter in the rename box commits the name with inner whitespace collapsed and ends trimmed, then returns focus to the editor
+In inline math, typing in at the start of a math field produces the element-of sign \in
+Copying converts MathLive's \questeq to \overset{?}{=}
+Three lines a=b, =c, =d in block math are stored as one aligned with three rows
+Renaming to an empty string returns the note to its automatic title from the content
+The auto title of aligned block math should be readable, but it shows raw aligned markup cut mid-word
+A block math counts as one line in the status bar position, so the paragraph after it is reported as the next line
+In real Chrome Alt+N creates a note and does not open the Chrome menu or any browser shortcut
+A backup file larger than 20 MB is rejected with 백업 파일을 읽지 못했습니다 without being read
+Backspace right after the arrow shortcut -> leaves a single minus sign
+Ctrl+Shift+Z inside a math field redoes the undone input
+모든 노트 내보내기 downloads simplelatex-backup-YYYY-MM-DD.json named with the local date
+Typing a*b in math converts the asterisk to a multiplication dot
+In inline math, typing braket should produce a bra-ket with a middle bar
+The tab title follows the first line of text as you type, with whitespace runs collapsed to one space
+Typing bra in math converts to a bra ⟨□|
+Typing shows 저장 중… in the status bar and about half a second after the last key it changes to 자동 저장됨 with the note written to localStorage
+Starting Hangul composition while the settings popover is open closes the popover
+Closing the last remaining tab opens a fresh empty note tab
+The backup export includes text typed in a math field that was not yet committed
+Each tab keeps its own scroll position
+After 3km and Backspace, typing g yields the kg unit (3 kg) because the input history matches the screen
+In inline math, typing two slashes should produce a literal slash according to the shortcut table
+Zoom changes only the editor text size, not the menu bar, tab bar or status bar
+In inline math, typing :: stays as the plain characters : : because that built-in shortcut is disabled
+Typing dot in an inline math field converts it to \dot{\placeholder{}}
+Ctrl+Z inside a math field undoes the last committed input of that math and keeps focus in the math
+Backspace inside a math field restored after undo does not resurrect a stale shortcut
+Typing mi inside math stays the letters mi because that built-in shortcut is disabled
+Typing curl in math converts to the curl operator ∇×
+The new-note plus button at the end of the tab bar has the tooltip 새 노트 (Alt+N)
+Ctrl+S while the settings popover is open closes the popover and downloads the current note
+Typing bmat inside math produces a 2x2 bmatrix of placeholders
+Clicking outside an open menu closes it
+Typing div inside math produces divergence \nabla\cdot
+A note whose first block is block math gets that formula's LaTeX as its auto title
+In inline math, typing ker produces \ker
+The 상태 표시줄 menu item shows a check mark only while the status bar is visible
+Switching tabs while an empty inline math has focus deletes the empty math
+Copying doubles a backslash at the end of text that is directly followed by math, so it cannot escape the opening $
+Copying converts MathLive's \mleft and \mright to the standard \left and \right
+A zoom stored as a string in the session falls back to 100%
+The three center icons of the menu bar have tooltips naming inline math, block math and copy-all with their shortcuts
+Clicking outside an open menu closes it
+Typing sh inside math stays the letters sh because that built-in shortcut is disabled
+Typing _ after bar x exits the bar accent so the subscript applies to the whole symbol: \bar{x}_1
+Copy all while a math field is focused includes the latest typed value
+Typing Omega in an inline math field converts it to the Greek letter \Omega
+ArrowUp in a block math that is the first block exits upward without a console error
+Copy all turns 30\degree into 30^{\circ}
+The 모드 group lists 인라인 수식 Ctrl+M, 블록 수식 Ctrl+Shift+M, 수식에서 나가기 Esc and 블록 수식에서 줄 추가 Enter
+Importing a newer copy of the note in the active tab replaces the editor content and clears its undo history
+Typing f'' in math produces f with a standard double prime superscript ^{\prime\prime}
+Typing ker inside math produces \ker
+Pressing Tab in the editor moves keyboard focus out of the editor so the next typed characters are lost
+Ctrl+O lists saved notes with the most recently edited first and the first item selected
+Inline math in the first line appears in the auto title as its LaTeX
+Importing a newer copy of the active note while typing in its math field replaces the note and discards the math typing and the undo history
+An autosaved note is stored under simplelatex:note:<id> with version 1, id, title, titleEdited, doc and updatedAt
+Clicking the already active tab gives keyboard focus back to the editor
+Pasting text copied from SimpleLaTeX into another app keeps the $...$ LaTeX
+F2 in the search box does not start renaming the note
+Typing hat in an inline math field converts it to \hat{\placeholder{}}
+Copy all does not treat the angle brackets of \left< and \right> as relation operators when aligning
+Shortcuts still work with Caps Lock on (Ctrl+O, Alt+N)
+Typing Phi in an inline math field converts it to the Greek letter \Phi
+편집 → 블록 수식 넣기 inserts block math after the current paragraph and focuses it
+Ctrl+Shift+M pressed while editing inline math does nothing: no block math is inserted and typing continues inside the inline math
+After deleting the letter inside a vec accent a digit typed next stays inside the accent giving \vec{2}
+Ctrl+S while editing math includes the math and names the file after the committed auto title
+편집 → 다시 실행 from the menu redoes like Ctrl+Y
+Letters typed while the open-note dialog is shown do not reach the note behind it
+Typing pmat in math converts to a 2x2 parenthesised matrix with four placeholders
+Typing Im inside math produces \operatorname{Im}
+Clicking a row in the shortcut panel while editing math keeps focus in the math
+Stored notes with a fractional time, a non-string title, a non-doc root or math without latex are all skipped as unreadable
+Typing tilde inside math produces \tilde with an empty placeholder
+Shift+ArrowLeft across an inline math extends a text selection over the math instead of entering it
+Cancelling the file chooser leaves the settings popover open
+Clearing the rename box and pressing Enter returns the tab to the automatic title
+The document title of the browser tab is SimpleLaTeX and the html lang attribute is ko
+Cancelling the delete confirmation keeps the note and returns focus to the editor
+Opening the open-note dialog with Ctrl+O closes an open menu dropdown
+In inline math, typing minus then equals produces \equiv
+F2 pressed while the rename box already has focus does not restart or cancel the rename
+Two browser tabs of the app open at the same time overwrite each other's saves
+Pasting multi-line plain text creates one paragraph per line and keeps dollar-delimited text as literal text
+Ctrl+S on an empty note downloads 제목 없음.md containing a single line feed
+Typing min in an inline math field converts it to \min
+Copy all keeps \unicode for a surrogate code point and warns about an unknown command
+In inline math, typing an opening bracket produces an auto-sized bracket pair
+Alt+N while renaming commits the name and opens a new note
+Typing bmat in math converts to a 2x2 bracketed matrix with four placeholders
+In real Chrome Ctrl+S downloads the note as .md and does not open Chrome's Save page as dialog
+Copy all doubles a backslash in text that would otherwise escape a following dollar sign
+Typing arctanh in an inline math field converts it to \operatorname{arctanh}
+Typing dx inside math stays the letters dx because the built-in differential shortcut is disabled
+Alt+N while the settings popover is open closes it and creates a new note
+Without a session, stored notes are not opened and a new empty tab is shown
+An unknown stored theme value falls back to 시스템 따름
+Copying converts MathLive's \exponentialE to the standard \mathrm{e}
+Undo right after leaving a newly typed inline math removes the whole math in one step and redo restores it
+Alt+Shift+N does not create a new note
+Ctrl+O while the settings popover is open closes it and opens the open-note dialog
+No uncaught errors appear in the console during a typical session
+Ctrl+0 resets the zoom to 100% after zooming in
+Pressing Ctrl+/ while the search box has focus closes the panel and returns focus to the editor
+The Korean input notice in the status bar disappears about 2 seconds after it appears
+Clicking the gear again closes the settings popover
+Backspace in an empty block math that was created from the only paragraph leaves a single empty paragraph
+Typing curl inside math produces \nabla\times
+Typing e^x inside math produces e^{x}
+Copy all drops a row-gap option such as [2pt] that follows an aligned line break
+The disabled MathLive shortcut ii does not convert when typed in math (input ii), so the characters stay as typed
+A search with no match shows 찾는 단축키가 없습니다 and hides all group headings
+In inline math, typing times produces \times
+In inline math, typing dot produces a dot accent over a placeholder
+Clicking into the editor while renaming commits the typed name
+Typing para in an inline math field converts it to \parallel
+Importing a newer copy of the note being renamed cancels the rename and shows the imported title
+A backslash at the end of text right before inline math is doubled so it does not escape the opening $
+Typing alpha inside math produces \alpha
+Backspace after an ordinary letter typed right after a shortcut deletes only that letter
+Typing argmin in an inline math field converts it to \operatorname*{\mathrm{arg~min}}_{\placeholder{}}
+Esc in the search box clears the query first and a second Esc returns focus to the editor
+Typing inf in an inline math field converts it to \inf
+F2 opens an inline rename box on the active tab with the whole title selected, and Enter saves the new title and returns focus to the editor
+Ctrl+Shift+C on an empty note copies an empty string and still shows the success notice
+Ctrl+C inside a block math field copies as $$...$$
+In inline math, typing question mark then equals produces \overset{?}{=} instead of MathLive's \questeq
+ArrowDown from the start of an empty first-line cell moves the caret to the same cell of the second line
+Undo history is kept per note across tab switches
+Typing xi in an inline math field converts it to the Greek letter \xi
+Copying omits empty and whitespace-only paragraphs and separates the remaining paragraphs with one blank line
+Typing erf inside math produces \operatorname{erf}
+Copy all treats \overset{def}{=} as a relation and aligns the row before it
+Zooming out stops at 50%
+Clicking outside the open-note dialog closes it
+Inserting a Hangul character into math is blocked and the status bar shows 영문으로 전환하세요
+Typing theta inside math produces \theta
+Ctrl+O while renaming opens the open-note dialog without ending the rename, and Esc closes only the dialog
+Typing infty inside math produces \infty
+Alt+N works when the Korean IME turns the key into a Hangul jamo because the physical key code is used
+Shift+Alt+N and Ctrl+Alt+O do not trigger the new-note or open-note commands
+Pressing Esc while composing Korean in the shortcut search box finishes the composition without clearing the query
+Typing x^2+y inside math keeps only 2 in the superscript and puts +y on the baseline
+In inline math, typing tr at the start of a math field produces \operatorname{tr}
+Enter that confirms a Korean IME composition in the rename box does not commit the rename
+Typing dot inside math produces \dot with an empty placeholder
+Undoing after a filled block math was emptied and removed restores the block with its last content
+Typing vv inside math stays the letters vv because that built-in shortcut is disabled
+On a fresh start the status bar reads 줄 1, 열 1 · 0자 · 문장 모드 · 100% · 자동 저장됨
+Escape closes an open menu
+Typing 5cm inside math produces the upright unit cm
+Typing omega in an inline math field converts it to the Greek letter \omega
+Typing arccoth in an inline math field converts it to \operatorname{arccoth}
+Ctrl+S and Ctrl+O work when the Korean IME reports Hangul jamo keys because the physical key code is used
+Typing RR inside math produces \mathbb{R}
+Typing bf in math inserts a bold-style placeholder
+The disabled MathLive shortcut ee does not convert when typed in math (input ee), so the characters stay as typed
+Ctrl+0 resets the zoom to 100%
+Typing AA inside math stays the letters AA because that built-in shortcut is disabled
+Escape right after adding an empty line in block math removes the empty line and returns to the single-line form
+Importing over a note that could not be read first backs up its original to the :broken key
+Ctrl+Z inside a math field works while the Korean input mode is active
+Typing inf inside math produces \inf
+Typing ell in an inline math field converts it to \ell
+Changing only the selection (arrow keys or clicks) does not trigger a save
+Choosing 어둡게 switches to the dark theme immediately, keeps the popover open, and is saved in the session
+Typing 5kg in an inline math field converts it to 5\operatorname{\mathrm{kg}}
+Pressing Tab in the text editor moves the focus out of the editor so subsequently typed characters are lost
+In inline math, typing pmat produces a 2x2 parenthesised matrix of placeholders
+Typing sigma in an inline math field converts it to the Greek letter \sigma
+Clicking the already active tab keeps typing in the editor at the caret
+Ctrl+Z inside math uses the document history even while a Hangul composition is in progress
+Typing Psi in an inline math field converts it to the Greek letter \Psi
+Reloading within 500 ms of typing still saves the typed text
+Copy all drops a trailing control space backslash-space together with its backslash
+Clicking the inline-math icon in the menu bar while editing math exits the math
+Alt+Shift+N does not create a new note
+ArrowUp from the first line of a paragraph directly below a block math enters the block math at its end
+Ctrl+Y after an undo redoes the typed text in the text editor
+Choosing another note from the dialog opened inside math commits the math in the note being left
+In inline math, typing tg stays as the plain characters t g because that built-in shortcut is disabled
+Typing -= inside math produces \equiv
+Ctrl+Shift+C in the search box neither copies the note nor opens the inspector
+In a multi-line block math, Backspace at the start of a non-empty line does not merge it with the line above (documented known limitation)
+Holding Ctrl+S down (key auto-repeat) downloads the file only once
+Ctrl+S on a note with an unknown command still downloads the file and shows the unknown-command warning
+Characters typed immediately after Ctrl+M with no pause go into the new math field and not into the surrounding text
+Ctrl+A followed by Ctrl+Shift+M inserts the block math after the last paragraph without replacing the text
+Clicking the inline-math icon from text inserts and focuses a new inline math
+Ctrl+Shift+M inserts block math while the Korean IME is in Korean mode
+After moving the caret away and back, Backspace deletes a whole shortcut symbol such as alpha
+Copy all escapes a dollar sign in text as \$
+Typing ctg inside math stays the letters ctg because that built-in shortcut is disabled
+Typing dv inside math produces the derivative fraction d□/d□ with upright d
+Deleting all text of a note returns its auto title to 제목 없음
+A stored note whose id field does not match its key is counted as unreadable and skipped
+파일 → 노트 열기 from the menu opens the dialog
+Copying a block math writes it as its own $$...$$ paragraph between the surrounding text paragraphs
+The zoom level survives a reload
+Typing csc inside math produces \csc
+The menu bar shows the three menus 파일, 편집, 보기 in that order
+In inline math, typing norm produces auto-sized double bars around a placeholder
+Typing while a menu is open goes into the editor (menus do not block keys)
+In inline math, typing xx stays as the plain characters x x because that built-in shortcut is disabled
+Closing the active rightmost tab selects the tab to its left
+Reloading restores the open tabs, their order and the active tab
+Dragging a tab with the mouse does not reorder tabs or break the tab bar
+Copying unwraps MathLive's \error{x} marker to just x
+Ctrl+S on an empty note downloads 제목 없음.md containing only a newline
+Switching to another window while a backslash command is being typed does not complete it and typing can continue on return
+Esc in an empty search box returns focus to the math field the user came from
+Typing sech inside math produces \operatorname{sech}
+Closing the browser tab right after typing and reopening the app keeps the typed text
+Esc in inline math exits and places the text caret right after the math
+In inline math, typing avg produces angle brackets around a placeholder
+Ctrl+O from the search box opens the open-note dialog and keeps the search box focused
+Returning to a tab restores its caret position as it was when the tab was left
+Column and character count treat an emoji (astral code point) as a single character
+Backspace after an ordinary letter typed right after a shortcut deletes only that letter
+Typing mm at the very start of a math field should stay as letters because units are meant to convert only right after a number
+Two browser tabs of the app on the same note overwrite each other's saves (last writer wins)
+Closing a tab keeps the note; it can be reopened from the open-note list
+Pressing Enter twice then Esc in block math collapses back to a single line
+Real Ctrl+C of mixed text and math in Chrome pastes into Notepad as text with $...$ math
+Typing bf then F keeps the bold style on F, giving \mathbf{F}
+Typing arccosh inside math produces \operatorname{arccosh}
+Escape on the open-note dialog opened from math closes only the dialog and keeps editing the math
+The 전체를 LaTeX로 복사했습니다 notice disappears from the status bar about 2 seconds after Ctrl+Shift+C
+One Ctrl+Z after typing a Korean word with a real IME undoes the whole word, not single jamo
+Copy all splits an aligned row before \not= so the negation stays attached to its relation
+Ctrl+NumpadAdd and Ctrl+NumpadSubtract zoom in and out
+Copying an aligned block math removes empty lines from the output
+An aligned with \\[2pt] row spacing is split correctly into rows on output
+Escape closes the settings popover and returns focus to the editor
+ArrowUp on the first item of the open-note dialog keeps the first item selected
+The zoom level is restored after a reload
+Importing a backup whose notes are all older or equal shows 가져올 새 노트가 없습니다 without asking
+Typing 3mm in math converts mm after the number to an upright unit
+Typing 3km in an inline math field converts it to 3\operatorname{\mathrm{km}}
+Ctrl+C of part of a block math copies only the selected part wrapped in $$
+Typing log in math converts to a plain \log without an automatic subscript placeholder
+Typing arccos in an inline math field converts it to \arccos
+Ctrl+Z pressed while the open-note dialog is shown does not undo the math behind it
+In real Chrome Ctrl+O opens the app's open-note dialog and not Chrome's file open dialog
+Duplicate and missing tab ids in the session are removed, and an unknown active id falls back to the first tab
+Ctrl+C inside an inline math field with no selection copies the whole field wrapped in single dollars
+On a fresh start only the session key is written to localStorage and no note key exists for the empty note
+Entering math switches the status bar mode cell to 수식 모드 with the accent color class
+Typing sim inside math produces \sim
+ArrowDown on the last line of the paragraph above a block math enters the block at its start
+Typing Theta inside math produces \Theta
+Typing propto inside math produces \propto
+The 파일·편집 group lists every file and edit menu command that has a shortcut plus 선택 영역을 LaTeX로 복사 Ctrl+C, and leaves out the math insert commands
+Switching tabs while editing math commits the math value to the left note
+In inline math, typing equals then greater-than produces \Rightarrow
+In inline math, typing therefore produces \therefore
+In inline math, typing arcsinh produces \operatorname{arcsinh}
+Clicking another menu title while one menu is open switches to that menu
+Typing arccsc in an inline math field converts it to \operatorname{arccsc}
+The auto title is taken from the first non-empty paragraph with whitespace collapsed and trimmed
+The status bar shows line and column of the caret, counting inline math as one column
+Typing dot theta inside math keeps letters inside the accent so the result is \dot{\theta}
+Esc in the rename box cancels and keeps the old title
+Typing abs in math converts to absolute value bars with an empty placeholder inside
+The Home key in a paragraph without math moves the caret to the start of the line
+Copy all recognises arrow relations \to and \mapsto as alignment points
+Alt+N opens a new 제목 없음 tab immediately to the right of the current tab, not at the end
+Ctrl+S right after deleting all content of a math field names the file after the deleted math
+Typing arcsin in an inline math field converts it to \arcsin
+Searching the shortcut panel matches Korean labels: 분수 finds the fraction row
+Ctrl+Z in the search box undoes only search-box typing and does not change the note
+\imaginaryI is output as \mathrm{i}
+A stored note with version 2 is skipped as unreadable
+In real Chrome Ctrl+wheel and Ctrl+= zoom only the editor and never the whole browser page
+Typing iiint inside math produces \iiint
+On a fresh start the status bar reads 줄 1, 열 1 / 0자 / 문장 모드 / 100% / 자동 저장됨
+Typing 5kg inside math produces the upright unit kg
+The centre menu-bar icons carry the tooltips 인라인 수식 넣기 (Ctrl+M), 블록 수식 넣기 (Ctrl+Shift+M) and 전체를 LaTeX로 복사 (Ctrl+Shift+C)
+편집 → 인라인 수식 넣기 from the menu inserts inline math at the caret
+Clicking outside the dialog closes it
+Clicking a menu title while editing math keeps the focus in the math field
+Typing bar in an inline math field converts it to \bar{\placeholder{}}
+Pasting content copied inside the app restores math nodes as math
+When saving failed, the backup contains the current text from memory rather than the stale stored text
+The open state of the shortcut panel is saved and restored after a reload
+The auto title of a multi-line block math uses the exported aligned form and is cut at 40 characters
+A stored note with an updatedAt that is negative or not an integer is skipped as unreadable
+Typing pi in an inline math field converts it to the Greek letter \pi
+In inline math, typing prop produces \propto
+Pressing Ctrl+M twice in a row inserts and then deletes an empty inline math leaving the text unchanged
+Ctrl+- zooms out to 90% and the editor font shrinks to 13.5px
+Delete in the text directly before an inline math enters the math at its start instead of deleting it
+The tab title follows the first line of the note as it is typed
+Typing upsilon in an inline math field converts it to the Greek letter \upsilon
+Deleting all content of an inline math and pressing Esc removes the math, and Ctrl+Z brings it back with its last non-empty content
+Clicking a status bar cell while editing math keeps the focus and caret in the math field
+Typing beta in an inline math field converts it to the Greek letter \beta
+A backup file larger than 20 MB is refused without being read
+Typing x/y in math turns x into the numerator of a fraction and y into its denominator
+Choosing 시스템 따름 removes the data-theme attribute
+Ctrl+C inside a math field holding an unknown command shows the unknown-command warning
+Typing defint inside math produces \int with lower and upper limit placeholders
+Middle-clicking a tab does not close it
+Switching tabs while typing a \command completes it and saves it in the left note
+Session tab ids that have no stored note are dropped and duplicates are removed
+Ctrl+O pressed while the open-note dialog is shown closes it
+A dollar sign in text is escaped as \$ in the copied LaTeX
+Esc in the search box first clears the query and a second Esc returns focus to the editor
+Typing bar inside math produces \bar with an empty placeholder
+In inline math, typing minus then greater-than produces the arrow \to
+The 보기 group lists 단축키 일람, 확대, 축소, 원래 크기 and 확대·축소 Ctrl+휠
+The save cell shows 저장 중… right after typing and 자동 저장됨 about 500 ms later
+Typing log inside math produces plain \log without a subscript placeholder
+Ctrl+Y pressed inside an inline math redoes like Ctrl+Shift+Z and keeps focus in the math
+Ctrl+Shift+M at the end of a non-empty paragraph inserts block math after that paragraph
+Deleting a note while its math is being edited removes the note and selects the neighbouring tab
+Clipboard permission denied by the browser makes Ctrl+Shift+C show 복사하지 못했습니다
+Typing bra inside math produces ⟨□|
+Typing Xi inside math produces \Xi
+Copy all drops a trailing line break \\ that would hide the closing dollar
+The copy-all icon in the menu bar copies the whole note like Ctrl+Shift+C
+Typing dy inside math stays the letters dy because that built-in shortcut is disabled
+ArrowUp on the first row and ArrowDown on the last row of the open-note dialog keep the selection inside the list
+The auto title counts emoji as one character each when cutting to 40 characters
+Shortcuts work on an AZERTY keyboard layout
+Typing max in an inline math field converts it to \max
+Typing liminf inside math produces \liminf as listed in the shortcut panel
+Ctrl+Shift+M with the caret at the start of a non-empty paragraph inserts the block math before that paragraph
+Copy all unwraps \error{y} to its content y
+Clicking outside the settings popover closes it
+In inline math, typing hbar produces \hbar
+Text containing Hangul inserted into a math field is rejected and the notice 영문으로 전환하세요 appears
+Closing the active tab with its X selects the tab to its right
+On a fresh start with empty storage the tab bar shows exactly one tab titled 제목 없음 and it is the active tab
+In real Chrome Ctrl+S never opens the browser Save page as dialog, only the app download
+Ctrl+Z after cancelling an empty block math that split a paragraph restores the single unsplit paragraph
+Confirming the delete removes the note from storage and closes its tab
+The disabled MathLive shortcut ch does not convert when typed in math (input ch), so the characters stay as typed
+Several new untitled tabs can exist at once and none of their empty notes is written to storage
+Clicking an inactive tab shows that note's content and focuses the editor
+Ctrl+Z in a brand-new tab does not undo anything from the previous tab
+In real Chrome a Korean title produces a download saved with the Korean file name
+Copying keeps a \bm{F} formula as is and KaTeX accepts it without a warning
+Block math is horizontally centered in the editor
+Typing mu inside math produces \mu
+Copy all inserts a space when joining cells would glue a control word to a following letter
+Typing approx inside math produces \approx
+Opening the app in two browser tabs lets the later save of one tab overwrite the other tab's edits
+Typing cos in an inline math field converts it to \cos
+Typing braket in math, which the shortcut panel lists, should produce a single bra-ket ⟨□|□⟩
+Esc on a just-inserted empty inline math deletes it and leaves the caret where it was
+Importing over the open note while its math is being edited replaces it cleanly
+Typing perp in an inline math field converts it to \perp
+Opening the dialog from math and pressing Esc returns to the same math field
+Typing gamma in an inline math field converts it to the Greek letter \gamma
+ArrowDown on the last line of block math exits to the paragraph after it
+Broken originals in a backup with an invalid id such as a:b are not restored into storage
+Clicking elsewhere in the editor while an empty inline math has focus deletes the empty math node
+The backup export leaves out empty untitled notes
+Deleting every character of an inline math and pressing Backspace once more removes the math node
+Typing arcoth inside math produces \operatorname{arcoth}
+A math field left with an empty superscript keeps x^{} and copies as $x^{}$
+Switching to another window while an empty math has focus does not delete the empty math
+In inline math, typing dim produces \dim
+Copy all inserts a space when a \unicode replacement letter would merge with a preceding control word
+Closing an empty, never-renamed note tab removes it from storage
+Pasting an internal slice with an unknown node type falls back to plain text
+ArrowLeft at the start of the first line of a multi-line block math exits before the block, creating a paragraph when needed
+The shortcut search box has the placeholder sqrt and the accessible name 단축키 검색
+Typing tanh in an inline math field converts it to \tanh
+Copying bold vector math typed with bf F produces $\mathbf{F}$ in the clipboard
+Typing :. inside math produces \therefore
+Clicking the text while a backslash command is being typed completes the command instead of losing it
+Reloading while a backslash command is half typed in a math field completes the command and saves it
+Typing limsup inside math produces \limsup as listed in the shortcut panel
+In inline math, typing NN produces the blackboard-bold naturals \mathbb{N}
+Copy all turns \unicode{"41} and \unicode"42 into the characters A and B
+A placeholder holding a letter right after a control word gets a separating space: \alpha\placeholder{b} becomes \alpha b
+The status bar column counts an emoji as one character (code points, not UTF-16 units)
+Zoom shortcuts work while a math field has focus and keep the math focused
+Copy all converts \capitalDifferentialD to \mathrm{D}
+After rm N, further letters inside math stay upright: \mathrm{Ns}
+Typing x^2 in inline math and pressing Esc commits the formula, puts the text caret right after the math and returns the status bar to 문장 모드
+In inline math, typing nthroot produces an n-th root with two empty placeholders
+Copying converts MathLive's \imaginaryI to the standard \mathrm{i}
+Backspace right after the sinh shortcut goes back to the sin function
+Ctrl+M pressed while the open-note dialog is open is blocked: no math is inserted and the dialog stays open
+Typing lambda in an inline math field converts it to the Greek letter \lambda
+A two-line block math (a=b+c then =d) is copied with Ctrl+Shift+C as an aligned environment with & before each relation
+Importing a backup whose copies all have the same updatedAt as existing notes keeps the existing notes and says 가져올 새 노트가 없습니다
+A new untitled note that has never received content is not written to localStorage
+Typing arsinh inside math produces \operatorname{arsinh}
+Importing a backup asks 노트 N개를 가져올까요? and on OK adds new notes, replaces older copies with newer ones and shows 노트 N개를 가져왔습니다
+Clicking an existing inline math focuses it, shows the accent outline and switches the status bar to 수식 모드
+Importing a file that is not valid JSON shows 백업 파일을 읽지 못했습니다
+The README example (원의 방정식은 then x^2+y^2=r^2 in inline math) copies as 원의 방정식은 $x^2+y^2=r^2$
+When the tab bar overflows the active tab is scrolled into view
+A stored note that fails the editor schema opens empty with a notice and its original is preserved on first save
+Typing Psi inside math produces \Psi
+Enter in an empty open-note dialog just closes it
+Existing :broken backup keys in storage are not counted as notes and produce no notice
+The selected item scrolls into view in a long list
+View menu 확대, 축소 and 원래 크기 change the zoom like the shortcuts
+Pressing Esc right after Enter added an empty second line tidies the block back to its single-line form
+Ctrl+Shift+M after Ctrl+A inserts block math after the last paragraph
+Copy all keeps \unicode for a dollar sign code point and warns about an unknown command
+Typing mint inside math gives \min t and does not convert int after a letter
+Importing a backup that contains only malformed notes reports 가져올 새 노트가 없습니다 without mentioning the skipped entries
+Typing a=>b in an inline math field converts it to a\Rightarrow b
+Backspace at the start of the paragraph directly below a block math enters the block math at its end instead of merging
+Copying a two-line aligned block math outputs the spaced export form with & before each relation
+Pasting content cut inside the app restores real math nodes rather than $...$ text
+Typing CC in an inline math field converts it to \mathbb{C}
+In inline math, typing forall produces \forall
+Enter inside inline math leaves the math to the text after it instead of adding a row
+With the status bar hidden a save failure gives no visible indication
+The search query is cleared when the panel is closed and opened again
+Switching tabs while a non-empty inline math is being edited commits the math in the left tab
+The 보기 menu lists 단축키 일람, separator, 확대, 축소, 원래 크기, separator, 상태 표시줄
+The Tab key in the text keeps focus in the editor instead of moving it to another element
+Copying escapes a literal $ in text as \$ so it is not read as a math delimiter
+In inline math, typing dv produces a derivative fraction with upright d and two placeholders
+Typing delta in an inline math field converts it to the Greek letter \delta
+Ctrl+Shift+C copies text with $...$ math to the clipboard and shows 전체를 LaTeX로 복사했습니다
+After Alt+N the new tab is active, the editor is empty and focused, and the status bar shows 줄 1, 열 1 and 0자
+Hiding the status bar while a save failure exists leaves no visible indication of the failure
+Copy all on an empty note writes an empty string and still shows the success notice
+Typing >= inside math produces \ge
+\questeq is output as \overset{?}{=}
+Switching to another window while renaming does not commit the rename, and the rename box still has focus on return
+Typing pin in math does not turn the trailing in into an element-of symbol
+Typing arccot in an inline math field converts it to \operatorname{arccot}
+Ctrl+S while the tab rename box is open should export with the name being typed, but it uses the old title
+Typing plain text in the editor inserts it and updates the column and character count
+Typing vec inside math produces \vec with an empty placeholder
+Clicking the plus button in the tab bar opens a new empty tab and keeps keyboard focus in the editor
+A line without a relation operator goes entirely into the right cell
+Typing kappa in an inline math field converts it to the Greek letter \kappa
+Text typed less than 500 ms before a reload is still saved
+Typing varphi in an inline math field converts it to the Greek letter \varphi
+Searching ctrl+s finds the three rows whose keys contain that text
+Ctrl+Enter inside inline math does nothing (no new row, no displaylines)
+Closing an inactive tab removes only that tab and keeps the active tab and its content
+F2 typed in the shortcut search box does not open the rename box
+In inline math, typing ctg stays as the plain characters c t g because that built-in shortcut is disabled
+Ctrl+Alt+S does not export the note
+Typing a!=b in an inline math field converts it to a\ne b
+F2 replaces the active tab title with a text box holding the title fully selected with the caret at the start
+Alt+N is recognized from the physical N key when the Korean layout reports a jamo
+In inline math, typing inf produces the infimum \inf
+Scrolling the wheel without Ctrl does not change the zoom
+Pressing Ctrl+O again while the open-note dialog is open closes it
+Ctrl+C on a selection spanning text, inline math and block math puts mixed Markdown and LaTeX on the clipboard
+Typing iint in an inline math field converts it to \iint
+Clicking an empty spot of the menu bar does not take focus from the editor
+Typing x in A with spaces inside math produces x ∈ A
+Typing partial in an inline math field converts it to \partial
+Escape on an empty inline math deletes the math node and returns the caret to the text where it was
+Pasting $\frac{a}{b}$ as plain text inside a math field inserts a fraction rather than literal dollar signs
+Enter splits the paragraph at the caret
+Enter then Esc on an empty new line removes the empty line and drops the aligned wrapper
+In inline math, typing bar produces an overbar accent over a placeholder
+Typing 3mm inside math produces the upright unit and copies as $3\mathrm{mm}$
+Choosing 시스템 따름 removes the theme attribute so the page follows the operating system colour scheme
+The gear icon opens the settings popover with 테마 (시스템 따름, 어둡게, 밝게) and 백업 (모든 노트 내보내기…, 가져오기…) and 시스템 따름 checked by default
+Ctrl+Shift+M in an empty paragraph turns that paragraph into block math, adds an empty paragraph after it and focuses the block math
+Backspace after moving the caret away from and back to a shortcut deletes the whole symbol (default MathLive behavior)
+Holding Ctrl+= (key repeat) keeps zooming in
+F2 pressed inside a math field commits the math and opens the rename box
+Typing arccoth inside math produces \operatorname{arccoth}
+In inline math, typing nn stays as the plain characters n n because that built-in shortcut is disabled
+Copy all writes aligned block math that has only one non-empty line as a plain single-line formula
+Choosing 밝게 applies the light palette
+Renaming to the same text as the current auto title pins it as a manual title
+Starting Hangul composition while the open-note dialog is shown closes the dialog so no jamo goes into a hidden place
+Ctrl+S on a note with a Korean title saves the file under that Korean title
+Editing a note whose stored time is in the future keeps a future modified time
+Typing exp inside math produces \exp
+Typing div in math converts to the divergence operator ∇·
+Exporting a backup while a backslash command is being typed completes the command into the file
+Ctrl+Shift+C in the search box copies nothing and does not open the browser element inspector
+Copy all converts \questeq to \overset{?}{=}
+The page title is SimpleLaTeX and the document language is Korean
+The View menu item 상태 표시줄 hides the status bar and the choice survives a reload
+Typing rm then kg inside math gives an upright unit (observed \operatorname{kg} instead of \mathrm{kg})
+File menu → 파일로 내보내기 downloads the same .md file as Ctrl+S
+Ctrl+Shift+M inside inline math does nothing
+When a backup file holds the same note twice, the newer copy is imported
+Typing [ in math inserts an auto-sized pair of square brackets
+A line without a relation operator is placed in the right cell and copies as &content
+Only the letter in the bf placeholder is bold so bf F = ma gives \mathbf{F}=ma
+The backup export includes existing :broken originals and the raw text of unreadable notes under broken
+Ctrl+C inside an inline math field with a partial selection copies only the selection wrapped in single dollars
+Typing Gamma inside math produces \Gamma
+Typing x_1 inside math produces the subscript x_1
+Inline and block math fields scale with the editor zoom
+Typing beta inside math produces \beta
+Backspace right after the alpha shortcut converts it back to the typed letters alph instead of deleting the whole symbol
+Ctrl+S while a \command is still being typed in math includes that command in the exported file
+The disabled MathLive shortcut lb does not convert when typed in math (input lb), so the characters stay as typed
+Closing the tab of an empty untitled note deletes that note completely
+Typing int at the start of a math field converts to a plain integral sign without limit placeholders
+The search query is cleared when the panel is closed and opened again
+In inline math, typing minus then plus produces the minus-plus sign
+The 편집 menu lists 실행 취소, 다시 실행, separator, 인라인 수식 넣기, 블록 수식 넣기, separator, 전체를 LaTeX로 복사 with their keys
+An empty untitled stored note that is not open is deleted from storage on load, while an empty note with a custom title is kept
+Small Ctrl+wheel deltas are accumulated and zoom only once their sum reaches 50 pixels
+In inline math, typing bmat produces a 2x2 bracketed matrix of placeholders
+Typing Delta in an inline math field converts it to the Greek letter \Delta
+Ctrl+S while the open-note dialog is shown closes the dialog and downloads the current note
+After Ctrl+A the status bar shows the end of the last paragraph
+Reloading restores the open tabs, their order and the active tab
+File menu → 새 노트 opens a new 제목 없음 tab to the right of the current tab
+In inline math, typing f and two apostrophes produces f^{\prime\prime} instead of MathLive's \doubleprime
+An invalid session field falls back to its default while valid fields are kept
+Copying trims spaces around a formula
+\unicode{"41} is output as the character A
+In inline math, typing varepsilon produces \varepsilon
+In inline math, typing ch stays as the plain characters c h because that built-in shortcut is disabled
+Double-clicking a tab title opens the rename box for that tab with the whole title selected
+On macOS, Cmd+= / Cmd+- / Cmd+0 control the editor zoom instead of the browser zoom
+Typing det inside math produces \det
+Ctrl+M pressed inside inline math leaves the math to the text after it
+Typing rho in an inline math field converts it to the Greek letter \rho
+Typing eta in an inline math field converts it to the Greek letter \eta
+Alt+Enter inside inline math is blocked and does not add a MathLive row or exit the math
+Backspace after the character typed right after a shortcut (3km then x) deletes only x
+Pressing Enter in text starts a new paragraph and the status bar moves to line 2 column 1
+In inline math, typing iiint produces the triple integral \iiint
+The auto title returns to 제목 없음 when all text is deleted
+Deleting all content of a block math with Backspace and one more Backspace removes the block
+보기 → 상태 표시줄 clicked again shows the status bar with current values
+On a fresh start the session key is written with version 1, one open tab id, zoom 100, theme system, panel closed and status bar visible
+The menu bar icons have tooltips naming the command and its shortcut
+In inline math, typing alpha produces the Greek letter \alpha
+Copy all joins a row that has three cells into two cells aligned at the relation
+Alt+N opens a new 제목 없음 tab, selects it and puts the caret in its empty editor
+The disabled MathLive shortcut dt does not convert when typed in math (input dt), so the characters stay as typed
+A line whose first relation is inside braces is not split at that inner relation
+Ctrl+Shift+C while typing in a math field copies the current uncommitted math value and leaves focus in the math
+Switching tabs away from an empty math field deletes that math node
+Typing del in an inline math field converts it to \partial
+Typing nu inside math produces \nu
+Moving the pointer to another menu title while a menu is open does not switch menus
+Ctrl+C on a partial selection that includes an inline math copies only the selected part with the math as $...$
+ArrowDown on the last line of a block math exits to the paragraph after it
+ArrowRight from the text position directly before an inline math enters the math with the caret at its start
+Ctrl+C with an empty text selection is not intercepted by the app
+Typing >->> inside math does not produce \twoheadrightarrowtail
+Typing mod inside math produces \bmod followed by a placeholder and copies as $\bmod$
+Deleting a note while typing in its math field discards the pending save so the deleted note is not written back
+A key typed immediately after Ctrl+M goes into the new math field and not into the text
+Ctrl+Shift+Z pressed inside an inline math redoes the change that Ctrl+Z undid
+In inline math, typing argmax produces an arg max operator with a subscript placeholder
+In inline math, typing 3mm produces the number 3 with an upright millimetre unit
+ArrowRight at the end of the last line of aligned block math leaves the math into the paragraph after it
+Copying a selection does not write any text/html to the clipboard
+Korean text typed with a real IME in the editor is inserted correctly and Enter during composition does not split the syllable
+Enter in the open-note dialog opens the selected note in a new tab to the right of the current tab
+Importing a backup whose notes field is not an array shows 백업 파일을 읽지 못했습니다
+In inline math, typing erf produces \operatorname{erf}
+Pasting with a malformed internal JSON falls back to the plain-text part
+Copy all checks inline math in inline mode and block math in display mode so \tag warns only inline
+Ctrl+Alt+O (AltGr combinations) does not open the open-note dialog
+Backspace in an empty inline math deletes the math and puts the caret where it was in the text
+The disabled MathLive shortcut nn does not convert when typed in math (input nn), so the characters stay as typed
+An empty note that was renamed is kept and listed in the open-note dialog
+Copy all converts \mleft and \mright to \left and \right
+In inline math, typing rad directly after a letter (x, r, a, d) is not converted to a unit
+Importing a backup with new notes asks for confirmation, adds them without opening tabs and shows 노트 N개를 가져왔습니다
+Ctrl+Shift+O does not open the open-note dialog
+When tabs overflow the tab bar, the selected tab is scrolled into view
+Starting a Korean IME composition while the open-note dialog is shown closes it
+Typing Omega inside math produces the capital \Omega
+On an import tie in modification time the local note is kept
+Ctrl+O lists saved notes newest first with today's times as 오늘 HH:MM and older dates as M월 D일
+Each tab keeps its own content when switching between tabs by clicking
+Typing dt inside math stays the letters dt because that built-in shortcut is disabled
+Copy all converts MathLive-only commands differentialD, exponentialE and imaginaryI to upright d, e and i
+Enter with the caret in the middle of a line adds an empty line after it without splitting the line
+Ctrl+O while the settings popover is open closes it and opens the open-note dialog
+Typing 3cm in an inline math field converts it to 3\operatorname{\mathrm{cm}}
+Copy all separates two adjacent inline maths with a space so they are not read as $$
+Ctrl+Y after undoing an inline math insertion restores the math with its committed content
+Ctrl+C of a selection containing math unknown to KaTeX shows the unknown-command warning
+Choosing 어둡게 switches to the dark theme immediately and keeps the popover open
+The menu bar shows the three menus 파일, 편집, 보기 in this order
+Typing sech in an inline math field converts it to \operatorname{sech}
+Escape inside inline math exits to the text immediately after the math so the next typed character lands after it
+Choosing 어둡게 sets data-theme dark on the root and keeps the popover open
+Clicking the inline math icon while already editing an inline math exits it instead of nesting
+Esc in the rename box cancels the rename and keeps the old title
+ArrowUp on the first line of the paragraph below a block math enters the block at its end
+Typing nabla inside math produces \nabla
+Typing therefore inside math produces \therefore
+The zoom level is stored in the session and restored after a reload
+In inline math, typing vec produces a vector arrow accent over a placeholder
+편집 → 전체를 LaTeX로 복사 from the menu copies the whole note
+In inline math, typing an opening parenthesis produces an auto-sized pair \left(\right)
+The bf shortcut keeps the bold style on the typed letter so bf F gives \mathbf{F}
+The auto title collapses runs of spaces and trims both ends
+Ctrl+Shift+= (Ctrl++) also zooms in by 10%
+Typing exists in an inline math field converts it to \exists
+Clicking another menu title while a menu is open switches to that menu
+Typing del inside math produces \partial
+Home moves the caret to the line start when the paragraph begins with an inline math node
+Ctrl+S downloads the note as a .md file whose name is the title with forbidden characters replaced by _ and whose content ends with one newline
+Ctrl+/ pressed in the search box closes the panel and returns focus to the editor
+Clicking an open menu label again closes its dropdown
+Copy all simplifies a unit typed as 3mm to 3\mathrm{mm}
+Clicking an open menu's title again closes its dropdown
+A broken original in a backup does not overwrite an existing :broken key with the same id
+Ctrl+M exits math even while the Korean IME is active
+In inline math, typing mint yields \min followed by t and never an integral after the letter m
+Ctrl+Shift+= (Ctrl++ on US layouts) also zooms in
+Typing Lambda in an inline math field converts it to the Greek letter \Lambda
+Copying turns \operatorname{\mathrm{km}} produced by unit shortcuts into \mathrm{km}
+Typing yrad inside math does not convert rad after a letter
+Typing inch inside math becomes \in ch because the inch unit is disabled but in still converts
+The 파일 menu lists 새 노트 Alt+N, 노트 열기 Ctrl+O, 이름 바꾸기 F2, a separator, 파일로 내보내기 Ctrl+S, a separator and 노트 삭제
+Esc closes an open menu and the editor keeps focus
+Letters and Ctrl+Z typed while the settings popover is open do not reach the editor
+Backspace, Delete, ArrowLeft and ArrowUp at the very start of an empty document do nothing and raise no error
+Ctrl+Shift+M in an empty paragraph between two block maths replaces it and adds a paragraph after the new block
+A note containing a node type the editor does not know opens empty with a notice and the original is backed up on the first edit
+Inserting block math at the end of a paragraph that is followed by another block math adds an empty paragraph after the new block
+One Ctrl+Z after inserting and filling an inline math removes the whole math in a single step
+In inline math, typing arccoth produces \operatorname{arccoth}
+Switching to another window while renaming does not commit or close the rename box
+Block math lines are aligned at a command relation such as \le typed with the <= shortcut
+Backspace right after the shortcut sinh returns to the function \sin
+After vec F, typing the times shortcut moves the converted × out of the accent, giving \vec{F}\times B
+The 파일 menu lists 새 노트 Alt+N, 노트 열기 Ctrl+O, 이름 바꾸기 F2, 파일로 내보내기 Ctrl+S and 노트 삭제 with separators
+Typing iota inside math produces \iota
+An underscore typed at the end of a vec accent subscripts the whole accent so vec v _0 gives \vec{v}_0
+Clicking the zoom cell resets the zoom to 100% and keeps focus in the editor
+A math field holding only an empty fraction is kept and copies as $\frac{}{}$
+Typing x_ then rm then max inside math converts max to \max inside the subscript
+Typing x>>y inside math produces x\gg y
+Typing ch inside math stays the two letters ch because the cosh abbreviation is disabled
+Escape while typing a backslash command completes the command and stays in math; a second Escape leaves the math
+In inline math, typing sim produces \sim
+Undo (Ctrl+Z) after an inline shortcut conversion does not leave stale shortcut history that re-creates the symbol on the next key
+Pasting an invalid internal JSON payload falls back to pasting the text/plain content
+The keyboard icon in the menu bar toggles the panel
+The 보기 menu lists 단축키 일람, 확대, 축소, 원래 크기 and 상태 표시줄
+A slash typed at the end of a vec accent uses the whole accent as the numerator giving \frac{\vec{F}}{m}
+The status bar character count counts text characters plus one per math and updates as you type
+Typing hbar inside math produces \hbar
+The status bar column counts an inline math node as one column
+When a backup holds the same note id several times only the copy with the latest time is imported
+The accumulated Ctrl+wheel amount is reset after a 300 ms pause
+Typing ^ after vec F exits the accent so the superscript applies to the whole vector: \vec{F}^2
+Ctrl+Shift+C in the shortcut panel search box does nothing and leaves the clipboard unchanged
+Cancelling the file chooser of 가져오기… keeps the settings popover open
+Typing varphi inside math produces \varphi
+Typing g after the km unit without Backspace does not turn it into kg
+Typing iiint in an inline math field converts it to \iiint
+Typing dag in an inline math field converts it to ^{\dagger}
+Backspace on an empty last line of aligned block math deletes the line and puts the caret at the end of the previous line
+In inline math, typing csch produces \operatorname{csch}
+An explicit light theme stays light when the OS prefers dark
+Copy all while a focused math field has been emptied omits that math from the output
+Typed text is still there after a reload once autosave has run
+Ctrl+B, Ctrl+I and Ctrl+U do not apply any formatting
+Closing the active tab while its inline math is being edited commits the math before the note is closed
+Ctrl+Shift+= (Ctrl++ on US layouts) also zooms in
+Typing EE inside math stays the letters EE because that built-in shortcut is disabled
+An imported note with no content is reachable after import
+Clicking the search box while editing math and pressing Esc returns to the same math field
+Copy-all output pasted into Obsidian renders inline and display math
+Esc with a menu open while editing math closes only the menu and keeps the math open
+In inline math, typing RR produces the blackboard-bold real numbers \mathbb{R}
+A \command being typed in math is completed and saved when the page is closed or reloaded
+F2 in the search box does not start renaming the tab
+A stored active tab id that is not open falls back to the first tab
+The character count excludes paragraph breaks but includes spaces
+Double-clicking an inactive tab activates it and opens its rename box
+파일 → 파일로 내보내기 downloads the same Markdown file as Ctrl+S and returns focus to the editor
+Choosing 상태 표시줄 again shows the status bar again
+Typing pin inside math converts pi and leaves n as a separate letter
+A stored note that contains only block math opens with an empty paragraph appended and the caret in it
+Shift+Home in a paragraph containing inline math selects from the caret back to the start of the line
+Enter in the rename box saves the new title and returns focus to the editor
+Ctrl+C inside an inline math field copies the selected formula as $...$ text
+Typing rm then N inside math gives upright \mathrm{N}
+A stored note whose id does not match its storage key is skipped as unreadable
+Ctrl+C with an empty selection in the text is not intercepted by the app
+Ctrl+Shift+C inside a math field whose content was all deleted omits that math and keeps focus in the field
+Math fields switch to light-on-dark colours in the dark theme
+Typing argmax in an inline math field converts it to \operatorname*{\mathrm{arg~max}}_{\placeholder{}}
+Typing a-+b inside math produces a\mp b
+Backspace right after the unit shortcut 3km goes back to 3k instead of deleting the whole unit
+The 파일·편집 group lists the menu shortcuts plus 선택 영역을 LaTeX로 복사 Ctrl+C
+Ctrl+O while the settings popover is open replaces it with the open-note dialog
+Zoom also scales the rendered math in the editor
+In inline math, typing ell produces \ell
+Switching to another browser tab saves pending typing immediately (visibility hidden flush)
+Copy all puts a line without a relation operator into the right cell after the ampersand
+편집 → 인라인 수식 넣기 inserts inline math, focuses it and closes the menu
+A \command unknown to KaTeX triggers the 수식 1개에 알 수 없는 명령이 있습니다 warning on copy-all
+In inline math, typing sgn produces \operatorname{sgn}
+Copying drops a trailing control space \ at the end of a formula together with its backslash
+After Enter then Esc in block math one Ctrl+Z returns to the state before the Enter
+Ctrl+wheel deltas separated by more than 300 ms are not added together
+Backspace after an ordinary typed letter (no shortcut) deletes only that letter
+Typing vec F / m inside math makes the whole accent the numerator: \frac{\vec{F}}{m}
+Typing a digit into the still-empty vec accent puts the digit inside the accent: vec 2 gives \vec{2}
+Copying a selection also writes the internal application/x-simplelatex+json format
+After typing text, pausing, inserting and filling an inline math and exiting, a single Ctrl+Z removes the whole math including its content
+The X button in the panel header closes the panel
+Typing str inside math does not convert the trailing tr because it follows a letter
+An empty new tab is not restored after a reload and the selection falls back to the first tab
+When every localStorage call throws, the app still starts and shows 저장 실패
+Typing chi in an inline math field converts it to the Greek letter \chi
+Typing lb inside math stays the letters lb because the built-in unit shortcut is disabled
