@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-0101	PASS	\Sigma	run in one-window mode
+V-0102	PASS	\lim_{\placeholder{}\to\placeholder{}}	run in one-window mode
+V-0103	FAIL	저장 실패 -> 저장 실패; {"version":1,"openTabIds":["n1","n2"],"activeTabId":"n2","zoom":100,"theme":"system","shortcutPanelOpen":false,"statusBarVisible":true}	run in one-window mode; FAIL confirmed on separate re-run in a fresh context
+V-0104	PASS	rows=["n3","n2","n1"] tabs=["*first","second","third"] dialog=false	run in one-window mode
+V-0105	PASS	value=\left|\placeholder{}\right| clip="$\\left|\\right|$"	run in one-window mode
+V-0106	MANUAL		Manual-only: yes; run in one-window mode
+V-0107	PASS	"t"	run in one-window mode
+V-0108	FAIL	11월 14일	seeded note o1 "Old" (titleEdited) open in a tab; run in one-window mode; FAIL confirmed on separate re-run in a fresh context
+V-0109	MANUAL		Manual-only: yes; run in one-window mode
+V-0110	PASS	\cot	run in one-window mode
+V-0111	PASS	3\mathrm{rad}	run in one-window mode
+V-0112	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]},{"type":"mathBlock","attrs":{"latex":"x"}},{"type":"paragraph","content":[{"type":"text","text":"cd"}]}]} anchor=6	run in one-window mode
+V-0113	PASS	MATH-FIELD \begin{aligned}a & =b\\  & =cZ\end{aligned}	run in one-window mode
+V-0114	PASS	MATH-FIELD xy	run in one-window mode
+V-0115	PASS	value=\frac12 clip="$\\frac12$"	run in one-window mode
+V-0116	PASS	["x"] 수식 모드 MATH-FIELD	run in one-window mode
+V-0117	PASS	\mathbb{N}	run in one-window mode
+V-0118	PASS	\psi	run in one-window mode
+V-0119	PASS	DIV anchor=2	run in one-window mode
+V-0120	PASS	MATH-FIELD ab zoom=100%	run in one-window mode
+V-0121	PASS	"ab" mode=문장 모드 · 전체를 LaTeX로 복사했습니다	run in one-window mode
+V-0122	PASS	["새 노트Alt+N","노트 열기Ctrl+O","이름 바꾸기F2","파일로 내보내기Ctrl+S","실행 취소Ctrl+Z","다시 실행Ctrl+Y","전체를 LaTeX로 복사Ctrl+Shift+C","선택 영역을 LaTeX로 복사Ctrl+C"]	run in one-window mode
+V-0123	PASS	mode=문장 모드 · 가져올 새 노트가 없습니다 text=["new"] dialogs=[]	backup file built from the app export with n1 text old, updatedAt T-1000; run in one-window mode
+V-0124	PASS	저장 실패 -> 자동 저장됨	run in one-window mode
+V-0125	PASS	{"v":"zz","f":true}	run in one-window mode
+V-0126	PASS	no download; keydown ["Control:false","s:true"]	default prevented (no browser save dialog); run in one-window mode
+V-0127	PASS	MATH-FIELD x	run in one-window mode
+V-0128	PASS	cth	run in one-window mode
+V-0129	PASS	pre=저장 실패 after=저장 실패 zoom=110	run in one-window mode
+V-0130	PASS	\vec{a}+	run in one-window mode
+V-0131	PASS	status=0 statusBarVisible=false	run in one-window mode
+V-0132	PASS	문장 모드 · 전체를 LaTeX로 복사했습니다 | 문장 모드	run in one-window mode
+V-0133	PASS	"$30^{\\circ}$"	run in one-window mode
+V-0134	PASS	innerText includes 저장 실패=false	clicked editor after hiding status bar to restore focus; run in one-window mode
+V-0135	PASS	\tanh	run in one-window mode
+V-0136	PASS	\sum_{\placeholder{}}^{\placeholder{}}	run in one-window mode
+V-0137	PASS	a\to b	run in one-window mode
+V-0138	PASS	110% MATH-FIELD xy	run in one-window mode
+V-0139	PASS	\sec	run in one-window mode
+V-0140	MANUAL		Manual-only: yes; run in one-window mode
+V-0141	PASS	\Pi	run in one-window mode
+V-0142	PASS	\omega	run in one-window mode
+V-0143	PASS	theme=undefined on=["system"]	light colour scheme (theme item); run in one-window mode
+V-0144	PASS	\sqrt[3]{\placeholder{}}	run in one-window mode
+V-0145	PASS	["*제목 없음"] ["simplelatex:session"]	run in one-window mode
+V-0146	PASS	3\operatorname{\mathrm{kg}}	run in one-window mode
+V-0147	PASS	{"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":""}},{"type":"paragraph"}]} {"tag":"MATH-FIELD","inBlock":true} 수식 모드	run in one-window mode
+V-0148	PASS	\phi	run in one-window mode
+V-0149	PASS	xx	run in one-window mode
+V-0150	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"a "},{"type":"mathInline","attrs":{"latex":"x^2"}}]}]}	run in one-window mode
+V-0151	PASS	\operatorname{Re}	run in one-window mode
+V-0152	PASS	\lg	run in one-window mode
+V-0153	PASS	step5=["c=d"] step7=[]	run in one-window mode
+V-0154	PASS	first: MATH-FIELD \beta math; final ["\\beta"]	run in one-window mode
+V-0155	PASS	tabs=["*first"] rename=false	run in one-window mode
+V-0156	PASS	"hello\n\n$$y$$"	first run (one-window mode) read the OS clipboard as hello $$y$$ (Windows CRLF conversion); re-run in a fresh context compared the text the page wrote to navigator.clipboard: LF, exact match
+V-0157	PASS	문장 모드 · 읽을 수 없는 노트 1개를 건너뛰었습니다 tabs=["*제목 없음"] stored={oops	
+V-0158	PASS	\nabla	
+V-0159	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"x"}}]}]} MATH-FIELD	
+V-0160	PASS	\sup	
+V-0161	PASS	90% 13.5px	
+V-0162	PASS	mode=문장 모드 pos=줄 2, 열 1 {"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":"\\begin{aligned}a & =b\\\\  & =c\\end{aligned}"}},{"type":"paragraph","content":[{"type":"text","text":"T"}]}]}	
+V-0163	PASS	["simplelatex:session","simplelatex:note:n1"] dialogs=["confirm:\"second\" 노트를 영구 삭제할까요? 되돌릴 수 없습니다."]	
+V-0164	PASS	dark	light colour scheme (theme item)
+V-0165	PASS	\left\|\placeholder{}\right\|	
+V-0166	PASS	\arctan	
+V-0167	PASS	\operatorname{arccsc}	
+V-0168	PASS	["*\\frac{a}{b}"]	
+V-0169	PASS	\hat{x}2	
+V-0170	PASS	"ab$x^2$" 수식 모드 · 전체를 LaTeX로 복사했습니다 MATH-FIELD	
+V-0171	PASS	\ne	
+V-0172	PASS	a.md "a\n\nb\n"	
+V-0173	PASS	\prod_{\placeholder{}}^{\placeholder{}}	
+V-0174	FAIL	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"p"}]},{"type":"mathBlock","attrs":{"latex":"E=mc^2"}}]} ae=DIV	FAIL confirmed on separate re-run in a fresh context
+V-0175	PASS	\perp	
+V-0176	PASS	\begin{aligned}a&=b\\&\end{aligned} | \begin{aligned}a & =b\\  & =c\end{aligned}	
+V-0177	PASS	{"version":1,"id":"n2","title":"secondX","titleEdited":false,"doc":{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"secondX"}]}]},"updatedAt":1796520836706} save=자동 저장됨	
+V-0178	PASS	[["단축키 일람 (Ctrl+/)","view.shortcuts"],["설정","app.settings"]]	
+V-0179	PASS	.keys exists=false	
+V-0180	PASS	\sin	
+V-0181	PASS	["A1","*C3"]	
+V-0182	PASS	ae=DIV {"type":"doc","content":[{"type":"paragraph"},{"type":"mathBlock","attrs":{"latex":"\\begin{aligned}a & =b\\\\  & =c\\\\  & =d\\end{aligned}"}},{"type":"paragraph"}]}	pageerror: TypeError: Cannot read properties of undefined (reading 'host')
+V-0183	PASS	{"t":"저장 실패","c":"status-cell warn","n":"{\"version\":1,\"id\":\"c24faefa-3b2a-45ef-ba8c-1e2c3df665ed\",\"title\":\"hi\",\"titleEdited\":false,\"doc\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"hi\"}]}]},\"updatedAt\":1796520851797}"}	
+V-0184	PASS	e1=null	session opens note n1 (non-empty); e1 not open
+V-0185	PASS	MATH-FIELD ""	
+V-0186	PASS	"$x^2{}^{\\circ}$"	
+V-0187	PASS	mode=문장 모드 · 노트 3개를 가져왔습니다 titles=["third","second","first"] dialogs=["confirm:노트 3개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다."]	
+V-0188	PASS	\ne	
+V-0189	PASS	\xi	
+V-0190	PASS	"$\\operatorname{abc}$"	
+V-0191	PASS	MATH-FIELD x=1 수식 모드 줄 2, 열 1	
+V-0192	PASS	"t\n\n$$\\begin{aligned} a &=b \\\\ &=c \\end{aligned}$$"	OS clipboard read back with CRLF line ends; judged on the text the page wrote to navigator.clipboard (LF)
+V-0193	PASS	문장 모드 · 백업 파일을 읽지 못했습니다 dialogs=[]	
+V-0194	PASS	\le	
+V-0195	PASS	DIV {"type":"text","anchor":3,"head":2}	
+V-0196	FAIL	label=φ rows=[{"kbd":"phi","text":"φphi","first":"φ"},{"kbd":"Phi","text":"ΦPhi","first":"Φ"},{"kbd":"varphi","text":"ϕvarphi","first":"ϕ"}] glyph=ϕ	FAIL confirmed on separate re-run in a fresh context
+V-0197	PASS	after step 8 MATH-FIELD; value=wxy	
+V-0198	PASS	"$f^{\\prime\\prime}$"	
+V-0199	PASS	a=b	
+V-0200	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]},{"type":"paragraph"}]} DIV	

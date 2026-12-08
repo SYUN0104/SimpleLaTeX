@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-1101	PASS	\Gamma	
+V-1102	FAIL	\left\langle\left|\placeholder{}\right\rangle\right|	same result with 120 ms and 250 ms key gaps (diagnostic); expected \left\langle\placeholder{}\middle|\placeholder{}\right\rangle; re-run in fresh separate context; FAIL confirmed on re-run
+V-1103	PASS	MATH-FIELD; 줄 1, 열 5; 수식 모드	
+V-1104	PASS	\pm	
+V-1105	PASS	light; rgb(255, 255, 255)	light scheme (theme item)
+V-1106	PASS	field=x^2+1; json=x^2+1	real Ctrl+V with OS clipboard (env fact 1) instead of synthetic paste
+V-1107	PASS	second	
+V-1108	PASS	plain=price \$5 $x^2$ end; internal={"content":[{"type":"paragraph","content":[{"type":"text","text":"price $5 "},{"type":"mathInline","attrs":{"latex":"x^2; html=''; types=text/plain,application/x-simplelatex+json; defaultPrevented=true	real Ctrl+C; values read by a window copy listener after the app handler
+V-1109	PASS	settings=false; DIV.tiptap ProseMirror ProseMirror-focused	
+V-1110	PASS	\perp	
+V-1111	MANUAL		Manual-only: yes
+V-1112	PASS	\to	
+V-1113	MANUAL		Manual-only: yes
+V-1114	PASS	ab\n\ncd	Windows clipboard returned CRLF; compared after CRLF->LF
+V-1115	PASS	\operatorname{arcsech}	
+V-1116	PASS	*My Name; DIV.tiptap ProseMirror ProseMirror-focused	
+V-1117	PASS	\in	
+V-1118	PASS	$a\overset{?}{=} b$; 문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-1119	PASS	\begin{aligned}a & =b\\  & =c\\  & =d\end{aligned}	
+V-1120	PASS	first,*second body; stored titleEdited=false title=second body	
+V-1121	FAIL	*\begin{aligned} a &=b \\ &=c \end{aligne	re-run in fresh separate context; FAIL confirmed on re-run
+V-1122	PASS	줄 3, 열 1	
+V-1123	MANUAL		Manual-only: yes
+V-1124	MANUAL		Manual-only: yes
+V-1125	PASS	-	
+V-1126	PASS	MATH-FIELD xy	
+V-1127	PASS	simplelatex-backup-2026-12-05.json	local date 2026-12-05
+V-1128	PASS	a\cdot b	
+V-1129	FAIL	\left\langle\left|\placeholder{}\right\rangle\right|	same result with 120 ms and 250 ms key gaps (diagnostic); expected \left\langle\placeholder{}\middle|\placeholder{}\right\rangle; re-run in fresh separate context; FAIL confirmed on re-run
+V-1130	PASS	Hello world | Hello world	
+V-1131	PASS	\left\langle\placeholder{}\right|	
+V-1132	PASS	저장 중… -> 자동 저장됨; keys=simplelatex:note:eb73345c-2d47-4f2b-98e5-9d602072f772	
+V-1133	MANUAL		Manual-only: yes
+V-1134	PASS	*제목 없음; text=''; noteA stored=true	
+V-1135	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"second"},{"type":"mathInline","attrs":{"latex":"y"}}]}]}	
+V-1136	PASS	1131.199951171875 -> 1131.199951171875	
+V-1137	PASS	3\operatorname{\mathrm{kg}}	
+V-1138	FAIL	\frac{a}{\frac{b}{\placeholder{}}}	same result with 120 ms and 250 ms key gaps (diagnostic); expected a/b; re-run in fresh separate context; FAIL confirmed on re-run
+V-1139	PASS	12px/11px -> 12px/11px; app zoom 130%	browser zoom indicator not observable in automation
+V-1140	PASS	::	
+V-1141	PASS	\dot{\placeholder{}}	
+V-1142	PASS	MATH-FIELD x; json x	
+V-1143	PASS	x+	after undo: x+\alpha
+V-1144	PASS	mi	
+V-1145	PASS	\nabla\times	
+V-1146	PASS	새 노트 (Alt+N)	
+V-1147	PASS	download=x.md; .settings=0	
+V-1148	PASS	\begin{bmatrix}\placeholder{} & \placeholder{}\\ \placeholder{} & \placeholder{}\end{bmatrix}	
+V-1149	PASS	.dd absent	
+V-1150	PASS	\nabla\cdot	
+V-1151	PASS	\frac{x}{y}	
+V-1152	PASS	\ker	
+V-1153	FAIL	before: 상태 표시줄 [105ch] / after: 상태 표시줄 [105ch]; .status count after toggle=0	item markup identical in both states (no check indicator); re-run in fresh separate context; FAIL confirmed on re-run
+V-1154	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"B"}]}]}	
+V-1155	PASS	a\\$x$; 문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-1156	PASS	$\left(x\right)$; 문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-1157	PASS	100%	
+V-1158	PASS	인라인 수식 넣기 (Ctrl+M)=edit.inlineMath | 블록 수식 넣기 (Ctrl+Shift+M)=edit.blockMath | 전체를 LaTeX로 복사 (Ctrl+Shift+C)=edit.copyLatex	
+V-1159	PASS	0	
+V-1160	PASS	sh	
+V-1161	PASS	\bar{x}_1	
+V-1162	PASS	$a+b$; MATH-FIELD	
+V-1163	PASS	\Omega	
+V-1164	FAIL	paragraph,mathBlock:y,paragraph; focus DIV; console errors 0	pageerror: TypeError: Cannot read properties of undefined (reading 'host'); re-run in fresh separate context; FAIL confirmed on re-run
+V-1165	PASS	$30^{\circ}$	
+V-1166	PASS	인라인 수식 Ctrl+M | 블록 수식 Ctrl+Shift+M | 수식에서 나가기 Esc | 블록 수식에서 줄 추가 Enter	
+V-1167	PASS	alpha replaced; tabs *AlphaNew; after Ctrl+Z alpha replaced	dialogs: confirm:노트 1개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다. (accepted)
+V-1168	PASS	f^{\prime\prime}	
+V-1169	PASS	\ker	
+V-1170	FAIL	focus BODY.; text a	re-run in fresh separate context; FAIL confirmed on re-run
+V-1171	PASS	A2,B; sel index 0	
+V-1172	PASS	a x^2	
+V-1173	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"imported"}]}]} / after Ctrl+Z {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"imported"}]}]}	dialogs: confirm:노트 1개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다. (accepted)
+V-1174	PASS	simplelatex:note:0e07e161-915b-4651-87d1-f7186ece2793 = {"version":1,"id":"0e07e161-915b-4651-87d1-f7186ece2793","title":"hi","titleEdited":false,"doc":{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"hi"}]}]},"updatedAt":1796520767968}	
+V-1175	PASS	DIV.tiptap ProseMirror ProseMirror-focused	
+V-1176	MANUAL		Manual-only: yes
+V-1177	PASS	rename box=false; search focused=true	
+V-1178	PASS	\hat{\placeholder{}}	
+V-1179	PASS	t\n\n$$\begin{aligned} \left<a\right> &=b \\ c &=d \end{aligned}$$	Windows clipboard returned CRLF; compared after CRLF->LF
+V-1180	PASS	dialog=true; tabs=3	Caps Lock cannot be switched on by automation; simulated with uppercase key values O/N via CDP
+V-1181	PASS	\Phi	
+V-1182	PASS	MATH-FIELD; [{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"y"}}]},{"type":"mathBlock","attrs":{"latex":""}},{"type":"paragraph"}]	
+V-1183	PASS	[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"xy"}}]}]	
+V-1184	PASS	\vec{2}	
+V-1185	PASS	E=mc^2.md; "$E=mc^2$\n"; MATH-FIELD	
+V-1186	PASS	abc	
+V-1187	PASS	{"type":"doc","content":[{"type":"paragraph"}]}; dialog=true	
+V-1188	PASS	\begin{pmatrix}\placeholder{} & \placeholder{}\\ \placeholder{} & \placeholder{}\end{pmatrix}	
+V-1189	PASS	\operatorname{Im}	
+V-1190	PASS	MATH-FIELD xy	
+V-1191	RECHECK	문장 모드 · 읽을 수 없는 노트 4개를 건너뛰었습니다; items=Fine 12월 31일	timezone-dependent: this machine is America/Los_Angeles, so updatedAt 1 is local 12월 31일; a diagnostic context with timezoneId Asia/Seoul listed Fine 1월 1일; notice part matched; re-run in fresh separate context; FAIL confirmed on re-run
+V-1192	PASS	\tilde{\placeholder{}}	
+V-1193	PASS	문장 모드; sel [2,4]; DIV	
+V-1194	PASS	1	file chooser intercepted by Playwright and left unanswered (stands in for Cancel)
+V-1195	PASS	*bodymore; stored titleEdited=false	
+V-1196	PASS	SimpleLaTeX, ko	
+V-1197	PASS	*doomed; DIV.tiptap ProseMirror ProseMirror-focused	dialog: confirm:"doomed" 노트를 영구 삭제할까요? 되돌릴 수 없습니다. (dismissed = Cancel)
+V-1198	FAIL	.dd=true; .open-dialog=true	re-run in fresh separate context; FAIL confirmed on re-run
+V-1199	PASS	\equiv	
+V-1200	PASS	abc	

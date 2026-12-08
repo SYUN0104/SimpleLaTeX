@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-1501	PASS	[{"type":"text","text":"abc "},{"type":"mathInline","attrs":{"latex":"x^2"}},{"type":"text","text":"d"}] mode=문장 모드	
+V-1502	PASS	\sqrt[\placeholder{}]{\placeholder{}}	
+V-1503	PASS	$\mathrm{i}$	
+V-1504	PASS	\sin	
+V-1505	PASS	dialog=true json={"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"second"}]}]}	
+V-1506	PASS	\lambda	
+V-1507	PASS	$$\begin{aligned} a &=b+c \\ &=d \end{aligned}$$	
+V-1508	PASS	dialogs=0 notice=가져올 새 노트가 없습니다 n1={"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"first"}]}]}	
+V-1509	PASS	["simplelatex:session"]	
+V-1510	PASS	\operatorname{arsinh}	
+V-1511	PASS	confirm=노트 2개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다. notice=노트 2개를 가져왔습니다 doc={"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"second NEW"}]}]} titles=["second NEW","fifth","first"]	
+V-1512	PASS	active=MATH-FIELD outline(mf)=solid outline(.math-inline)=none mode=수식 모드 pos=줄 1, 열 3	
+V-1513	PASS	백업 파일을 읽지 못했습니다	
+V-1514	PASS	원의 방정식은 $x^2+y^2=r^2$	
+V-1515	PASS	{"sl":783.2000122070312,"sw":1423,"cw":600,"left":449.8000183105469,"right":599.8000183105469}	
+V-1516	PASS	notice=노트를 읽지 못해 빈 노트로 열었습니다 (원본은 보관) empty=true brokenEqOrig=true note={"version":1,"id":"n1","title":"a","titleEdited":false,"doc":{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"a"}]}]},"updatedAt":1796520223817}	seed note title n1 (title not given)
+V-1517	PASS	\Psi	
+V-1518	PASS	dialog=false doc={"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"a"}]}]}	
+V-1519	PASS	notice=null rows=1	
+V-1520	PASS	{"text":"N0111월 14일","inDialog":true,"vis":true}	session seeded to open n40 (precondition names only the notes)
+V-1521	PASS	110%,90%,100%	
+V-1522	PASS	["a=b"]	
+V-1523	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"a"}]},{"type":"paragraph","content":[{"type":"text","text":"b"}]},{"type":"mathBlock","attrs":{"latex":"y"}},{"type":"paragraph"}]}	
+V-1524	PASS	$\unicode{"24}$	mode=문장 모드 · 수식 1개에 알 수 없는 명령이 있습니다
+V-1525	PASS	\min t	
+V-1526	FAIL	가져올 새 노트가 없습니다	notice does not mention the 3 unreadable entries; same on re-run
+V-1527	PASS	a\Rightarrow b	
+V-1528	PASS	mode after BS=수식 모드 json={"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":"xY"}},{"type":"paragraph"}]}	start position 줄 2, 열 1
+V-1529	PASS	$$\begin{aligned} a &=b \\ &=c \end{aligned}$$	
+V-1530	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"a "},{"type":"mathInline","attrs":{"latex":"x"}},{"type":"text","text":" b"}]}]}	used real Ctrl+X / Ctrl+V (manual form of steps 2-3) instead of synthetic events
+V-1531	PASS	\mathbb{C}	
+V-1532	PASS	\forall	
+V-1533	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"x"}},{"type":"text","text":"b"}]}]}	
+V-1534	PASS	{"status":false,"warn":0,"txt":false,"ed":"abc"}	
+V-1535	PASS	value="" rows=121	
+V-1536	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"B"},{"type":"mathInline","attrs":{"latex":"q"}}]}]} active=DIV.tiptap ProseMirror ProseMirror-focused	
+V-1537	PASS	단축키 일람 Ctrl+/ | — | 확대 Ctrl++ | 축소 Ctrl+- | 원래 크기 Ctrl+0 | — | 상태 표시줄	
+V-1538	FAIL	active=BODY. text="ab"	Tab moved focus out of the editor to BODY, c was not inserted; same on re-run
+V-1539	PASS	cost \$5 and $x$	mode cell showed only 문장 모드 in the batch run; on a separate re-run it showed 문장 모드 · 전체를 LaTeX로 복사했습니다 (clipboard matched both times)
+V-1540	PASS	\frac{\mathrm{d}\placeholder{}}{\mathrm{d}\placeholder{}}	
+V-1541	PASS	\delta	
+V-1542	PASS	clip=abc $x^2$+y mode=문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-1543	PASS	active=tiptap ProseMirror ProseMirror-focused json={"type":"doc","content":[{"type":"paragraph"}]} status=줄 1, 열 1|0자|문장 모드	
+V-1544	MANUAL		
+V-1545	PASS	clip="" notice=전체를 LaTeX로 복사했습니다	
+V-1546	PASS	\ge	
+V-1547	PASS	$a\overset{?}{=} b$	
+V-1548	MANUAL		
+V-1549	PASS	\pi n	
+V-1550	PASS	\operatorname{arccot}	
+V-1551	FAIL	file=one.md active=INPUT.tab-rename	downloaded file named after the old title (one.md); rename box still focused; same on re-run
+V-1552	PASS	hello | 줄 1, 열 6 | 5자	
+V-1553	PASS	field=\vec{\placeholder{}} clip=$\vec{}$	
+V-1554	PASS	["제목 없음","*제목 없음"] active=DIV.tiptap ProseMirror ProseMirror-focused	
+V-1555	PASS	$$\begin{aligned} &a+b \\ &c \end{aligned}$$	
+V-1556	PASS	\kappa	
+V-1557	PASS	quick	
+V-1558	PASS	\varphi	
+V-1559	PASS	["블록 수식 Ctrl+Shift+M","파일로 내보내기 Ctrl+S","전체를 LaTeX로 복사 Ctrl+Shift+C"]	panel opened with Ctrl+/ for the precondition
+V-1560	PASS	MATH-FIELD value=x	
+V-1561	PASS	["*second","third"] {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"second"}]}]}	
+V-1562	PASS	rename=0 active=INPUT. inSearch=true	
+V-1563	PASS	ctg	
+V-1564	PASS	no download	
+V-1565	PASS	a\ne b	
+V-1566	PASS	{"tag":"INPUT","cls":"tab-rename","v":"body","s":0,"e":4,"d":"backward"}	
+V-1567	PASS	["a","*제목 없음"]	
+V-1568	PASS	\inf	
+V-1569	PASS	100%	
+V-1570	PASS	open-dialog=false	
+V-1571	PASS	"llo $x^2$ world\n\n$$E=mc^2$$\n\ntai"	first run failed from an automation error (Shift not held for Shift+click, selection collapsed); re-run with corrected automation passed; real Ctrl+C used instead of synthetic event
+V-1572	PASS	\iint	
+V-1573	PASS	ab	clicked bar at x=343 (gap 433px)
+V-1574	FAIL	xinA	value xinA (spaces ignored, in not converted); same on re-run
+V-1575	PASS	\partial	
+V-1576	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]}]} pos=줄 1, 열 3 active=tiptap ProseMirror ProseMirror-focused	
+V-1577	PASS	\frac{a}{b}	
+V-1578	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]},{"type":"paragraph","content":[{"type":"text","text":"cd"}]}]}	
+V-1579	PASS	["a=b"]	
+V-1580	PASS	\bar{\placeholder{}}	
+V-1581	PASS	field=3\operatorname{\mathrm{mm}} clip=$3\mathrm{mm}$	
+V-1582	PASS	theme=null bg=rgb(255, 255, 255) -> rgb(39, 39, 39)	prefers-color-scheme emulated with page.emulateMedia
+V-1583	PASS	["테마","시스템 따름","어둡게","밝게","백업","모든 노트 내보내기…","가져오기…"] on=["시스템 따름:true:true"]	
+V-1584	PASS	{"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":""}},{"type":"paragraph"}]} mode=수식 모드 active=MATH-FIELD value=""	
+V-1585	PASS	""	
+V-1586	PASS	130%	
+V-1587	PASS	after F2=INPUT.tab-rename json={"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"k"}}]}]} after Esc=DIV.tiptap ProseMirror ProseMirror-focused	
+V-1588	PASS	\operatorname{arccoth}	
+V-1589	PASS	nn	
+V-1590	PASS	t\n\n$$a=b$$	first run compared the raw Windows read-back (CRLF) and failed; re-run: OS clipboard read back CRLF line ends, the app wrote exactly t\n\n$$a=b$$ (captured writeText argument)
+V-1591	PASS	{"t":"light","s":"#ffffff"}	
+V-1592	FAIL	["*abz"]	title not pinned: it kept following the text; Home after the rename did not move the caret (stayed at column 3), so z was appended and the title became abz; same on re-run
+V-1593	MANUAL		
+V-1594	MANUAL		
+V-1595	FAIL	updatedAt=1828057971094 (365.0 days from now)	updatedAt stays about one year in the future after editing; same on re-run
+V-1596	PASS	\exp	
+V-1597	PASS	\nabla\cdot	
+V-1598	PASS	[{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"},{"type":"mathInline","attrs":{"latex":"\\pi"}}]}]}]	
+V-1599	PASS	before	DevTools inspector toggle not observable from automation (key events go to the page)
+V-1600	PASS	$a\overset{?}{=} b$	

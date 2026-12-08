@@ -1,0 +1,471 @@
+
+## V-0029 A PASS/fail | Typing a?=b inside math produces a \overset{?}{=} b
+   0.56 V-1547 A PASS/pass | \questeq is output as \overset{?}{=}
+   0.52 V-0321 C PASS/notrun | Block math lines are aligned before \overset{?}{=} produced by the ?= shortcut
+   0.51 V-0986 C PASS/pass | Typing a?=b in math produces a questioned equals \overset{?}{=} instead of MathLive's \questeq
+   0.47 V-1245 B PASS/pass | In inline math, typing question mark then equals produces \overset{?}{=} instead of MathLive's \questeq
+   0.46 V-1118 C PASS/pass | Copying converts MathLive's \questeq to \overset{?}{=}
+   0.41 V-1600 B PASS/pass | Copy all converts \questeq to \overset{?}{=}
+
+## V-0035 C FAIL/fail | Pressing Home right after leaving an inline math with Esc moves the caret to the start of the line
+   0.62 V-0446 C FAIL/fail | Pressing Ctrl+Home right after leaving an inline math with Esc moves the caret to the start of the document
+   0.60 V-0231 A RECHECK/fail | Home moves the caret to the line start even when the caret is right after an inline math node at the end of th
+   0.55 V-1383 B PASS/pass | The Home key in a paragraph without math moves the caret to the start of the line
+   0.51 V-1036 C PASS/pass | Pressing End right after leaving an inline math placed mid-line moves the caret to the end of the line
+   0.50 V-1724 A PASS/fail | Home moves the caret to the line start when the paragraph begins with an inline math node
+   0.43 V-0506 A PASS/pass | ArrowUp at the start of the second line's right cell moves the caret to the first line
+
+## V-0084 B FAIL/fail | Ctrl+S pressed while a backslash command is still being typed should include that command in the file
+   0.71 V-0843 B FAIL/fail | Ctrl+Shift+C pressed while a backslash command is still being typed should include that command on the clipboa
+   0.44 V-1598 B PASS/pass | Exporting a backup while a backslash command is being typed completes the command into the file
+   0.43 V-0517 B PASS/pass | Switching tabs while a backslash command is being typed completes the command into the math
+   0.39 V-1083 C PASS/pass | Ctrl+S while typing in a math field commits the math first, so both the file content and the auto title includ
+   0.37 V-1617 A FAIL/fail | Ctrl+S while a \command is still being typed in math includes that command in the exported file
+   0.33 V-0810 A PASS/pass | Typing pi inside math produces \pi
+
+## V-0103 C FAIL/pass | A failed session write shows 저장 실패 and clears on the next successful session write
+   0.47 V-0786 B PASS/pass | When a note cannot be written the save cell shows 저장 실패 in warning style and recovers on the next successful s
+   0.47 V-0692 C PASS/pass | When localStorage refuses writes the status bar shows 저장 실패 in warning style, and it returns to 자동 저장됨 once wr
+   0.45 V-0819 A PASS/pass | After a failed save, typing again once storage works clears 저장 실패 and stores the latest text
+   0.43 V-0177 C PASS/pass | A failed note save is retried when another note saves successfully, so the first note's latest text reaches st
+   0.41 V-0183 A PASS/pass | When localStorage.setItem throws, the save cell shows 저장 실패 with the warn style
+   0.40 V-0375 C PASS/pass | The backup export includes the in-memory content of a note whose save failed
+
+## V-0108 A FAIL/fail | A note edited in an earlier year shows the year in the open-note list
+
+## V-0174 B FAIL/fail | Ctrl+A followed by Ctrl+M does nothing when the document ends with a block math node
+   0.48 V-1800 B PASS/pass | A stored note that contains only block math opens with an empty paragraph appended and the caret in it
+   0.40 V-0192 B PASS/pass | Copy all removes an empty middle line of aligned block math
+   0.38 V-0423 B PASS/pass | Copy all leaves block math that is not a single aligned environment unchanged
+   0.37 V-1447 B PASS/pass | Copy all unwraps \error{y} to its content y
+   0.37 V-0107 B PASS/pass | Copy all omits an aligned block math whose lines are all empty
+   0.36 V-0213 B PASS/notrun | Ctrl+A followed by Ctrl+M inserts inline math at the end of the last paragraph
+
+## V-0196 C FAIL/fail | In the shortcut panel the Greek row for phi shows the glyph that \phi actually renders
+   0.69 V-0390 C FAIL/fail | In the shortcut panel the Greek row for epsilon shows the glyph that \epsilon actually renders
+   0.40 V-1181 C PASS/pass | Typing Phi in an inline math field converts it to the Greek letter \Phi
+   0.40 V-0148 C PASS/pass | Typing phi in an inline math field converts it to the Greek letter \phi
+   0.39 V-1076 A PASS/pass | Typing phi inside math produces \phi
+   0.39 V-0070 A PASS/pass | Typing Phi inside math produces \Phi
+
+## V-0215 C FAIL/notrun | Shift+Backspace after a shortcut is left to MathLive and does not apply the go-back rule
+
+## V-0219 B FAIL/fail | In inline math, typing liminf, which the shortcut panel lists, should produce \liminf
+   0.97 V-0668 C FAIL/fail | Typing liminf in math, which the shortcut panel lists, should produce \liminf
+   0.68 V-1445 A FAIL/fail | Typing liminf inside math produces \liminf as listed in the shortcut panel
+   0.47 V-0754 B FAIL/fail | In inline math, typing limsup, which the shortcut panel lists, should produce \limsup
+   0.45 V-0826 C FAIL/fail | Typing limsup in math, which the shortcut panel lists, should produce \limsup
+   0.35 V-1468 C FAIL/fail | Typing braket in math, which the shortcut panel lists, should produce a single bra-ket ⟨□|□⟩
+
+## V-0225 B FAIL/pass | Reloading the page while a backslash command is being typed saves the completed command
+   0.51 V-0150 C PASS/pass | Reloading while a math field is being edited saves the math being typed
+   0.50 V-0742 C PASS/pass | Reloading the page while a backslash command is half typed in a math field saves the typed command into the no
+   0.45 V-1292 B PASS/pass | Reloading within 500 ms of typing still saves the typed text
+   0.45 V-1792 A PASS/pass | A \command being typed in math is completed and saved when the page is closed or reloaded
+   0.44 V-1492 C FAIL/pass | Reloading while a backslash command is half typed in a math field completes the command and saves it
+   0.41 V-1006 C PASS/pass | Reloading the page within 500 ms of typing inside a math field still saves the typed formula
+
+## V-0231 A RECHECK/fail | Home moves the caret to the line start even when the caret is right after an inline math node at the end of the paragrap
+   0.68 V-1724 A PASS/fail | Home moves the caret to the line start when the paragraph begins with an inline math node
+   0.60 V-0035 C FAIL/fail | Pressing Home right after leaving an inline math with Esc moves the caret to the start of the line
+   0.58 V-1383 B PASS/pass | The Home key in a paragraph without math moves the caret to the start of the line
+   0.52 V-0938 B PASS/fail | The Home key in a paragraph that contains an inline math node fails to move the caret to the start of the line
+   0.43 V-0448 B PASS/notrun | The End key in a paragraph containing inline math moves the caret to the end of the line
+   0.41 V-0506 A PASS/pass | ArrowUp at the start of the second line's right cell moves the caret to the first line
+
+## V-0312 C FAIL/fail | After pressing Enter and then Esc in a single-line block math (which tidies it back unchanged), one Ctrl+Z should undo t
+   0.48 V-0542 C FAIL/fail | After inserting an empty inline math and leaving it with Esc, one Ctrl+Z should undo the previous real edit in
+   0.48 V-1522 C PASS/pass | Pressing Esc right after Enter added an empty second line tidies the block back to its single-line form
+   0.33 V-0890 C PASS/notrun | After adding a second block-math line with Enter and typing =c, the first Ctrl+Z removes only the typed =c and
+   0.31 V-0971 C PASS/pass | Each note keeps its own undo history when switching tabs, so Ctrl+Z only undoes edits of the active note
+
+## V-0383 A FAIL/pass | Undoing the deletion of a non-empty inline math restores it with its content, not as an empty math
+   0.39 V-1702 C PASS/pass | Ctrl+Y after undoing an inline math insertion restores the math with its committed content
+   0.38 V-0307 B PASS/pass | Ctrl+Y inside block math after undoing a line add restores the empty second line and keeps focus in the math
+   0.38 V-1265 A PASS/pass | Undoing after a filled block math was emptied and removed restores the block with its last content
+   0.32 V-0251 A PASS/pass | Ctrl+A then Backspace in text deletes text and math together, and Ctrl+Z restores both
+   0.32 V-0797 B PASS/pass | Ctrl+Z pressed while a just-inserted empty inline math has focus removes the math and returns to the text with
+   0.30 V-1413 C PASS/pass | Deleting all content of an inline math and pressing Esc removes the math, and Ctrl+Z brings it back with its l
+
+## V-0384 B FAIL/fail | Malformed note entries in a backup should be reported, but they are skipped silently
+   0.43 V-1526 C FAIL/fail | Importing a backup that contains only malformed notes reports 가져올 새 노트가 없습니다 without mentioning the skipped en
+   0.35 V-0867 C PASS/pass | Malformed notes in an otherwise valid backup are skipped silently while the valid notes are imported
+
+## V-0390 C FAIL/fail | In the shortcut panel the Greek row for epsilon shows the glyph that \epsilon actually renders
+   0.69 V-0196 C FAIL/fail | In the shortcut panel the Greek row for phi shows the glyph that \phi actually renders
+   0.46 V-0054 C PASS/pass | Typing epsilon in an inline math field converts it to the Greek letter \epsilon
+   0.46 V-1018 A PASS/pass | Typing epsilon inside math produces \epsilon
+
+## V-0413 A FAIL/fail | Copy all while a \command is still being typed in math includes that command in the copied text
+   0.55 V-1617 A FAIL/fail | Ctrl+S while a \command is still being typed in math includes that command in the exported file
+   0.32 V-1162 A PASS/pass | Copy all while a math field is focused includes the latest typed value
+
+## V-0445 C FAIL/fail | Pressing Esc in an empty block math that was inserted in the middle of a paragraph should restore the original unsplit p
+   0.56 V-1454 C PASS/pass | Ctrl+Z after cancelling an empty block math that split a paragraph restores the single unsplit paragraph
+   0.51 V-0343 C PASS/pass | Pressing Esc in an empty block math inserted at the start of a paragraph leaves the document exactly as it was
+   0.34 V-0799 C FAIL/fail | Pressing Esc in an empty block math inserted at the end of the last paragraph should not leave an extra empty 
+   0.33 V-0477 C PASS/pass | Pressing Esc in a freshly inserted empty inline math deletes the math node and leaves the caret where Ctrl+M w
+   0.32 V-1469 A PASS/pass | Esc on a just-inserted empty inline math deletes it and leaves the caret where it was
+   0.31 V-0701 A PASS/pass | Esc on an empty block math deletes the block and leaves one empty paragraph
+
+## V-0446 C FAIL/fail | Pressing Ctrl+Home right after leaving an inline math with Esc moves the caret to the start of the document
+   0.62 V-0035 C FAIL/fail | Pressing Home right after leaving an inline math with Esc moves the caret to the start of the line
+   0.38 V-1036 C PASS/pass | Pressing End right after leaving an inline math placed mid-line moves the caret to the end of the line
+   0.33 V-0969 C PASS/pass | Esc in a non-empty block math moves the text caret to the start of the paragraph that follows the block
+   0.31 V-0231 A RECHECK/fail | Home moves the caret to the line start even when the caret is right after an inline math node at the end of th
+   0.30 V-0506 A PASS/pass | ArrowUp at the start of the second line's right cell moves the caret to the first line
+
+## V-0519 B FAIL/notrun | Every shortcut listed in the panel produces the documented result when typed in math
+
+## V-0542 C FAIL/fail | After inserting an empty inline math and leaving it with Esc, one Ctrl+Z should undo the previous real edit instead of s
+   0.48 V-0312 C FAIL/fail | After pressing Enter and then Esc in a single-line block math (which tidies it back unchanged), one Ctrl+Z sho
+   0.35 V-0589 B FAIL/fail | After inserting and abandoning an empty inline math the next Ctrl+Z should undo earlier typing instead of doin
+   0.30 V-1745 A PASS/pass | One Ctrl+Z after inserting and filling an inline math removes the whole math in a single step
+
+## V-0589 B FAIL/fail | After inserting and abandoning an empty inline math the next Ctrl+Z should undo earlier typing instead of doing nothing 
+   0.35 V-0542 C FAIL/fail | After inserting an empty inline math and leaving it with Esc, one Ctrl+Z should undo the previous real edit in
+   0.30 V-0797 B PASS/pass | Ctrl+Z pressed while a just-inserted empty inline math has focus removes the math and returns to the text with
+
+## V-0613 B FAIL/pass | The close button of the shortcut panel closes it and returns focus to the math being edited
+   0.50 V-1829 A PASS/pass | The X button in the panel header closes the panel
+   0.48 V-1726 B PASS/pass | Ctrl+/ pressed in the search box closes the panel and returns focus to the editor
+   0.47 V-0302 B PASS/pass | Leaving the search box with Escape returns focus to the math field that was being edited
+   0.46 V-0605 A PASS/pass | Ctrl+/ in the search box closes the panel and returns focus to the editor
+   0.41 V-1222 C PASS/pass | Pressing Ctrl+/ while the search box has focus closes the panel and returns focus to the editor
+   0.39 V-0906 B PASS/pass | Ctrl+/ pressed again closes the shortcut panel
+
+## V-0616 C RECHECK/notrun | Pressing a function key such as F5 while the settings popover is open is not blocked
+   0.38 V-0563 C PASS/pass | Clicking the gear again closes the settings popover
+   0.35 V-1699 C PASS/pass | Ctrl+O while the settings popover is open closes it and opens the open-note dialog
+   0.35 V-0836 C PASS/pass | Opening the settings popover closes an open open-note dialog
+   0.35 V-0603 B PASS/pass | Typing while the settings popover is open does not change the note
+   0.32 V-1109 C PASS/pass | Esc closes the settings popover and the editor keeps focus
+   0.32 V-1448 C PASS/pass | Clicking outside the settings popover closes it
+
+## V-0620 C FAIL/fail | Typing rm followed by kg with nothing before produces an upright kg
+   0.81 V-0463 C PASS/pass | Typing 3 rm k g produces an upright kg unit after 3
+   0.66 V-1395 A PASS/pass | Typing 5kg inside math produces the upright unit kg
+   0.61 V-1603 A FAIL/fail | Typing rm then kg inside math gives an upright unit (observed \operatorname{kg} instead of \mathrm{kg})
+   0.61 V-1285 C PASS/pass | Typing 5kg in an inline math field converts it to 5\operatorname{\mathrm{kg}}
+   0.52 V-1085 A PASS/pass | \operatorname{\mathrm{kg}} is output as \mathrm{kg}
+   0.51 V-0437 B PASS/pass | In inline math, typing 5kg produces the number 5 with an upright kilogram unit
+
+## V-0668 C FAIL/fail | Typing liminf in math, which the shortcut panel lists, should produce \liminf
+   0.97 V-0219 B FAIL/fail | In inline math, typing liminf, which the shortcut panel lists, should produce \liminf
+   0.68 V-1445 A FAIL/fail | Typing liminf inside math produces \liminf as listed in the shortcut panel
+   0.48 V-0826 C FAIL/fail | Typing limsup in math, which the shortcut panel lists, should produce \limsup
+   0.45 V-0754 B FAIL/fail | In inline math, typing limsup, which the shortcut panel lists, should produce \limsup
+   0.37 V-1468 C FAIL/fail | Typing braket in math, which the shortcut panel lists, should produce a single bra-ket ⟨□|□⟩
+
+## V-0680 B FAIL/notrun | A space typed inside an accent does not leave the accent
+   0.38 V-0878 A PASS/pass | Typing vec a = b inside math exits the accent before = so the result is \vec{a}=b
+   0.38 V-0617 C PASS/pass | Typing a digit after a letter inside the vec accent exits the accent first: vec F 2 gives \vec{F}2
+   0.37 V-0851 C PASS/pass | Deleting the letter inside vec F with Backspace and typing 2 puts the 2 inside the empty accent: \vec{2}
+   0.35 V-1826 C PASS/pass | Typing a digit into the still-empty vec accent puts the digit inside the accent: vec 2 gives \vec{2}
+   0.35 V-0130 A PASS/pass | Typing vec a + inside math (operator typed as a symbol) exits the accent before +
+   0.34 V-1184 B PASS/pass | After deleting the letter inside a vec accent a digit typed next stays inside the accent giving \vec{2}
+
+## V-0685 A FAIL/fail | Typing a//b inside math produces a literal slash a/b
+   0.54 V-0372 B PASS/pass | In inline math, typing a, slash, b produces the fraction \frac{a}{b}
+   0.42 V-1138 B FAIL/fail | In inline math, typing two slashes should produce a literal slash according to the shortcut table
+   0.36 V-0818 C FAIL/fail | Typing a//b in math should produce a plain slash a/b as configured for the // shortcut
+   0.31 V-1227 A PASS/pass | Typing e^x inside math produces e^{x}
+   0.31 V-1112 A PASS/pass | Typing -> inside math produces \to
+   0.30 V-1765 B PASS/pass | A slash typed at the end of a vec accent uses the whole accent as the numerator giving \frac{\vec{F}}{m}
+
+## V-0741 C FAIL/fail | Typing rad at the very start of a math field should stay as letters because units are meant to convert only right after 
+   0.84 V-1338 C FAIL/fail | Typing mm at the very start of a math field should stay as letters because units are meant to convert only rig
+   0.41 V-0368 C PASS/pass | Typing 3rad in math converts rad after the number to an upright unit \mathrm{rad}
+   0.36 V-0111 A PASS/pass | Typing 3rad inside math produces 3\mathrm{rad}
+   0.34 V-0090 B PASS/pass | In inline math, typing mm at the very start of an empty math field also converts it to an upright unit althoug
+   0.33 V-0649 B PASS/pass | In inline math, typing 2rad produces 2 with an upright rad unit
+   0.33 V-0352 C PASS/pass | Typing xrad in math does not convert rad after a letter
+
+## V-0754 B FAIL/fail | In inline math, typing limsup, which the shortcut panel lists, should produce \limsup
+   0.97 V-0826 C FAIL/fail | Typing limsup in math, which the shortcut panel lists, should produce \limsup
+   0.66 V-1493 A FAIL/fail | Typing limsup inside math produces \limsup as listed in the shortcut panel
+   0.47 V-0219 B FAIL/fail | In inline math, typing liminf, which the shortcut panel lists, should produce \liminf
+   0.45 V-0668 C FAIL/fail | Typing liminf in math, which the shortcut panel lists, should produce \liminf
+   0.35 V-1468 C FAIL/fail | Typing braket in math, which the shortcut panel lists, should produce a single bra-ket ⟨□|□⟩
+
+## V-0799 C FAIL/fail | Pressing Esc in an empty block math inserted at the end of the last paragraph should not leave an extra empty paragraph 
+   0.50 V-0343 C PASS/pass | Pressing Esc in an empty block math inserted at the start of a paragraph leaves the document exactly as it was
+   0.42 V-1446 C PASS/pass | Ctrl+Shift+M with the caret at the start of a non-empty paragraph inserts the block math before that paragraph
+   0.36 V-0895 C PASS/pass | Ctrl+Shift+M with the caret at the end of a non-empty paragraph inserts the block math after that paragraph
+   0.34 V-0445 C FAIL/fail | Pressing Esc in an empty block math that was inserted in the middle of a paragraph should restore the original
+   0.33 V-0913 A PASS/pass | Deleting a note while editing math in it does not leave the math or the note behind
+   0.31 V-0162 C PASS/pass | ArrowRight at the end of the last line of a multi-line block math exits the block to the paragraph after it
+
+## V-0818 C FAIL/fail | Typing a//b in math should produce a plain slash a/b as configured for the // shortcut
+   0.36 V-1138 B FAIL/fail | In inline math, typing two slashes should produce a literal slash according to the shortcut table
+   0.36 V-0685 A FAIL/fail | Typing a//b inside math produces a literal slash a/b
+   0.33 V-0372 B PASS/pass | In inline math, typing a, slash, b produces the fraction \frac{a}{b}
+
+## V-0826 C FAIL/fail | Typing limsup in math, which the shortcut panel lists, should produce \limsup
+   0.97 V-0754 B FAIL/fail | In inline math, typing limsup, which the shortcut panel lists, should produce \limsup
+   0.67 V-1493 A FAIL/fail | Typing limsup inside math produces \limsup as listed in the shortcut panel
+   0.48 V-0668 C FAIL/fail | Typing liminf in math, which the shortcut panel lists, should produce \liminf
+   0.45 V-0219 B FAIL/fail | In inline math, typing liminf, which the shortcut panel lists, should produce \liminf
+   0.37 V-1468 C FAIL/fail | Typing braket in math, which the shortcut panel lists, should produce a single bra-ket ⟨□|□⟩
+
+## V-0843 B FAIL/fail | Ctrl+Shift+C pressed while a backslash command is still being typed should include that command on the clipboard
+   0.71 V-0084 B FAIL/fail | Ctrl+S pressed while a backslash command is still being typed should include that command in the file
+   0.44 V-0517 B PASS/pass | Switching tabs while a backslash command is being typed completes the command into the math
+   0.36 V-1598 B PASS/pass | Exporting a backup while a backslash command is being typed completes the command into the file
+
+## V-0917 A FAIL/fail | A backup whose notes are all malformed reports a read failure rather than "no new notes"
+   0.46 V-1526 C FAIL/fail | Importing a backup that contains only malformed notes reports 가져올 새 노트가 없습니다 without mentioning the skipped en
+   0.36 V-0207 A PASS/pass | Importing JSON whose app field is not simplelatex shows 백업 파일을 읽지 못했습니다
+   0.35 V-1678 C PASS/notrun | Importing a backup whose notes field is not an array shows 백업 파일을 읽지 못했습니다
+   0.34 V-0581 A PASS/pass | Importing the same backup again reports 가져올 새 노트가 없습니다 without asking
+   0.32 V-0813 C PASS/pass | Importing a JSON file whose app is not simplelatex shows 백업 파일을 읽지 못했습니다
+   0.32 V-0941 C PASS/pass | Importing a backup with version 2 shows 백업 파일을 읽지 못했습니다
+
+## V-0938 B PASS/fail | The Home key in a paragraph that contains an inline math node fails to move the caret to the start of the line
+   0.63 V-1383 B PASS/pass | The Home key in a paragraph without math moves the caret to the start of the line
+   0.52 V-0231 A RECHECK/fail | Home moves the caret to the line start even when the caret is right after an inline math node at the end of th
+   0.45 V-1724 A PASS/fail | Home moves the caret to the line start when the paragraph begins with an inline math node
+   0.45 V-0448 B PASS/notrun | The End key in a paragraph containing inline math moves the caret to the end of the line
+   0.44 V-0857 B PASS/pass | Ctrl+Shift+M at the start of a non-empty paragraph inserts the block math before that paragraph
+   0.37 V-1801 B PASS/pass | Shift+Home in a paragraph containing inline math selects from the caret back to the start of the line
+
+## V-0998 C BLOCKED/notrun | ArrowDown at the start of an empty line in a multi-line block math moves the caret to the same cell on the line below
+   0.64 V-0707 C PASS/pass | ArrowUp at the start of an empty line in a multi-line block math moves the caret to the end of the same cell o
+   0.51 V-1246 B PASS/notrun | ArrowDown from the start of an empty first-line cell moves the caret to the same cell of the second line
+   0.45 V-1296 C PASS/pass | ArrowUp from the first line of a paragraph directly below a block math enters the block math at its end
+   0.45 V-0119 B PASS/pass | ArrowDown on the last line of a block math leaves it into the paragraph below
+   0.45 V-0506 A PASS/pass | ArrowUp at the start of the second line's right cell moves the caret to the first line
+   0.41 V-0912 B PASS/pass | ArrowUp from an empty cell of the second line moves the caret to the end of the same cell on the first line
+
+## V-1009 A FAIL/fail | Typing in the editor while a menu dropdown is open closes the dropdown
+   0.64 V-1729 A PASS/pass | Clicking an open menu's title again closes its dropdown
+   0.57 V-1198 A FAIL/fail | Opening the open-note dialog with Ctrl+O closes an open menu dropdown
+   0.56 V-1727 C PASS/pass | Clicking an open menu label again closes its dropdown
+   0.48 V-1268 B PASS/pass | Escape closes an open menu
+   0.39 V-0279 A PASS/pass | Esc closes an open menu without leaving the math being edited
+   0.39 V-1739 C PASS/pass | Esc closes an open menu and the editor keeps focus
+
+## V-1022 B FAIL/pass | ArrowDown past the last item of the open-note dialog keeps the last item selected
+   0.81 V-1353 B PASS/pass | ArrowUp on the first item of the open-note dialog keeps the first item selected
+   0.77 V-1070 B PASS/pass | Clicking an item in the open-note dialog opens that note
+   0.70 V-1677 B FAIL/pass | Enter in the open-note dialog opens the selected note in a new tab to the right of the current tab
+   0.70 V-0485 B PASS/pass | Escape closes the open-note dialog and leaves focus in the editor
+   0.69 V-1424 B PASS/pass | Ctrl+O pressed while the open-note dialog is shown closes it
+   0.68 V-0744 B PASS/pass | The open-note dialog does not list an empty untitled note
+
+## V-1082 C FAIL/fail | Clicking an empty area of the tab bar while the search box has focus leaves keyboard focus nowhere
+   0.39 V-0509 C PASS/pass | Ctrl+= in the search box zooms the editor and keeps focus in the search box
+   0.39 V-1222 C PASS/pass | Pressing Ctrl+/ while the search box has focus closes the panel and returns focus to the editor
+   0.35 V-1562 B PASS/pass | F2 typed in the shortcut search box does not open the rename box
+   0.35 V-0808 C PASS/pass | Alt+N in the search box creates a new note and moves focus to the editor
+   0.34 V-0330 B PASS/pass | Clicking the empty area of the editor below the text gives the editor focus
+   0.34 V-1554 B PASS/pass | Clicking the plus button in the tab bar opens a new empty tab and keeps keyboard focus in the editor
+
+## V-1102 A FAIL/fail | Typing braket inside math produces ⟨□|□⟩ as listed in the shortcut panel
+   0.58 V-1468 C FAIL/fail | Typing braket in math, which the shortcut panel lists, should produce a single bra-ket ⟨□|□⟩
+   0.51 V-1129 B FAIL/fail | In inline math, typing braket should produce a bra-ket with a middle bar
+   0.37 V-1493 A FAIL/fail | Typing limsup inside math produces \limsup as listed in the shortcut panel
+   0.34 V-1445 A FAIL/fail | Typing liminf inside math produces \liminf as listed in the shortcut panel
+   0.34 V-0218 C PASS/pass | Typing avg in an inline math field converts it to \left\langle\placeholder{}\right\rangle
+   0.31 V-0510 A PASS/pass | Typing avg inside math produces ⟨□⟩
+
+## V-1121 B FAIL/fail | The auto title of aligned block math should be readable, but it shows raw aligned markup cut mid-word
+
+## V-1129 B FAIL/fail | In inline math, typing braket should produce a bra-ket with a middle bar
+   0.82 V-1468 C FAIL/fail | Typing braket in math, which the shortcut panel lists, should produce a single bra-ket ⟨□|□⟩
+   0.51 V-1102 A FAIL/fail | Typing braket inside math produces ⟨□|□⟩ as listed in the shortcut panel
+   0.45 V-0943 C PASS/pass | Typing ket in math converts to a ket |□⟩
+   0.44 V-1131 C PASS/pass | Typing bra in math converts to a bra ⟨□|
+   0.44 V-1025 A PASS/pass | Typing ket inside math produces |□⟩
+   0.43 V-1436 A PASS/pass | Typing bra inside math produces ⟨□|
+
+## V-1138 B FAIL/fail | In inline math, typing two slashes should produce a literal slash according to the shortcut table
+   0.42 V-0685 A FAIL/fail | Typing a//b inside math produces a literal slash a/b
+   0.36 V-0818 C FAIL/fail | Typing a//b in math should produce a plain slash a/b as configured for the // shortcut
+
+## V-1153 C FAIL/fail | The 상태 표시줄 menu item shows a check mark only while the status bar is visible
+   0.48 V-1798 A PASS/pass | Choosing 상태 표시줄 again shows the status bar again
+   0.43 V-0583 C PASS/pass | View menu → 상태 표시줄 hides the status bar, the choice survives a reload, and choosing it again shows the bar
+   0.39 V-1650 B PASS/pass | 보기 → 상태 표시줄 clicked again shows the status bar with current values
+   0.38 V-1602 A PASS/pass | The View menu item 상태 표시줄 hides the status bar and the choice survives a reload
+   0.32 V-0131 B PASS/pass | 보기 → 상태 표시줄 hides the status bar and stores the choice
+
+## V-1164 A FAIL/fail | ArrowUp in a block math that is the first block exits upward without a console error
+   0.40 V-0661 A PASS/pass | ArrowUp in a block math with a paragraph above moves the caret to the end of that paragraph
+   0.38 V-0750 A PASS/pass | ArrowUp inside an inline math exits to the text before the math
+
+## V-1170 B FAIL/fail | Pressing Tab in the editor moves keyboard focus out of the editor so the next typed characters are lost
+   0.53 V-1286 A FAIL/fail | Pressing Tab in the text editor moves the focus out of the editor so subsequently typed characters are lost
+   0.33 V-0977 A PASS/pass | Tab at the end of an inline math leaves the math, and the next typed key goes into the text after it
+   0.31 V-0043 B PASS/pass | Ctrl+M in text inserts an empty inline math node at the caret and moves keyboard focus into it
+
+## V-1191 B RECHECK/pass | Stored notes with a fractional time, a non-string title, a non-doc root or math without latex are all skipped as unreada
+   0.43 V-0473 B PASS/pass | A stored note with version 2 is skipped as unreadable
+   0.42 V-1794 B PASS/pass | A stored active tab id that is not open falls back to the first tab
+   0.42 V-0921 B PASS/pass | Missing, duplicate and non-string ids in the stored session are dropped from the tab list
+   0.42 V-0055 B PASS/pass | Several unreadable notes are counted together in one notice
+   0.42 V-0879 B PASS/pass | A non-boolean stored shortcutPanelOpen is treated as closed
+   0.39 V-1053 B PASS/pass | A stored statusBarVisible false hides the status bar on load
+
+## V-1198 A FAIL/fail | Opening the open-note dialog with Ctrl+O closes an open menu dropdown
+   0.57 V-1009 A FAIL/fail | Typing in the editor while a menu dropdown is open closes the dropdown
+   0.56 V-1729 A PASS/pass | Clicking an open menu's title again closes its dropdown
+   0.56 V-0836 C PASS/pass | Opening the settings popover closes an open open-note dialog
+   0.52 V-0229 A PASS/pass | Ctrl+O pressed again closes the open-note dialog
+   0.50 V-1570 C PASS/pass | Pressing Ctrl+O again while the open-note dialog is open closes it
+   0.49 V-1268 B PASS/pass | Escape closes an open menu
+
+## V-1274 C FAIL/fail | Typing bf in math inserts a bold-style placeholder
+   0.76 V-1343 C PASS/pass | Typing bf then F keeps the bold style on F, giving \mathbf{F}
+   0.71 V-1718 B PASS/pass | The bf shortcut keeps the bold style on the typed letter so bf F gives \mathbf{F}
+   0.65 V-0621 A PASS/pass | Typing bf then F inside math gives bold \mathbf{F}
+   0.62 V-0550 A PASS/pass | After bf F, the next letter typed inside math is not bold: \mathbf{F}x
+   0.58 V-1033 C PASS/pass | Typing bf F = m keeps only F bold and m upright italic: \mathbf{F}=m
+   0.54 V-1609 B PASS/pass | Only the letter in the bf placeholder is bold so bf F = ma gives \mathbf{F}=ma
+
+## V-1286 A FAIL/fail | Pressing Tab in the text editor moves the focus out of the editor so subsequently typed characters are lost
+   0.53 V-1170 B FAIL/fail | Pressing Tab in the editor moves keyboard focus out of the editor so the next typed characters are lost
+
+## V-1338 C FAIL/fail | Typing mm at the very start of a math field should stay as letters because units are meant to convert only right after a
+   0.84 V-0741 C FAIL/fail | Typing rad at the very start of a math field should stay as letters because units are meant to convert only ri
+   0.47 V-0090 B PASS/pass | In inline math, typing mm at the very start of an empty math field also converts it to an upright unit althoug
+   0.37 V-1356 C PASS/pass | Typing 3mm in math converts mm after the number to an upright unit
+   0.33 V-0841 A PASS/pass | Typing xmm inside math does not convert mm because it does not follow a number
+
+## V-1386 B FAIL/fail | Ctrl+S right after deleting all content of a math field names the file after the deleted math
+   0.46 V-1185 A PASS/pass | Ctrl+S while editing math includes the math and names the file after the committed auto title
+   0.44 V-0996 A PASS/pass | Characters not allowed in file names are replaced by _ in the exported file name
+   0.35 V-0376 B PASS/pass | Ctrl+S keeps Hangul characters of the title in the file name
+   0.35 V-0727 A PASS/pass | Ctrl+S downloads the note as <title>.md with the LaTeX text and one trailing newline
+   0.35 V-1083 C PASS/pass | Ctrl+S while typing in a math field commits the math first, so both the file content and the auto title includ
+   0.32 V-1725 C PASS/pass | Ctrl+S downloads the note as a .md file whose name is the title with forbidden characters replaced by _ and wh
+
+## V-1445 A FAIL/fail | Typing liminf inside math produces \liminf as listed in the shortcut panel
+   0.68 V-0668 C FAIL/fail | Typing liminf in math, which the shortcut panel lists, should produce \liminf
+   0.68 V-0219 B FAIL/fail | In inline math, typing liminf, which the shortcut panel lists, should produce \liminf
+   0.37 V-1493 A FAIL/fail | Typing limsup inside math produces \limsup as listed in the shortcut panel
+   0.34 V-1102 A FAIL/fail | Typing braket inside math produces ⟨□|□⟩ as listed in the shortcut panel
+
+## V-1468 C FAIL/fail | Typing braket in math, which the shortcut panel lists, should produce a single bra-ket ⟨□|□⟩
+   0.82 V-1129 B FAIL/fail | In inline math, typing braket should produce a bra-ket with a middle bar
+   0.58 V-1102 A FAIL/fail | Typing braket inside math produces ⟨□|□⟩ as listed in the shortcut panel
+   0.45 V-0943 C PASS/pass | Typing ket in math converts to a ket |□⟩
+   0.44 V-1131 C PASS/pass | Typing bra in math converts to a bra ⟨□|
+   0.41 V-1025 A PASS/pass | Typing ket inside math produces |□⟩
+   0.40 V-1436 A PASS/pass | Typing bra inside math produces ⟨□|
+
+## V-1478 A FAIL/pass | Deleting every character of an inline math and pressing Backspace once more removes the math node
+   0.50 V-1649 A PASS/pass | Deleting all content of a block math with Backspace and one more Backspace removes the block
+   0.35 V-0252 B PASS/pass | After deleting all content of a math field with Backspace, Ctrl+Z restores the last committed content into the
+   0.35 V-0682 B PASS/pass | Backspace in the text directly after an inline math enters the math at its end instead of deleting it
+   0.34 V-0318 A PASS/pass | Backspace from text right after an inline math enters the math instead of deleting it
+
+## V-1486 A FAIL/pass | ArrowLeft at the start of the first line of a multi-line block math exits before the block, creating a paragraph when ne
+   0.40 V-0970 C PASS/pass | Pressing Enter inside inline math exits the math to the text after it without creating a new paragraph
+   0.39 V-0612 A PASS/pass | ArrowRight at the end of the last line of a multi-line block math exits after the block
+   0.39 V-0162 C PASS/pass | ArrowRight at the end of the last line of a multi-line block math exits the block to the paragraph after it
+   0.32 V-0707 C PASS/pass | ArrowUp at the start of an empty line in a multi-line block math moves the caret to the end of the same cell o
+   0.32 V-0182 A PASS/pass | Home on the third line of a multi-line block math jumps to the start of the whole formula instead of the start
+   0.32 V-0002 B PASS/pass | ArrowLeft at the start of the first line of aligned block math leaves the math to the end of the paragraph bef
+
+## V-1492 C FAIL/pass | Reloading while a backslash command is half typed in a math field completes the command and saves it
+   0.78 V-0742 C PASS/pass | Reloading the page while a backslash command is half typed in a math field saves the typed command into the no
+   0.48 V-0150 C PASS/pass | Reloading while a math field is being edited saves the math being typed
+   0.45 V-0047 A PASS/pass | Typing \alpha then Enter completes the command and stays in the math field
+   0.44 V-0225 B FAIL/pass | Reloading the page while a backslash command is being typed saves the completed command
+   0.43 V-1088 C PASS/pass | Pressing Ctrl+M while typing a backslash command completes the command, commits it and exits the inline math
+   0.43 V-0057 B PASS/pass | Ctrl+M while typing a backslash command completes the command and leaves the math
+
+## V-1493 A FAIL/fail | Typing limsup inside math produces \limsup as listed in the shortcut panel
+   0.67 V-0826 C FAIL/fail | Typing limsup in math, which the shortcut panel lists, should produce \limsup
+   0.66 V-0754 B FAIL/fail | In inline math, typing limsup, which the shortcut panel lists, should produce \limsup
+   0.37 V-1445 A FAIL/fail | Typing liminf inside math produces \liminf as listed in the shortcut panel
+   0.37 V-1102 A FAIL/fail | Typing braket inside math produces ⟨□|□⟩ as listed in the shortcut panel
+
+## V-1526 C FAIL/fail | Importing a backup that contains only malformed notes reports 가져올 새 노트가 없습니다 without mentioning the skipped entries
+   0.46 V-0917 A FAIL/fail | A backup whose notes are all malformed reports a read failure rather than "no new notes"
+   0.43 V-0581 A PASS/pass | Importing the same backup again reports 가져올 새 노트가 없습니다 without asking
+   0.43 V-0384 B FAIL/fail | Malformed note entries in a backup should be reported, but they are skipped silently
+   0.40 V-1508 C PASS/pass | Importing a backup whose copies all have the same updatedAt as existing notes keeps the existing notes and say
+   0.39 V-1355 B PASS/pass | Importing a backup whose notes are all older or equal shows 가져올 새 노트가 없습니다 without asking
+   0.35 V-0867 C PASS/pass | Malformed notes in an otherwise valid backup are skipped silently while the valid notes are imported
+
+## V-1538 C FAIL/fail | The Tab key in the text keeps focus in the editor instead of moving it to another element
+
+## V-1551 B FAIL/fail | Ctrl+S while the tab rename box is open should export with the name being typed, but it uses the old title
+   0.49 V-0340 C PASS/pass | Ctrl+S while the rename box is open exports using the old title and leaves the rename box open with the typed 
+   0.46 V-0759 A PASS/pass | Ctrl+S pressed while the rename box is open exports with the old title
+   0.33 V-1073 B PASS/pass | Ctrl+S uses a manually set note title rather than the text of the note for the file name
+   0.33 V-0282 B PASS/pass | Alt+N while the rename box is open commits the typed name and opens a new note
+   0.31 V-0376 B PASS/pass | Ctrl+S keeps Hangul characters of the title in the file name
+   0.30 V-1381 A PASS/pass | Esc in the rename box cancels and keeps the old title
+
+## V-1574 A FAIL/fail | Typing x in A with spaces inside math produces x ∈ A
+   0.32 V-1227 A PASS/pass | Typing e^x inside math produces e^{x}
+   0.32 V-1112 A PASS/pass | Typing -> inside math produces \to
+   0.31 V-1114 A PASS/pass | Copy all drops empty paragraphs and paragraphs containing only spaces
+
+## V-1592 A FAIL/fail | Renaming to the same text as the current auto title pins it as a manual title
+
+## V-1595 A FAIL/fail | Editing a note whose stored time is in the future keeps a future modified time
+   0.55 V-0072 C PASS/pass | The modified time stored for a note only moves forward even if the stored time is in the future
+   0.41 V-0592 B PASS/pass | Editing a note whose stored time lies in the future still moves its time forward by at least one millisecond
+
+## V-1603 A FAIL/fail | Typing rm then kg inside math gives an upright unit (observed \operatorname{kg} instead of \mathrm{kg})
+   0.74 V-0463 C PASS/pass | Typing 3 rm k g produces an upright kg unit after 3
+   0.71 V-1395 A PASS/pass | Typing 5kg inside math produces the upright unit kg
+   0.62 V-0146 A PASS/pass | Typing 3km, Backspace, g inside math gives the unit kg (3\operatorname{\mathrm{kg}})
+   0.61 V-0620 C FAIL/fail | Typing rm followed by kg with nothing before produces an upright kg
+   0.59 V-1804 A PASS/pass | Typing rm then N inside math gives upright \mathrm{N}
+   0.56 V-1285 C PASS/pass | Typing 5kg in an inline math field converts it to 5\operatorname{\mathrm{kg}}
+
+## V-1617 A FAIL/fail | Ctrl+S while a \command is still being typed in math includes that command in the exported file
+   0.55 V-0413 A FAIL/fail | Copy all while a \command is still being typed in math includes that command in the copied text
+   0.37 V-0084 B FAIL/fail | Ctrl+S pressed while a backslash command is still being typed should include that command in the file
+   0.33 V-1185 A PASS/pass | Ctrl+S while editing math includes the math and names the file after the committed auto title
+   0.32 V-0996 A PASS/pass | Characters not allowed in file names are replaced by _ in the exported file name
+
+## V-1677 B FAIL/pass | Enter in the open-note dialog opens the selected note in a new tab to the right of the current tab
+   0.83 V-1070 B PASS/pass | Clicking an item in the open-note dialog opens that note
+   0.79 V-0485 B PASS/pass | Escape closes the open-note dialog and leaves focus in the editor
+   0.79 V-1424 B PASS/pass | Ctrl+O pressed while the open-note dialog is shown closes it
+   0.79 V-1353 B PASS/pass | ArrowUp on the first item of the open-note dialog keeps the first item selected
+   0.78 V-0744 B PASS/pass | The open-note dialog does not list an empty untitled note
+   0.78 V-0861 B PASS/pass | Clicking outside the open-note dialog closes it
+
+## V-1694 B FAIL/pass | Ctrl+O lists saved notes newest first with today's times as 오늘 HH:MM and older dates as M월 D일
+   0.51 V-1424 B PASS/pass | Ctrl+O pressed while the open-note dialog is shown closes it
+   0.49 V-0485 B PASS/pass | Escape closes the open-note dialog and leaves focus in the editor
+   0.49 V-1070 B PASS/pass | Clicking an item in the open-note dialog opens that note
+   0.48 V-0744 B PASS/pass | The open-note dialog does not list an empty untitled note
+   0.48 V-0861 B PASS/pass | Clicking outside the open-note dialog closes it
+   0.47 V-1353 B PASS/pass | ArrowUp on the first item of the open-note dialog keeps the first item selected
+
+## V-1704 A FAIL/pass | Choosing 어둡게 switches to the dark theme immediately and keeps the popover open
+   0.86 V-1284 C PASS/pass | Choosing 어둡게 switches to the dark theme immediately, keeps the popover open, and is saved in the session
+   0.64 V-1708 B PASS/pass | Choosing 어둡게 sets data-theme dark on the root and keeps the popover open
+   0.44 V-0016 A PASS/pass | Choosing 밝게 switches to the light theme
+   0.37 V-1582 C PASS/pass | Choosing 시스템 따름 removes the theme attribute so the page follows the operating system colour scheme
+   0.35 V-0164 A PASS/pass | The chosen theme is restored after a reload
+   0.33 V-1105 C PASS/pass | Choosing 밝게 sets the light theme with a white background
+
+## V-1724 A PASS/fail | Home moves the caret to the line start when the paragraph begins with an inline math node
+   0.68 V-0231 A RECHECK/fail | Home moves the caret to the line start even when the caret is right after an inline math node at the end of th
+   0.51 V-1383 B PASS/pass | The Home key in a paragraph without math moves the caret to the start of the line
+   0.50 V-0035 C FAIL/fail | Pressing Home right after leaving an inline math with Esc moves the caret to the start of the line
+   0.45 V-0938 B PASS/fail | The Home key in a paragraph that contains an inline math node fails to move the caret to the start of the line
+   0.34 V-1246 B PASS/notrun | ArrowDown from the start of an empty first-line cell moves the caret to the same cell of the second line
+   0.32 V-0448 B PASS/notrun | The End key in a paragraph containing inline math moves the caret to the end of the line
+
+## V-1737 A FAIL/fail | Typing inch inside math becomes \in ch because the inch unit is disabled but in still converts
+   0.52 V-1060 B PASS/pass | In inline math, typing inch (a removed unit shortcut) yields \in followed by c, h
+   0.46 V-1062 C PASS/pass | The disabled MathLive shortcut inch does not convert when typed in math (input inch), so the characters stay a
+   0.41 V-1637 B PASS/pass | In inline math, typing ch stays as the plain characters c h because that built-in shortcut is disabled
+   0.36 V-1758 A PASS/pass | Typing ch inside math stays the two letters ch because the cosh abbreviation is disabled
+   0.33 V-1456 C PASS/pass | The disabled MathLive shortcut ch does not convert when typed in math (input ch), so the characters stay as ty
+
+## V-1787 A FAIL/fail | An imported note with no content is reachable after import
+   0.39 V-0123 A PASS/pass | A backup copy of a note that is older than the local copy is not imported
+   0.36 V-1606 A PASS/pass | When a backup file holds the same note twice, the newer copy is imported
+   0.35 V-0728 A PASS/pass | Cancelling the import confirmation changes nothing
+   0.34 V-0619 A PASS/pass | A newer backup copy of the open note replaces its content in the editor

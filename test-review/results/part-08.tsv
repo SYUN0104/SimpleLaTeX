@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-0701	PASS	{"type":"doc","content":[{"type":"paragraph"}]} focus=DIV	
+V-0702	PASS	tabs=["first","*second"] dialog=["second","fifth","first"]	
+V-0703	PASS	\dot{\theta}	
+V-0704	PASS	P(abz)	
+V-0705	PASS	{"f":true,"v":"ab","s":0,"e":2}	
+V-0706	PASS	center	editor 0-1200, field 580-620
+V-0707	PASS	\begin{aligned}a&=b\\&=cZ\end{aligned}	
+V-0708	PASS	Yx	mode after ArrowDown=수식 모드
+V-0709	PASS	ii	
+V-0710	PASS	.dd exists=false	
+V-0711	PASS	y_1	synthetic composed paste on the keyboard sink (as the item says)
+V-0712	PASS	\iint	
+V-0713	PASS	\log	
+V-0714	PASS	찾는 단축키가 없습니다 h3=0	
+V-0715	PASS	["실행 취소Ctrl+Z","다시 실행Ctrl+Y","---","인라인 수식 넣기Ctrl+M","블록 수식 넣기Ctrl+Shift+M","---","전체를 LaTeX로 복사Ctrl+Shift+C"]	
+V-0716	PASS	["제곱근sqrt"]	
+V-0717	PASS	stored={"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"second"},{"type":"mathInline","attrs":{"latex":"w"}}]}]} reopened=P(second$w$) mode=문장 모드	
+V-0718	PASS	field=\sum_{\placeholder{}}^{\placeholder{}} clip=$\sum_{}^{}$	
+V-0719	PASS	mode1=문장 모드 · 노트 2개를 가져왔지만 2개는 저장하지 못했습니다 save1=저장 실패 mode2=문장 모드 save2=저장 실패	backup with p1,p2 made by the app export in a separate context
+V-0720	PASS	3\operatorname{\mathrm{kg}}	
+V-0721	PASS	\operatorname{rank}	
+V-0722	PASS	jj	
+V-0723	PASS	P(abz$y$)	
+V-0724	PASS	#272727	theme item: emulated light as the item states
+V-0725	PASS	["*제목 없음"] noteKeys=[]	
+V-0726	PASS	\alpha	
+V-0727	PASS	name=note A.md content="note A\n"	
+V-0728	PASS	저장된 노트가 없습니다	confirm dismissed: 노트 1개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다.; backup made by app export in a separate context
+V-0729	PASS	\operatorname{arsinh}	
+V-0730	PASS	\Sigma	
+V-0731	PASS	\frac{\partial\placeholder{}}{\partial\placeholder{}}	
+V-0732	PASS	unchanged=true save=저장 실패	
+V-0733	PASS	a\iff b	
+V-0734	PASS	["first","second","*"] active=tab-rename inN3=true	
+V-0735	PASS	uu	
+V-0736	MANUAL		manual-only: not executed
+V-0737	PASS	\operatorname{Im}	
+V-0738	MANUAL		manual-only: not executed
+V-0739	MANUAL		manual-only: not executed
+V-0740	PASS	\int	
+V-0741	FAIL	\mathrm{rad}	rad typed at the very start of the math converts to \mathrm{rad} (no number before it); confirmed on separate re-run
+V-0742	PASS	["x\\alpha"]	deviation: F5 key press from automation did not reload the page; used page.reload()
+V-0743	PASS	tab1=P() tab2=P(BBB)	
+V-0744	PASS	3 ["Beta","Gamma","Alpha"]	
+V-0745	PASS	th	
+V-0746	PASS	\nabla\cdot	
+V-0747	PASS	\operatorname{sgn}	
+V-0748	PASS	\dim	
+V-0749	PASS	\operatorname{arccot}	
+V-0750	PASS	P(abZ$y$)	
+V-0751	PASS	100%	
+V-0752	PASS	true	
+V-0753	PASS	$\mathrm{e}^{x}$	
+V-0754	FAIL	\lim_{\sup\to\placeholder{}}	lim converts first, so limsup gives \lim_{\sup\to\placeholder{}}; confirmed on separate re-run
+V-0755	PASS	clip="" mode=문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-0756	PASS	P(ab$zx$)	
+V-0757	PASS	name=simplelatex-backup-2026-12-05.json keys=app,version,exportedAt,notes,broken order=n3,n2,n1 broken={} settings=false	
+V-0758	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"plain $y$ text"}]}]}	
+V-0759	PASS	download=abc.md renameBox=NewName	
+V-0760	PASS	\mathbb{Z}	
+V-0761	PASS	P(preT) MB(a=b) P()	modes: 수식 모드 -> 문장 모드
+V-0762	PASS	confirm=노트 1개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다. doc=P(newer)	
+V-0763	PASS	tg	
+V-0764	PASS	\times	
+V-0765	PASS	xyz	focus after step 7=MATH-FIELD
+V-0766	MANUAL		manual-only: not executed
+V-0767	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abc"}]}]}	
+V-0768	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"z"}]}]}	
+V-0769	PASS	\frac{\placeholder{}}{\placeholder{}}	
+V-0770	PASS	notice= · 읽을 수 없는 노트 1개를 건너뛰었습니다 n9={not json list=["ok"]	
+V-0771	PASS	\Delta	
+V-0772	PASS	focusPM=true text=abc	
+V-0773	PASS	clip="v " json={"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"v "},{"type":"mathInline","attrs":{"latex":"xy"}}]}]}	
+V-0774	PASS	\left|\placeholder{}\right\rangle	
+V-0775	PASS	notice= · 노트 1개를 가져왔습니다 doc={"type":"doc","content":[{"type":"paragraph"}]} broken={"version":1,"id":"n2","title":"H","titleEdited":false,"doc":{"type":"doc","cont	
+V-0776	PASS	t	
+V-0777	PASS	^{\dagger}	
+V-0778	PASS	["abc|오늘 17:42"] MATH-FIELD	
+V-0779	PASS	100%, 90%	
+V-0780	PASS	\ln	
+V-0781	PASS	text/plain=$a+\foo$ notice= · 수식 1개에 알 수 없는 명령이 있습니다	synthetic composed copy on the keyboard sink (as the item says)
+V-0782	PASS	\csc	
+V-0783	PASS	\hat{x}+1	
+V-0784	PASS	dialog=false active=tab-rename	
+V-0785	PASS	\vec{F}=ma	
+V-0786	PASS	저장 실패 [status-cell warn] -> 자동 저장됨; note with abcd=true	
+V-0787	PASS	"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"	inserted with insertText
+V-0788	PASS	x^2	
+V-0789	PASS	uu	
+V-0790	PASS	\tilde{\placeholder{}}	
+V-0791	PASS	MATH-FIELD xy	
+V-0792	PASS	quick	deviation: F5 key press from automation did not reload the page; used page.reload()
+V-0793	PASS	110% #editor style.fontSize=16.5px computed PM=16.5px	
+V-0794	PASS	["first","Zed","*third"]	
+V-0795	PASS	["a+b"] MATH-FIELD	
+V-0796	PASS	90%	
+V-0797	PASS	P(ab) focus=DIV mode=문장 모드	
+V-0798	PASS	줄 3, 열 1	
+V-0799	FAIL	paragraph abc + extra empty paragraph; position 줄 2, 열 1	Esc on the empty block removed the block but left the empty paragraph that was created after abc; confirmed on separate re-run
+V-0800	PASS	["*0123456789012345678901234567890123456789"]	inserted with insertText

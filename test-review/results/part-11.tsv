@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-1001	PASS	abc	
+V-1002	PASS	100%; DIV.tiptap ProseMirror ProseMirror-focused	
+V-1003	PASS	\arcsin	
+V-1004	PASS	a\gg b	
+V-1005	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"hello "},{"type":"mathInline","attrs":{"latex":"x^2"}},{"type":"text","text":" world"}]},{"type":"mathBlock","attrs":{"latex":"E=mc^2"}},{"type":"paragraph","content":[{"type":"text","text":"tail"}]}]}	real Ctrl+X/Ctrl+V (env fact 1), not synthetic events
+V-1006	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"z+1"}}]}]}	
+V-1007	PASS	시스템 따름|어둡게|밝게 / 모든 노트 내보내기…|가져오기… / checked system	light scheme (theme-related)
+V-1008	PASS	mode=수식 모드; [{"type":"text","text":"a"},{"type":"mathInline","attrs":{"latex":"xyz"}},{"type":"text","text":"b"}]	
+V-1009	FAIL	.dd open; text=ab	dropdown stays open while typing; fresh separate context; FAIL confirmed on re-run
+V-1010	PASS	simplelatex-backup-2026-12-05.json; app=simplelatex v=1 exportedAt=number notes=2 broken={} popover=false	
+V-1011	PASS	ab,*제목 없음; DIV.tiptap ProseMirror ProseMirror-focused	
+V-1012	PASS	*제목 없음; 100%	valid note n1 constructed as title n1, text x
+V-1013	MANUAL		Manual-only: yes
+V-1014	PASS	MATH-FIELD inBlock=true; {"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":"xy"}},{"type":"paragraph"}]}	
+V-1015	PASS	*first,second,third; {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"first"}]}]}; tiptap ProseMirror ProseMirror-focused	
+V-1016	PASS	문장 모드 · 읽을 수 없는 노트 1개를 건너뛰었습니다; key kept	
+V-1017	PASS		
+V-1018	PASS	\epsilon	
+V-1019	PASS	\cosh	
+V-1020	PASS	\nabla	
+V-1021	PASS	\operatorname{arcsinh}	
+V-1022	FAIL	Alpha	expected Gamma; list order Beta,Gamma,Alpha; fresh separate context; FAIL confirmed on re-run
+V-1023	PASS	[{"type":"mathInline","attrs":{"latex":"x"}},{"type":"text","text":"y"}]	
+V-1024	PASS	x>\twoheadrightarrow	
+V-1025	PASS	\left|\placeholder{}\right\rangle	
+V-1026	PASS	MATH-FIELD; 수식 모드	
+V-1027	PASS	\operatorname{lcm}	
+V-1028	PASS	 · 읽을 수 없는 노트 1개를 건너뛰었습니다	
+V-1029	PASS	$\unicode{"24}$; 문장 모드 · 수식 1개에 알 수 없는 명령이 있습니다	
+V-1030	PASS	["Named"]	
+V-1031	PASS	새 노트 (Alt+N)	
+V-1032	PASS	\sin	
+V-1033	PASS	\mathbf{F}=m	
+V-1034	PASS	테마|시스템 따름[x][on]|어둡게|밝게|---|백업|모든 노트 내보내기…|가져오기…	light scheme (theme-related)
+V-1035	PASS	\lambda	
+V-1036	PASS	줄 1, 열 6	
+V-1037	PASS	\propto	
+V-1038	PASS	\psi	
+V-1039	PASS	1	seeded note bbb (title B)
+V-1040	PASS	줄 1, 열 5; 수식 모드	
+V-1041	PASS	\sqrt2	
+V-1042	PASS	문장 모드 · 수식 1개에 알 수 없는 명령이 있습니다	
+V-1043	PASS	My	
+V-1044	PASS	파일새 노트Alt+N노트 열기Ctrl+O이름 바꾸기F2파일로 내보내기Ctrl+S노트 삭제	
+V-1045	PASS	doc $\mathbf{F}$; 문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-1046	PASS	\mathbb{N}	
+V-1047	PASS	x^{\dagger}	
+V-1048	PASS	\operatorname{Re}	
+V-1049	PASS	*abc; abc	confirm dialog dismissed by handler
+V-1050	PASS	abc $x^2$; 문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-1051	PASS	*A,B; dialog=0	
+V-1052	PASS	 · 전체를 LaTeX로 복사했습니다 -> null	
+V-1053	PASS	0	
+V-1054	PASS	MATH-FIELD ''; mathBlock latex ''	
+V-1055	PASS	{"tl":549.7999877929688,"tr":699.7999877929688,"bl":0,"br":700,"sl":983.2000122070312}	
+V-1056	PASS	abcdefghijabcdefghijabcdefghijabcdefghij	
+V-1057	PASS	["line1","line2"]	
+V-1058	PASS	E=mc^2	
+V-1059	PASS	download=null; focus in search=true	
+V-1060	PASS	\in ch	
+V-1061	MANUAL		Manual-only: yes
+V-1062	PASS	\in ch	
+V-1063	PASS	\left(\right)	
+V-1064	PASS	\coth	
+V-1065	PASS	50%; 7.5px	
+V-1066	PASS	a\equiv b	
+V-1067	PASS	\nabla^{2}	
+V-1068	PASS	\begin{aligned}a&=b+c\\&\end{aligned}	
+V-1069	PASS	ab	
+V-1070	PASS	제목 없음,*Beta	
+V-1071	PASS	t\n\n$$\begin{aligned} {a=b} &=c \\ d &=e \end{aligned}$$	first run compared without CRLF normalisation (harness issue); Windows clipboard returned CRLF; compared after CRLF->LF; fresh separate context; failed in first batch run, passed on re-run
+V-1072	PASS	a\approx b	
+V-1073	PASS	S.md	
+V-1074	PASS	dialog=0; ab	
+V-1075	PASS	latex=\sqrt{\placeholder{}}; clip=$\sqrt{}$	
+V-1076	PASS	\phi	
+V-1077	PASS	줄 2, 열 4	
+V-1078	PASS	abc -> abcdef	
+V-1079	PASS	a=bx	
+V-1080	PASS	first,*second,third	
+V-1081	PASS	$y+1$	
+V-1082	FAIL	BODY.; editor text=''	focus left nowhere (BODY); fresh separate context; FAIL confirmed on re-run
+V-1083	PASS	y=2.md; "$y=2$\n"; MATH-FIELD	
+V-1084	PASS	\tan	
+V-1085	PASS	$\mathrm{kg}$	
+V-1086	PASS	pre=*제목 없음; renameFocused=true; tabs=NN,*Z	fresh separate context; first run hit an automation error; script fixed and re-run
+V-1087	PASS	dialog=0; a,*제목 없음	
+V-1088	PASS	[{"type":"mathInline","attrs":{"latex":"x\\beta"}},{"type":"text","text":"t"}]; 문장 모드	
+V-1089	PASS	settings=false; renameFocused=true	
+V-1090	PASS	$a$	
+V-1091	PASS	\vec{F}\times B	
+V-1092	PASS	실행 취소 Ctrl+Z|다시 실행 Ctrl+Y|---|인라인 수식 넣기 Ctrl+M|블록 수식 넣기 Ctrl+Shift+M|---|전체를 LaTeX로 복사 Ctrl+Shift+C	
+V-1093	PASS	\arccos	
+V-1094	PASS	function; openIds=["97a0f11b-a1b9-4ba2-95fe-d367404c1dd4"] active=97a0f11b-a1b9-4ba2-95fe-d367404c1dd4; list=[]	
+V-1095	PASS	\vartheta	
+V-1096	PASS	\alpha	
+V-1097	PASS	\angle	
+V-1098	PASS	count=0; defaultPrevented=true; download=null	
+V-1099	PASS	$x^2{}^{\circ}$; 문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-1100	PASS	 · 노트 2개를 가져왔지만 2개는 저장하지 못했습니다; 저장 실패	confirm dialog (if any) accepted as "Click OK"

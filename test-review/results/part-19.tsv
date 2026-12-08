@@ -1,0 +1,35 @@
+id	verdict	actual	note
+V-1801	PASS	{"type":"text","anchor":6,"head":1} active=DIV.tiptap ProseMirror ProseMirror-focused	
+V-1802	PASS	tabs=["*My"] text=abcd stored title=My titleEdited=true	
+V-1803	PASS	$\frac{1}{2}$	real Ctrl+C (manual form of step 4, not the synthetic event); focus before Ctrl+A=MATH-FIELD
+V-1804	PASS	\mathrm{N}	
+V-1805	PASS	mode=문장 모드 · 읽을 수 없는 노트 1개를 건너뛰었습니다 tabs=["*제목 없음"] keyUnchanged=true	
+V-1806	PASS	{"prevented":false,"text":"","target":"tiptap ProseMirror ProseMirror-focused"}	synthetic copy event as the step states
+V-1807	PASS	clip="t" active=MATH-FIELD doc={"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"t"},{"type":"mathInline","attrs":{"latex":"x"}}]}]}	
+V-1808	PASS	rgb(255, 255, 255)	OS colour scheme light (not stated); app theme dark from session
+V-1809	PASS	\operatorname*{\mathrm{arg~max}}_{\placeholder{}}	
+V-1810	PASS	a\mp b	
+V-1811	PASS	3k	
+V-1812	PASS	새 노트 Alt+N | 노트 열기 Ctrl+O | 이름 바꾸기 F2 | 파일로 내보내기 Ctrl+S | 실행 취소 Ctrl+Z | 다시 실행 Ctrl+Y | 전체를 LaTeX로 복사 Ctrl+Shift+C | 선택 영역을 LaTeX로 복사 Ctrl+C	panel opened with Ctrl+/ for the precondition
+V-1813	PASS	settings=0 dialog=1	
+V-1814	PASS	h1=30.0 h2=45.0 ratio=1.50	
+V-1815	PASS	\ell	
+V-1816	MANUAL		
+V-1817	PASS	t\n\n$$\begin{aligned} &a+b \\ &c \end{aligned}$$	OS clipboard read back CRLF line ends (Windows); the app wrote LF exactly (captured writeText/copy-event text)
+V-1818	PASS	active=MATH-FIELD dd=0	
+V-1819	PASS	clip=$\foo$ notice=" · 수식 1개에 알 수 없는 명령이 있습니다"	
+V-1820	PASS	\operatorname{sgn}	
+V-1821	PASS	$a$	
+V-1822	PASS	["a=b"]	
+V-1823	PASS	100%	
+V-1824	PASS	a	
+V-1825	PASS	\frac{\vec{F}}{m}	
+V-1826	PASS	\vec{2}	
+V-1827	PASS	prevented=true data={"content":[{"type":"paragraph","content":[{"type":"text","text":"llo "},{"type":"mathInline","attrs":{"latex":"x^2"}},{"type":"text","text":" world"}]},{"type"	selection {"type":"text","anchor":3,"head":20}; synthetic copy event as the step states
+V-1828	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]}]}	
+V-1829	PASS	keys=false	panel opened with Ctrl+/ for the precondition
+V-1830	PASS	str	
+V-1831	PASS	["*A"]	
+V-1832	PASS	text=ab save=저장 실패	pageerrors=0; separate context with init script
+V-1833	PASS	\chi	
+V-1834	PASS	lb	

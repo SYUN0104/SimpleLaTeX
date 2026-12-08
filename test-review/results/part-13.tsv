@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-1201	MANUAL		Manual-only: yes
+V-1202	PASS	aline1|line2 $x$	real clipboard + Ctrl+V
+V-1203	PASS	제목 없음.md; "\n"	name read from download.suggestedFilename (env fact 3)
+V-1204	PASS	\min	
+V-1205	PASS	$\unicode{"D800}$; 문장 모드 · 수식 1개에 알 수 없는 명령이 있습니다	
+V-1206	PASS	\left\lbrack\right\rbrack	
+V-1207	PASS	NN,*제목 없음	
+V-1208	PASS	\begin{bmatrix}\placeholder{} & \placeholder{}\\ \placeholder{} & \placeholder{}\end{bmatrix}	
+V-1209	MANUAL		Manual-only: yes
+V-1210	PASS	a\\\$b	
+V-1211	PASS	\operatorname{arctanh}	
+V-1212	PASS	dx	
+V-1213	PASS	settings=false; a,*제목 없음	
+V-1214	PASS	*제목 없음; list kept	note n1 built as titleEdited true, text kept
+V-1215	PASS	data-theme=(none); session theme=system	light scheme (theme item)
+V-1216	PASS	$\mathrm{e}^{x}$; 문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-1217	PASS	undo: {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]}]}; redo: {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"},{"type":"mathInline","attrs":{"latex":"xyz"}}]}]}; focus DIV	
+V-1218	PASS	*x	
+V-1219	PASS	settings=false; dialog=true	
+V-1220	PASS	0 page errors	Windows clipboard returned CRLF; compared after CRLF->LF
+V-1221	PASS	100%; 15px	
+V-1222	PASS	.keys=false; DIV.tiptap ProseMirror ProseMirror-focused	
+V-1223	PASS	수식 모드 · 영문으로 전환하세요 -> 수식 모드	
+V-1224	PASS	settings=false	
+V-1225	PASS	{"type":"doc","content":[{"type":"paragraph"}]}; sel {"type":"text","anchor":1,"head":1}; DIV	
+V-1226	PASS	\nabla\times	
+V-1227	PASS	e^{x}	
+V-1228	PASS	t\n\n$$\begin{aligned} a &=b \\ &=c \end{aligned}$$	Windows clipboard returned CRLF; compared after CRLF->LF
+V-1229	PASS	ii	
+V-1230	PASS	찾는 단축키가 없습니다; h3 total 0, visible 0	
+V-1231	PASS	\times	
+V-1232	PASS	\dot{\placeholder{}}	
+V-1233	PASS	NN	
+V-1234	PASS	\parallel	
+V-1235	PASS	rename=0; *imported; imp; DIV.tiptap ProseMirror ProseMirror-focused	dialogs: confirm:노트 1개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다. (accepted)
+V-1236	PASS	a\\$x$	
+V-1237	PASS	\alpha	
+V-1238	PASS	3\operatorname{\mathrm{km}}	
+V-1239	PASS	\operatorname*{\mathrm{arg~min}}_{\placeholder{}}	
+V-1240	PASS	step5 value='' inputFocused=true; step8 DIV.tiptap ProseMirror ProseMirror-focused text=ab	
+V-1241	PASS	\inf	
+V-1242	PASS	["tab-rename","second",0,6]; first,*Renamed,third; tiptap ProseMirror ProseMirror-focused; stored Renamed/true	
+V-1243	PASS	clip=''; notice= · 전체를 LaTeX로 복사했습니다	
+V-1244	PASS	$$c=d$$	real Ctrl+C, read via navigator.clipboard.readText()
+V-1245	PASS	\overset{?}{=}	
+V-1246	PASS	\begin{aligned} & x+1\\  & =2\end{aligned} -> \begin{aligned} & x+1\\  & Q=2\end{aligned}	
+V-1247	PASS	["","two","one"]	
+V-1248	PASS	\xi	
+V-1249	PASS	"one\n\ntwo"; 문장 모드 · 전체를 LaTeX로 복사했습니다	Windows clipboard returned CRLF; compared after CRLF->LF
+V-1250	PASS	\operatorname{erf}	
+V-1251	PASS	t\n\n$$\begin{aligned} a &=b \\ c &\overset{def}{=}d \end{aligned}$$	Windows clipboard returned CRLF; compared after CRLF->LF
+V-1252	PASS	50%	
+V-1253	PASS	dialog=false	
+V-1254	PASS	x; 수식 모드 · 영문으로 전환하세요	
+V-1255	PASS	\theta	
+V-1256	PASS	tab-rename / tab-rename; first,*NnX; dialog=false	
+V-1257	PASS	\infty	
+V-1258	PASS	제목 없음,*제목 없음	
+V-1259	PASS	tabs=1; dialog=false	
+V-1260	MANUAL		Manual-only: yes
+V-1261	PASS	x^2+y	
+V-1262	PASS	\operatorname{tr}	
+V-1263	MANUAL		Manual-only: yes
+V-1264	PASS	\dot{\placeholder{}}	
+V-1265	PASS	[{"type":"mathBlock","attrs":{"latex":"c=d"}},{"type":"paragraph"}]	
+V-1266	PASS	vv	
+V-1267	PASS	줄 1, 열 1 | 0자 | 문장 모드 | 100% | 자동 저장됨	
+V-1268	PASS	0	
+V-1269	PASS	5\operatorname{\mathrm{cm}}; $5\mathrm{cm}$	
+V-1270	PASS	\omega	
+V-1271	PASS	\operatorname{arccoth}	
+V-1272	PASS	hs.md; "hs\n"; dialog=1	
+V-1273	PASS	\mathbb{R}	
+V-1274	FAIL	\bm{\placeholder{}}	expected \mathbf{\placeholder{}}; re-run in fresh separate context; FAIL confirmed on re-run
+V-1275	PASS	ee	
+V-1276	PASS	100%	
+V-1277	PASS	AA	
+V-1278	PASS	a=b	
+V-1279	PASS	broken={bad; n9 title=fixed	dialogs: confirm:노트 1개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다. (accepted)
+V-1280	MANUAL		Manual-only: yes
+V-1281	PASS	\inf	
+V-1282	PASS	\ell	
+V-1283	PASS	자동 저장됨; updatedAt 1700000001000 -> 1700000001000	
+V-1284	PASS	dark; rgb(39, 39, 39); true; dark	light OS scheme (theme item)
+V-1285	PASS	5\operatorname{\mathrm{kg}}	
+V-1286	FAIL	focus BODY.; text "ab"	re-run in fresh separate context; FAIL confirmed on re-run
+V-1287	PASS	\begin{pmatrix}\placeholder{} & \placeholder{}\\ \placeholder{} & \placeholder{}\end{pmatrix}	
+V-1288	PASS	\sigma	
+V-1289	PASS	abcd	
+V-1290	MANUAL		Manual-only: yes
+V-1291	PASS	\Psi	
+V-1292	PASS	title quick; doc quick	
+V-1293	PASS	$a$	
+V-1294	PASS	DIV; 문장 모드; 줄 1, 열 2; [{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"q+r"}}]}]	
+V-1295	PASS	*제목 없음	
+V-1296	PASS	pos after ArrowDown 줄 2, 열 2; mode 수식 모드; latex xY	
+V-1297	PASS	abc	
+V-1298	PASS	list w,Other; tabs w,*Other; {"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"w"}}]}]}	
+V-1299	PASS	tg	
+V-1300	PASS	\equiv	

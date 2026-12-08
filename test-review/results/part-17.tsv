@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-1601	PASS	SimpleLaTeX / ko	ran in one-window mode (shared page)
+V-1602	PASS	status before=false after=false flag=false	ran in one-window mode (shared page)
+V-1603	FAIL	field=\operatorname{kg} clip=$\operatorname{kg}$	value is \operatorname{kg}, clipboard $\operatorname{kg}$; same on re-run
+V-1604	PASS	name=hello.md content="hello\n" dd=false	ran in one-window mode (shared page)
+V-1605	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"x"}}]}]} active=MATH-FIELD	
+V-1606	PASS	confirm=노트 1개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다. storedText=b	backup: two n1 entries (a at 1700000000000, b at +1000); ran in one-window mode (shared page)
+V-1607	PASS	\left\lbrack\right\rbrack	
+V-1608	PASS	latex=\begin{aligned}&x+1\\y&<2\end{aligned} clip=$$\begin{aligned} &x+1 \\ y &<2 \end{aligned}$$	
+V-1609	PASS	\mathbf{F}=ma	
+V-1610	PASS	{"n1":"OLD","n9":"{bad"}	
+V-1611	PASS	$1$	real Ctrl+C (not synthetic event)
+V-1612	PASS	\Gamma	
+V-1613	PASS	x_1	
+V-1614	PASS	h1=30.0 h2=45.0 ratio=1.50 zoom=150%	
+V-1615	PASS	\beta	
+V-1616	PASS	alph	
+V-1617	FAIL	name=a+.md content="$a+$\n"	exported a+.md with content $a+$\n; the \beta being typed is missing; same on re-run
+V-1618	PASS	lb	
+V-1619	PASS	tabs=["*A1"] inList=false inStorage=false	
+V-1620	PASS	\int	
+V-1621	PASS	""	panel opened with Ctrl+/ for the precondition
+V-1622	PASS	\mp	
+V-1623	PASS	실행 취소 Ctrl+Z | 다시 실행 Ctrl+Y | — | 인라인 수식 넣기 Ctrl+M | 블록 수식 넣기 Ctrl+Shift+M | — | 전체를 LaTeX로 복사 Ctrl+Shift+C	
+V-1624	PASS	["simplelatex:note:n1","simplelatex:note:n6","simplelatex:session"]	
+V-1625	PASS	100% -> 90%	
+V-1626	PASS	\begin{bmatrix}\placeholder{} & \placeholder{}\\ \placeholder{} & \placeholder{}\end{bmatrix}	
+V-1627	PASS	\Delta	
+V-1628	PASS	file=x.md content="x\n" dialogs=0 active=DIV.tiptap ProseMirror ProseMirror-focused	
+V-1629	PASS	줄 2, 열 6	
+V-1630	PASS	["*A","B"] {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"A"}]}]}	
+V-1631	PASS	["first","second","*제목 없음","third"] dd=false	
+V-1632	PASS	f^{\prime\prime}	
+V-1633	PASS	{"theme":null,"keys":false,"status":false} zoom=120%	
+V-1634	PASS	$x$	
+V-1635	PASS	$A$	
+V-1636	PASS	\varepsilon	
+V-1637	PASS	ch	
+V-1638	PASS	{"cls":"tab-rename","v":"first","s":0,"e":5} tabs=["*","second","third"]	
+V-1639	MANUAL		
+V-1640	PASS	\det	
+V-1641	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"x"}},{"type":"text","text":"b"}]}]}	
+V-1642	PASS	\rho	
+V-1643	PASS	\eta	
+V-1644	PASS	MATH-FIELD value=xy	
+V-1645	PASS	3\operatorname{\mathrm{km}}	
+V-1646	PASS	줄 2, 열 1 {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]},{"type":"paragraph"}]}	
+V-1647	PASS	\iiint	
+V-1648	PASS	["*제목 없음"]	
+V-1649	PASS	{"type":"doc","content":[{"type":"paragraph"}]} active=DIV.tiptap ProseMirror ProseMirror-focused	
+V-1650	PASS	줄 1, 열 3 | 2자	
+V-1651	PASS	{"version":1,"openTabIds":["441711fa-87ec-4742-9be3-d26621a3f8d9"],"activeTabId":"441711fa-87ec-4742-9be3-d26621a3f8d9","zoom":100,"theme":"system","shortcutPanelOpen":false,"statusBarVisible":true}	
+V-1652	PASS	["인라인 수식 넣기 (Ctrl+M)","블록 수식 넣기 (Ctrl+Shift+M)","전체를 LaTeX로 복사 (Ctrl+Shift+C)","단축키 일람 (Ctrl+/)","설정"]	
+V-1653	PASS	\alpha	
+V-1654	PASS	t\n\n$$\begin{aligned} a &=b \\ pq &=r \end{aligned}$$	first run compared the raw Windows read-back (CRLF) and failed; re-run: OS clipboard read back CRLF line ends, the app wrote the expected LF text exactly (captured writeText argument)
+V-1655	PASS	["ab","*제목 없음"] text="" active=tiptap ProseMirror ProseMirror-focused	
+V-1656	PASS	dt	
+V-1657	PASS	\begin{aligned}\sum_{i=1}^{n}x&=y\\&\end{aligned}	
+V-1658	PASS	clip=v $a+b$ active=MATH-FIELD value=a+b	
+V-1659	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]}]}	
+V-1660	PASS	\partial	
+V-1661	PASS	\nu	
+V-1662	PASS	open menu=파일	파일 stays open on hover over 보기 (as coded)
+V-1663	PASS	" $x^2$ end"	real Ctrl+C (not synthetic event)
+V-1664	PASS	mode=문장 모드 pos=줄 2, 열 1 latex=x	
+V-1665	PASS	pos1=줄 1, 열 2 mode=수식 모드 latex=zxy	
+V-1666	PASS	{"prevented":false,"text":""}	synthetic copy event as the step states
+V-1667	PASS	>\twoheadrightarrow	
+V-1668	PASS	field=\bmod\placeholder{} clip=$\bmod$	
+V-1669	PASS	null	confirm: "secondq" 노트를 영구 삭제할까요? 되돌릴 수 없습니다.
+V-1670	PASS	active=MATH-FIELD value=x json={"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"x"}}]}]}	
+V-1671	PASS	latex=x+1 fieldValue=x+1	
+V-1672	PASS	\operatorname*{\mathrm{arg~max}}_{\placeholder{}}	
+V-1673	PASS	3\operatorname{\mathrm{mm}}	
+V-1674	PASS	active=DIV.tiptap ProseMirror ProseMirror-focused sel={"type":"text","anchor":7,"head":7}	
+V-1675	PASS	{"html":"","types":["text/plain","application/x-simplelatex+json"]}	synthetic copy event (the step's automation form)
+V-1676	MANUAL		
+V-1677	FAIL	["제목 없음","*Alpha"] doc={"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"alpha text"}]}]} dialog=false active=tiptap ProseMirror ProseMirror-focused	list order is Beta, Gamma, Alpha (newest first), so two ArrowDowns open Alpha instead of Gamma; same on re-run
+V-1678	PASS	백업 파일을 읽지 못했습니다	
+V-1679	PASS	\operatorname{erf}	
+V-1680	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"fallback"}]}]} errors=0	
+V-1681	PASS	mode=문장 모드 · 수식 1개에 알 수 없는 명령이 있습니다 clip="$x\\tag{1}$\r\n\r\n$$y\\tag{2}$$"	
+V-1682	PASS	open-dialog=false	
+V-1683	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"a"}]}]} active=DIV.tiptap ProseMirror ProseMirror-focused	
+V-1684	PASS	nn	
+V-1685	PASS	["Empty"]	
+V-1686	PASS	$\left(x\right)$	
+V-1687	PASS	xrad	
+V-1688	PASS	confirm=노트 2개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다. notice=노트 2개를 가져왔습니다 tabs=["*제목 없음"] list=["Imp Two","Imp One"]	backup with notes x1 "Imp One", x2 "Imp Two"
+V-1689	PASS	open-dialog=false	
+V-1690	PASS	{"title":"K","l":649.7999877929688,"r":799.7999877929688,"bl":0,"br":800} K outside before=true	
+V-1691	MANUAL		
+V-1692	PASS	\Omega	
+V-1693	PASS	mode=문장 모드 · 가져올 새 노트가 없습니다 text=local dialogs=0	
+V-1694	FAIL	[{"cls":"open-item sel","title":"Beta","time":"오늘 18:00"},{"cls":"open-item","title":"Gamma","time":"1월 14일"},{"cls":"open-item","title":"Alpha","time":"12월 1일"}]	order is Beta, Gamma, Alpha (expected Beta, Alpha, Gamma); Beta 오늘 HH:MM and sel OK; dates show 1월 14일 / 12월 1일 because the machine time zone is America/Los_Angeles (item assumes a zone where they are 1월 15일 / 12월 2일); same on re-run
+V-1695	PASS	AAA/BBB focus=tiptap ProseMirror ProseMirror-focused,tiptap ProseMirror ProseMirror-focused	
+V-1696	PASS	dt	
+V-1697	PASS	$\mathrm{d} x\mathrm{e}\mathrm{i}$	
+V-1698	PASS	\begin{aligned}a & =b\\  & x\end{aligned}	
+V-1699	PASS	settings=false dialog=true	
+V-1700	PASS	3\operatorname{\mathrm{cm}}	

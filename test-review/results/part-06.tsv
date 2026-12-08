@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-0501	PASS	$\begin{aligned}a&=b\end{aligned}+c$	
+V-0502	PASS	$q$	
+V-0503	PASS	["*first","second","third"]	
+V-0504	PASS	P()	JSON recorded
+V-0505	PASS	["first","*second","third"] focus=tiptap ProseMirror ProseMirror-focused	dialog=confirm:"second" 노트를 영구 삭제할까요? 되돌릴 수 없습니다.
+V-0506	PASS	\begin{aligned}a & q=b\\  & =\end{aligned}	json latex=\begin{aligned}a & q=b\\  & =\end{aligned}
+V-0507	PASS	\cot g	
+V-0508	PASS	["first","*secondZ"]	
+V-0509	PASS	110% INPUT.	
+V-0510	PASS	\left\langle\placeholder{}\right\rangle	
+V-0511	PASS	dx	
+V-0512	PASS	110%,90%,100%	
+V-0513	PASS	$x^{\circ}$	
+V-0514	PASS	단축키 일람 | Ctrl+/; 확대 | Ctrl++; 축소 | Ctrl+-; 원래 크기 | Ctrl+0; 확대·축소 | Ctrl+휠	
+V-0515	PASS	["x","*제목 없음"] focus=DIV.tiptap ProseMirror ProseMirror-focused	
+V-0516	PASS	P() | 문장 모드 · 노트를 읽지 못해 빈 노트로 열었습니다 (원본은 보관)	
+V-0517	PASS	P(B$\pi$)	
+V-0518	PASS	\exists	
+V-0519	FAIL	103 of 104 rows produce the named construct; 브라켓 braket -> \left\langle\left|\placeholder{}\right\rangle\right|	braket: bra converts first and ket nests inside it (malformed bra-ket); confirmed in a separate re-run. 단위 row trigger mm typed alone gives \operatorname{mm}. Full list in v2/scratch/v0519.tsv
+V-0520	PASS	저장된 노트가 없습니다	
+V-0521	PASS	1 focus=DIV.tiptap ProseMirror ProseMirror-focused; 0	
+V-0522	PASS	\operatorname{csch}	
+V-0523	MANUAL		manual-only: not executed
+V-0524	PASS	저장 중…/저장 중…/자동 저장됨; noteKeys 0->1; total keys 1->1->2	
+V-0525	PASS	and \\$x$	
+V-0526	PASS	{"v":"ab","f":true}	
+V-0527	PASS	field=\begin{pmatrix}\placeholder{} & \placeholder{}\\ \placeholder{} & \placeholder{}\end{pmatrix} clip=$\begin{pmatrix} & \\  & \end{pmatrix}$	
+V-0528	PASS	P($z+1$)	
+V-0529	PASS	MB() P() MATH-FIELD 수식 모드 mbmf=true	
+V-0530	PASS	text=저장된 노트가 없습니다 dialogAfter=false	
+V-0531	PASS	undo=a (MATH-FIELD) redo=ab (MATH-FIELD)	
+V-0532	PASS	\operatorname{lcm}	
+V-0533	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"a "},{"type":"mathInline","attrs":{"latex":"\\alpha"}},{"type":"text","text":" b"}]}]}	
+V-0534	PASS	jj	
+V-0535	PASS	130% 19.5px	deviation: key auto-repeat simulated by 3 keydown(Equal) with Ctrl held (2nd/3rd have repeat=true)
+V-0536	PASS	["first","second","*fourth","third"]	
+V-0537	PASS	MB(a) P() MB(b) P()	after ArrowUp: MATH-FIELD b
+V-0538	PASS	\begin{aligned}a & =b\\  & =q\\  & =c\end{aligned}	
+V-0539	PASS	\frac{\vec{F}}{m}	
+V-0540	PASS	P(hel) MB(y) P(lo)	
+V-0541	PASS	110% 16.5px	
+V-0542	FAIL	after 1st: P(ab); after 2nd: P()	first Ctrl+Z left 'ab' (spent on the invisible empty-math insert/delete); second Ctrl+Z removed ab. Confirmed on separate re-run
+V-0543	PASS	1	
+V-0544	PASS	\vec{\placeholder{}}	
+V-0545	PASS	\therefore	
+V-0546	PASS	P(one) P(two$x$)	
+V-0547	MANUAL		manual-only: not executed
+V-0548	PASS	$$\begin{aligned} \frac{a=1}{2}+b &=c \\ &=d \end{aligned}$$	
+V-0549	PASS	\Theta	
+V-0550	PASS	\mathbf{F}x	
+V-0551	PASS	vv	
+V-0552	PASS	\parallel	
+V-0553	PASS	ft	
+V-0554	PASS	''	
+V-0555	PASS	1st: '' INPUT; 2nd: DIV.tiptap ProseMirror ProseMirror-focused	
+V-0556	PASS	P(hello$x$)	
+V-0557	PASS	["A","*B"] dialog=false	
+V-0558	PASS	f^{\prime\prime}	
+V-0559	PASS	MB(x) P()	
+V-0560	PASS	["Named|오늘 17:22"]	
+V-0561	PASS	P(fallback)	no page errors
+V-0562	PASS	MB(y) P() MATH-FIELD	
+V-0563	PASS	settings exists=false	
+V-0564	PASS	["보기"]	first run's check read the whole menu textContent (dropdown included); re-run with the label text only
+V-0565	PASS	\int_{\placeholder{}}^{\placeholder{}}	
+V-0566	PASS	\bmod\placeholder{}	
+V-0567	PASS	문장 모드 · 복사하지 못했습니다	
+V-0568	PASS	\cos	
+V-0569	PASS	\dim	
+V-0570	PASS	MATH-FIELD	
+V-0571	PASS	\sup set	
+V-0572	PASS	0	
+V-0573	PASS	 · 읽을 수 없는 노트 1개를 건너뛰었습니다	
+V-0574	PASS	\operatorname{artanh}	
+V-0575	PASS	단축키 일람 | Ctrl+/; 확대 | Ctrl++; 축소 | Ctrl+-; 원래 크기 | Ctrl+0; 확대·축소 | Ctrl+휠	
+V-0576	PASS	$$\begin{aligned} &x+y \\ &z \end{aligned}$$	
+V-0577	PASS	P(ab$x$c) DIV	
+V-0578	PASS	P(ab)	
+V-0579	PASS	wz	
+V-0580	PASS	keys shown=true	
+V-0581	PASS	notice2= · 가져올 새 노트가 없습니다; dialogs after step5=0	first import notice= · 노트 2개를 가져왔습니다; b.json created by exporting a 2-note backup from a separate context
+V-0582	PASS	P(abQ)	
+V-0583	PASS	false,false,true	deviation: F5 key press did not reload in automation; used page.reload()
+V-0584	PASS	\forall	
+V-0585	PASS	\Xi	
+V-0586	PASS	th	
+V-0587	PASS	zq	
+V-0588	PASS	\begin{aligned}ab&=cd\\&\end{aligned}	
+V-0589	FAIL	after 1st Ctrl+Z: 'ab'; after 2nd: empty	first Ctrl+Z did nothing visible; confirmed on separate re-run
+V-0590	PASS	100%	
+V-0591	MANUAL		manual-only: not executed
+V-0592	PASS	updatedAt=9000000000001 time=3월 14일	
+V-0593	PASS	\sim	
+V-0594	PASS	focus=DIV maths=["\\alpha"]	
+V-0595	PASS	["*제목 없음"] 100%	
+V-0596	PASS	before=12px,12px,11px after=12px,12px,11px	zoom=150%
+V-0597	PASS	save=자동 저장됨 noteKeyWithVis=true	hidden simulated via defineProperty(visibilityState)+visibilitychange (as the item allows)
+V-0598	PASS	xy	
+V-0599	PASS	\Rightarrow	
+V-0600	PASS	"a$x$\n\nb"	first run compared the OS clipboard readback, which has CRLF line ends; re-run compared the text the app wrote to the clipboard (LF), exact match

@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-1301	PASS	clip=seed; notice=null; mode=문장 모드	
+V-1302	PASS	\begin{aligned}a & =b\\  & =c\end{aligned} -> \begin{aligned}a & =b\\  & =c\end{aligned}	
+V-1303	PASS	1 downloads	key auto-repeat simulated with CDP keydown events flagged autoRepeat (about 1 s)
+V-1304	PASS	n1.md: "$\\foo$\n"; 문장 모드 · 수식 1개에 알 수 없는 명령이 있습니다	
+V-1305	PASS	MATH-FIELD abc; [{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"abc"}}]}]	
+V-1306	PASS	[{"type":"paragraph","content":[{"type":"text","text":"ab"}]},{"type":"paragraph","content":[{"type":"text","text":"cd"}]},{"type":"mathBlock","attrs":{"latex":""}},{"type":"paragraph"}]; focus in block=true	
+V-1307	PASS	MATH-FIELD; [{"type":"paragraph","content":[{"type":"text","text":"ab"},{"type":"mathInline","attrs":{"latex":"x"}}]}]	
+V-1308	MANUAL		Manual-only: yes
+V-1309	PASS	MATH-FIELD ''	
+V-1310	PASS	cost \$5	
+V-1311	PASS	ctg	
+V-1312	PASS	\frac{\mathrm{d}\placeholder{}}{\mathrm{d}\placeholder{}}; $\frac{\mathrm{d}}{\mathrm{d}}$	
+V-1313	PASS	제목 없음	
+V-1314	PASS	 · 읽을 수 없는 노트 1개를 건너뛰었습니다; list ok	
+V-1315	PASS	dialog=true; items a	
+V-1316	PASS	"see\n\n$$\\frac{1}{2}$$\n\nend"; 문장 모드 · 전체를 LaTeX로 복사했습니다	Windows clipboard returned CRLF; compared after CRLF->LF
+V-1317	PASS	110%; 16.5px	
+V-1318	PASS	\csc	
+V-1319	PASS	["파일","편집","보기"]	
+V-1320	PASS	\left\|\placeholder{}\right\|	
+V-1321	PASS	text=ab; .dd still open	
+V-1322	PASS	xx	
+V-1323	PASS	first,*second	
+V-1324	PASS	first,second,*third	
+V-1325	PASS	first,*second,third	
+V-1326	PASS	$x$; 문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-1327	PASS	제목 없음.md; "\n"	name read from download.suggestedFilename (env fact 3)
+V-1328	MANUAL		Manual-only: yes
+V-1329	PASS	MATH-FIELD xy	
+V-1330	PASS	\operatorname{sech}	
+V-1331	MANUAL		Manual-only: yes
+V-1332	PASS	[{"type":"text","text":"ab"},{"type":"mathInline","attrs":{"latex":"x"}},{"type":"text","text":"cd"}]; 문장 모드	
+V-1333	PASS	\left\langle\placeholder{}\right\rangle	
+V-1334	PASS	dialog=true; search focused=true	
+V-1335	PASS	줄 1, 열 15	
+V-1336	PASS	줄 1, 열 4; 3자	typed with keyboard.type
+V-1337	PASS	3\operatorname{\mathrm{km}}	
+V-1338	FAIL	\operatorname{mm}	expected mm; re-run in fresh separate context; FAIL confirmed on re-run
+V-1339	MANUAL		Manual-only: yes
+V-1340	PASS	list B,A; tabs B,*A	
+V-1341	PASS	a=b	
+V-1342	MANUAL		Manual-only: yes
+V-1343	PASS	\mathbf{F}	
+V-1344	PASS	\operatorname{arccosh}	
+V-1345	PASS	dialogs=0; MATH-FIELD	
+V-1346	PASS	문장 모드 · 전체를 LaTeX로 복사했습니다 -> 문장 모드	
+V-1347	MANUAL		Manual-only: yes
+V-1348	PASS	t\n\n$$\begin{aligned} z &\not=w \\ a &=b \end{aligned}$$	Windows clipboard returned CRLF; compared after CRLF->LF
+V-1349	PASS	110% -> 100%	
+V-1350	PASS	$$\begin{aligned} a &=b \\ &=c \end{aligned}$$; 문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-1351	PASS	$\begin{aligned} a &=b \\ &=c \end{aligned}$	
+V-1352	PASS	0; DIV.tiptap ProseMirror ProseMirror-focused	
+V-1353	PASS	Beta	
+V-1354	PASS	130%; #editor 19.5px, .ProseMirror 19.5px	
+V-1355	PASS	문장 모드 · 가져올 새 노트가 없습니다; dialogs 0	backup note built with text old
+V-1356	PASS	3\operatorname{\mathrm{mm}}	
+V-1357	PASS	3\operatorname{\mathrm{km}}	
+V-1358	PASS	$$c$$	real Ctrl+C, read via clipboard.readText (env fact 1)
+V-1359	PASS	\log	
+V-1360	PASS	\arccos	
+V-1361	PASS	["abc"]	
+V-1362	MANUAL		Manual-only: yes
+V-1363	PASS	*first,second	
+V-1364	PASS	$x+1$	real Ctrl+C, read via clipboard.readText (env fact 1)
+V-1365	PASS	simplelatex:session; {"version":1,"openTabIds":["491943ff-9c25-43bf-8a42-c7dddc3ef555"],"activeTabId":"491943ff-9c25-43bf-8a42-c7dddc3ef555","zoom":100,"theme":"system","shortcutPanelOpen":false,"statusBarVisible":true}	
+V-1366	PASS	수식 모드/true -> 문장 모드/false	
+V-1367	PASS	\sim	
+V-1368	PASS	json latex zq; field zq	
+V-1369	PASS	\Theta	
+V-1370	PASS	\propto	
+V-1371	PASS	새 노트 Alt+N | 노트 열기 Ctrl+O | 이름 바꾸기 F2 | 파일로 내보내기 Ctrl+S | 실행 취소 Ctrl+Z | 다시 실행 Ctrl+Y | 전체를 LaTeX로 복사 Ctrl+Shift+C | 선택 영역을 LaTeX로 복사 Ctrl+C	
+V-1372	PASS	$y+1$	
+V-1373	PASS	\Rightarrow	
+V-1374	PASS	\therefore	
+V-1375	PASS	\operatorname{arcsinh}	
+V-1376	PASS	["편집"]	
+V-1377	PASS	\operatorname{arccsc}	
+V-1378	PASS	hello world	
+V-1379	PASS	줄 1, 열 6	
+V-1380	PASS	\dot{\theta}	
+V-1381	PASS	ab; DIV.tiptap ProseMirror ProseMirror-focused	
+V-1382	PASS	\left|\placeholder{}\right|	
+V-1383	PASS	{"type":"text","anchor":1,"head":1}	
+V-1384	PASS	t\n\n$$\begin{aligned} u &\to v \\ s &\mapsto t \end{aligned}$$	Windows clipboard returned CRLF; compared after CRLF->LF
+V-1385	PASS	first,*제목 없음,second	
+V-1386	FAIL	title abx; file abx.md: "ab\n"	re-run in fresh separate context; FAIL confirmed on re-run
+V-1387	PASS	\arcsin	
+V-1388	PASS	분수 /	pasted 분수 (no Korean IME)
+V-1389	PASS	search='s'; note=note	
+V-1390	PASS	$\mathrm{i}$	
+V-1391	PASS	 · 읽을 수 없는 노트 1개를 건너뛰었습니다	
+V-1392	MANUAL		Manual-only: yes
+V-1393	PASS	\iiint	
+V-1394	PASS	줄 1, 열 1 | 0자 | 문장 모드 | 100% | 자동 저장됨	
+V-1395	PASS	5\operatorname{\mathrm{kg}}; $5\mathrm{kg}$	
+V-1396	PASS	인라인 수식 넣기 (Ctrl+M)=edit.inlineMath | 블록 수식 넣기 (Ctrl+Shift+M)=edit.blockMath | 전체를 LaTeX로 복사 (Ctrl+Shift+C)=edit.copyLatex	
+V-1397	PASS	[{"type":"paragraph","content":[{"type":"text","text":"ab"},{"type":"mathInline","attrs":{"latex":"x"}}]}]; .dd=false	
+V-1398	PASS	dialog=false	
+V-1399	PASS	MATH-FIELD	
+V-1400	PASS	\bar{\placeholder{}}	

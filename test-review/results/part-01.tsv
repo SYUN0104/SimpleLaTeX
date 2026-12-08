@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-0001	PASS	["x"]	
+V-0002	PASS	presses=1 anchor=4	
+V-0003	PASS	\operatorname{arccosh}	
+V-0004	PASS	panel=true ae=DIV.tiptap ProseMirror ProseMirror-focused text=a panelAfter=false	
+V-0005	PASS	{"bad":"{broken"}	session n1 seeded with note n1 (precondition unspecified); file simplelatex-backup-2026-12-05.json
+V-0006	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abc"}]}]}	
+V-0007	PASS	줄 1, 열 3	
+V-0008	PASS	{"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":"x"}},{"type":"paragraph","content":[{"type":"text","text":"after"}]}]} pos=줄 2, 열 6	
+V-0009	PASS	\oint	
+V-0010	PASS	["블록 수식Ctrl+Shift+M","전체를 LaTeX로 복사Ctrl+Shift+C"]	
+V-0011	PASS	\left\lbrace\right\rbrace	
+V-0012	PASS	\sqrt[3]{\placeholder{}}	
+V-0013	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"hel"}]}]} clip="llo $x^2$ world\n\n$$E=mc^2$$\n\ntai"	real Ctrl+X (env fact 1); ae before=DIV
+V-0014	PASS	\frac{\mathrm{d}\placeholder{}}{\mathrm{d}\placeholder{}}	
+V-0015	PASS	EE	
+V-0016	PASS	{"html":"light","body":null,"ed":"rgb(255, 255, 255)@BODY","pm":"rgba(0, 0, 0, 0)"}	light colour scheme (theme item); first run measured the transparent #editor/.ProseMirror background (measurement error), re-run in a fresh context read the nearest painted ancestor (BODY) = rgb(255, 255, 255)
+V-0017	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"plain"}]}]}	
+V-0018	PASS	["y"]	
+V-0019	PASS	\approx	
+V-0020	PASS	\parallel	
+V-0021	PASS	\vec{F}\times B	
+V-0022	PASS	\gcd	
+V-0023	PASS	"$a$" mode=문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-0024	PASS	ae=MATH-FIELD value="" mode=latex mathInline=1	
+V-0025	PASS	["\\begin{aligned}a & =b\\\\  & =c+d\\end{aligned}"]	
+V-0026	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"fb2"}]}]}	
+V-0027	PASS	\mathbb{Q}	
+V-0028	PASS	\operatorname{rank}	
+V-0029	PASS	a\overset{?}{=}b	
+V-0030	PASS	alph	
+V-0031	PASS	a_b_c_x^2.md "a:b*c?$x^2$\n"	name from download.suggestedFilename (env fact 3)
+V-0032	PASS	\operatorname{arccsch}	
+V-0033	PASS	"$A$" mode=문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-0034	PASS	openedFirst=true settingsAfter=false	
+V-0035	FAIL	줄 1, 열 4	FAIL confirmed on separate re-run in a fresh context; 4 runs in fresh contexts, all 줄 1, 열 4 (Home did not move the caret)
+V-0036	MANUAL		Manual-only: yes
+V-0037	PASS	MATH-FIELD xyQ	
+V-0038	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"},{"type":"mathInline","attrs":{"latex":"y"}},{"type":"text","text":"z"}]}]}	
+V-0039	PASS	\hbar	
+V-0040	PASS	tabs=2	
+V-0041	PASS	\delta	
+V-0042	PASS	titles=["A","NN"] activeIndex=0	expected list "*A, NN" read as first title A (switched to), second NN
+V-0043	PASS	{"tag":"MATH-FIELD","inInline":true} mode=수식 모드 {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abc "},{"type":"mathInline","attrs":{"latex":""}}]}]}	
+V-0044	MANUAL		Manual-only: yes
+V-0045	PASS	4자	
+V-0046	PASS	undo=abc ae=DIV.tiptap ProseMirror ProseMirror-focused redo=abcdef dd=false,false	
+V-0047	PASS	ae=MATH-FIELD value=\alpha json=["\\alpha"]	
+V-0048	PASS	줄 1, 열 5	
+V-0049	PASS	\gamma	
+V-0050	PASS	\bmod\placeholder{}	
+V-0051	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abz"}]}]}	
+V-0052	PASS	\int_{\placeholder{}}^{\placeholder{}}	
+V-0053	PASS	110% 110% 100%	
+V-0054	PASS	\epsilon	
+V-0055	PASS	문장 모드 · 읽을 수 없는 노트 3개를 건너뛰었습니다	
+V-0056	PASS	open-dialog=true	
+V-0057	PASS	["\\beta"] ae=DIV.tiptap ProseMirror ProseMirror-focused	
+V-0058	PASS	\oint	
+V-0059	PASS	\operatorname{\mathrm{tr}}ace	
+V-0060	PASS	\infty	
+V-0061	PASS	\vartheta	
+V-0062	MANUAL		Manual-only: yes
+V-0063	PASS	100% 15px	
+V-0064	MANUAL		Manual-only: yes
+V-0065	PASS	저장 중…/0 자동 저장됨/1	
+V-0066	PASS	\ll	
+V-0067	PASS	[["수식 모드","status-cell mode-math"],["문장 모드","status-cell"]]	
+V-0068	PASS	sqrt	panel opened with Ctrl+/
+V-0069	PASS	["모드","파일·편집","보기","구조","함수","그리스 문자","미적분·벡터해석","물리 표기","관계·연산 기호","단위"] rows=121	
+V-0070	PASS	\Phi	
+V-0071	PASS	\cdot	
+V-0072	PASS	4102444800001	
+V-0073	PASS	\times	
+V-0074	PASS	"$$\\begin{aligned} a &=b \\\\ &=c \\end{aligned}$$"	
+V-0075	PASS	MATH-FIELD x	
+V-0076	PASS	a::b	
+V-0077	PASS	{"on":0,"rn":"A","rnIdx":0}	
+V-0078	PASS	\approx	
+V-0079	PASS	110% ae=INPUT	
+V-0080	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abcd"}]}]}	
+V-0081	PASS	\oint	
+V-0082	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"t "},{"type":"mathInline","attrs":{"latex":"\\alpha"}}]}]}	
+V-0083	PASS	\lg	
+V-0084	FAIL	"ab\n"	doc after Escape: {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"},{"type":"mathInline","attrs":{"latex":"\\pi"}}]}]}; FAIL confirmed on separate re-run in a fresh context
+V-0085	PASS	["Xsecond"]	
+V-0086	PASS	\zeta	
+V-0087	PASS	\vec{F}=m	
+V-0088	PASS	{"type":"doc","content":[{"type":"paragraph"},{"type":"mathBlock","attrs":{"latex":"x"}},{"type":"paragraph"}]} ae=DIV.tiptap ProseMirror ProseMirror-focused	
+V-0089	PASS	["x"] ae=MATH-FIELD value=x dd=false	
+V-0090	PASS	\operatorname{mm}	
+V-0091	PASS	step5 ae=MATH-FIELD; final ["\\alpha"]	
+V-0092	PASS	"world"	synthetic copy as written in the item
+V-0093	PASS	\cot	
+V-0094	PASS	from=3 to=6 ae=DIV	
+V-0095	PASS	{"version":1,"openTabIds":["aaa","bbb"],"activeTabId":"aaa","zoom":120,"theme":"system","shortcutPanelOpen":false,"statusBarVisible":false}	
+V-0096	PASS	xx	
+V-0097	PASS	ee	
+V-0098	PASS	\sqrt{\placeholder{}}	
+V-0099	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abc"}]},{"type":"paragraph","content":[{"type":"text","text":"def"}]}]}	
+V-0100	PASS	solid none	

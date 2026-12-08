@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-1701	PASS	$a$ $b$	
+V-1702	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"},{"type":"mathInline","attrs":{"latex":"x+1"}}]}]}	
+V-1703	PASS	" · 수식 1개에 알 수 없는 명령이 있습니다"	real Ctrl+C (not synthetic event); doc={"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"\\foo"}}]}]}
+V-1704	FAIL	{"theme":"dark","bg":"rgba(0, 0, 0, 0)","bodyBg":"rgb(39, 39, 39)","settings":true,"darkOn":"true"}	computed background of #editor is transparent rgba(0, 0, 0, 0) (body is rgb(39, 39, 39)); data-theme dark, popover open, 어둡게 checked; same on re-run; context in light scheme (no forced dark)
+V-1705	PASS	["파일","편집","보기"]	
+V-1706	PASS	\operatorname{sech}	
+V-1707	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"x"}},{"type":"text","text":"b"}]}]} mode=문장 모드 active=tiptap ProseMirror ProseMirror-focused	
+V-1708	PASS	{"theme":"dark","settings":1}	
+V-1709	PASS	mode=문장 모드 inline=["x"]	
+V-1710	PASS	["first","*second","third"] active=tiptap ProseMirror ProseMirror-focused	
+V-1711	PASS	field=qz active=MATH-FIELD doc=["qz"]	
+V-1712	PASS	\nabla	
+V-1713	PASS	\therefore	
+V-1714	PASS	zoom=120% session.zoom=120	F5 key event did not reload under automation; used page.reload()
+V-1715	PASS	\vec{\placeholder{}}	
+V-1716	PASS	ab	
+V-1717	PASS	\left(\right)	
+V-1718	PASS	\mathbf{F}	
+V-1719	PASS	"a b"	
+V-1720	PASS	110% 16.5px	
+V-1721	PASS	\exists	
+V-1722	PASS	{"open":["편집"],"dd":1}	first run FAIL was an automation error (my check read the open menu text including its dropdown); corrected re-run passed
+V-1723	PASS	\partial	
+V-1724	PASS	selection.from=1	
+V-1725	PASS	name=Title_ a_b_.md content="Title: a/b?\n\n$x^2$\n"	
+V-1726	PASS	keys=0 active=DIV.tiptap ProseMirror ProseMirror-focused	
+V-1727	PASS	dd=false	first run ERROR was an automation error (menu locator matched label text including the open dropdown); corrected re-run passed
+V-1728	PASS	$3\mathrm{mm}$	
+V-1729	PASS	dd=false	first run ERROR was an automation error (menu locator matched label text including the open dropdown); corrected re-run passed
+V-1730	PASS	LOCAL	notice=가져올 새 노트가 없습니다 dialogs=0
+V-1731	MANUAL		
+V-1732	PASS	\min t	
+V-1733	PASS	110%	
+V-1734	PASS	\Lambda	
+V-1735	PASS	$3\mathrm{km}$	
+V-1736	PASS	yrad	
+V-1737	FAIL	\in ch	value \in ch; same on re-run
+V-1738	PASS	새 노트 Alt+N | 노트 열기 Ctrl+O | 이름 바꾸기 F2 | --- | 파일로 내보내기 Ctrl+S | --- | 노트 삭제	
+V-1739	PASS	dd=false text=ab	
+V-1740	PASS	"ab"	
+V-1741	PASS	{"type":"doc","content":[{"type":"paragraph"}]} active=tiptap ProseMirror ProseMirror-focused errors=0	
+V-1742	PASS	{"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":"x"}},{"type":"mathBlock","attrs":{"latex":"y"}},{"type":"paragraph"}]}	
+V-1743	PASS	mode=문장 모드 · 노트를 읽지 못해 빈 노트로 열었습니다 (원본은 보관) tabs=["*H"] brokenEqSeed=true note={"version":1,"id":"aaa","title":"new","titleEdited":false,"doc":{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"new"}]}]},"updatedAt":1796521013016}	
+V-1744	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abc"}]},{"type":"mathBlock","attrs":{"latex":"x"}},{"type":"paragraph"},{"type":"mathBlock","attrs":{"latex":"y"}},{"type":"paragraph"}]}	
+V-1745	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab "}]}]}	
+V-1746	PASS	\operatorname{arccoth}	
+V-1747	MANUAL		
+V-1748	PASS	$$\begin{aligned} x &\le y \\ &\le z \end{aligned}$$	
+V-1749	PASS	\sin	
+V-1750	PASS	\vec{F}\times B	
+V-1751	PASS	["새 노트Alt+N","노트 열기Ctrl+O","이름 바꾸기F2","---","파일로 내보내기Ctrl+S","---","노트 삭제"]	
+V-1752	PASS	\iota	
+V-1753	PASS	\vec{v}_0	
+V-1754	PASS	zoom=100% fontSize(style,computed PM)=["15px","15px"] active=DIV.tiptap ProseMirror ProseMirror-focused	
+V-1755	PASS	latex=["\\frac{\\placeholder{}}{\\placeholder{}}"] clip=$\frac{}{}$	
+V-1756	PASS	x_{\max}	
+V-1757	PASS	x\gg y	
+V-1758	PASS	ch	
+V-1759	PASS	first=MATH-FIELD:\alpha second=DIV doc=["\\alpha"]	
+V-1760	PASS	\sim	
+V-1761	PASS	afterUndo=x final=q	
+V-1762	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"fallback"}]}]} errors=0	
+V-1763	PASS	true -> false	
+V-1764	PASS	["단축키 일람Ctrl+/","---","확대Ctrl++","축소Ctrl+-","원래 크기Ctrl+0","---","상태 표시줄"]	
+V-1765	PASS	\frac{\vec{F}}{m}	
+V-1766	PASS	4자 -> 5자	
+V-1767	PASS	\hbar	
+V-1768	PASS	줄 1, 열 6	
+V-1769	PASS	confirm=노트 1개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다. mode=문장 모드 · 노트 1개를 가져왔습니다 title=newer	copies titleEdited true
+V-1770	PASS	100%	
+V-1771	PASS	\vec{F}^2	
+V-1772	PASS	BEFORE	mode=문장 모드; DevTools inspector not observable from automation
+V-1773	MANUAL		
+V-1774	PASS	\varphi	
+V-1775	PASS	3\operatorname{\mathrm{km}}g	
+V-1776	PASS	\iiint	
+V-1777	PASS	^{\dagger}	
+V-1778	PASS	\begin{aligned}a & =b\\  & =cd\end{aligned}	
+V-1779	PASS	\operatorname{csch}	
+V-1780	PASS	#ffffff	colour scheme dark via context colorScheme
+V-1781	PASS	clip="ab" docMath=["x"]	
+V-1782	PASS	hello ["*hello"]	
+V-1783	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]}]}	
+V-1784	PASS	tabs=["*one"] list=["twoz","one"]	dialogs=0
+V-1785	PASS	110%	
+V-1786	PASS	EE	
+V-1787	FAIL	notice=노트 1개를 가져왔습니다 list="저장된 노트가 없습니다"	notice says 노트 1개를 가져왔습니다 but Ctrl+O list shows 저장된 노트가 없습니다; same on re-run
+V-1788	PASS	MATH-FIELD value=xy	panel opened with Ctrl+/; focus after opening: DIV.tiptap ProseMirror ProseMirror-focused
+V-1789	MANUAL		
+V-1790	PASS	MATH-FIELD:x mode=수식 모드	
+V-1791	PASS	\mathbb{R}	
+V-1792	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"\\beta"}}]}]}	
+V-1793	PASS	tab-rename=false	
+V-1794	PASS	["*A","B"]	
+V-1795	PASS	6자	
+V-1796	PASS	{"on":0,"renameInFirst":1,"renameTotal":1,"active":"tab-rename","value":"one"}	
+V-1797	PASS	name=hello.md content="hello\n" active=DIV.tiptap ProseMirror ProseMirror-focused dd=false	
+V-1798	PASS	hidden first=true status now=true	
+V-1799	PASS	\pi n	
+V-1800	PASS	{"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":"E=mc^2"}},{"type":"paragraph"}]} pos=줄 2, 열 1 active=tiptap ProseMirror ProseMirror-focused sel=text	

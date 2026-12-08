@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-0301	PASS	["*A","B"] ae=DIV	
+V-0302	PASS	focus=MATH-FIELD values=["abc"]	
+V-0303	PASS	ii	
+V-0304	PASS	INPUT.tab-rename x	
+V-0305	PASS	\therefore	
+V-0306	PASS	ee	
+V-0307	PASS	MATH-FIELD \begin{aligned}a&=b\\&\end{aligned}	
+V-0308	PASS	notice= · 노트를 읽지 못해 빈 노트로 열었습니다 (원본은 보관) tabs=["*Head"] doc={"type":"doc","content":[{"type":"paragraph"}]} keys=["simplelatex:note:n1","simplelatex:note:n1:broken","simplelatex:session"] broken={"version":1,"id":"n1","title":"Head","titleEdited":false,"doc":{"type":"doc","content":[{"type":"heading	
+V-0309	PASS	1 INPUT.	
+V-0310	PASS	\sqrt[\placeholder{}]{\placeholder{}}	
+V-0311	PASS	"$\\mathrm{d} x$"	
+V-0312	FAIL	before={"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":"a=b"}},{"type":"paragraph"}]} after={"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":"a=b"}},{"type":"paragraph"}]}	FAIL confirmed on separate re-run in a fresh context
+V-0313	PASS	dx	
+V-0314	PASS	\nabla^{2}	
+V-0315	PASS	저장 실패 ab	
+V-0316	PASS	\operatorname{arcosh}	
+V-0317	PASS	.keys=true	
+V-0318	PASS	["x"] MATH-FIELD x	
+V-0319	MANUAL		Manual-only: yes
+V-0320	PASS	lb	
+V-0321	PASS	"$$\\begin{aligned} a &\\overset{?}{=}b \\\\ &\\overset{?}{=}c \\end{aligned}$$"	
+V-0322	PASS	\rho	
+V-0323	PASS	mode=수식 모드 {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"a"},{"type":"mathInline","attrs":{"latex":"x"}}]}]}	
+V-0324	PASS	["ab","cd"] 줄 2, 열 3	
+V-0325	PASS	len=39 "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"	
+V-0326	PASS	before=600 first=0 second=600	viewport 1000x500
+V-0327	PASS	\mathrm{\placeholder{}}	
+V-0328	PASS	MATH-FIELD xy	
+V-0329	PASS	"$\\foo{x}$\n\n$\\bar{y}$" 문장 모드 · 수식 1개에 알 수 없는 명령이 있습니다	OS clipboard read back with CRLF line ends; judged on the text the page wrote to navigator.clipboard (LF)
+V-0330	PASS	DIV.tiptap ProseMirror ProseMirror-focused	
+V-0331	PASS	\Gamma	
+V-0332	PASS	\sup	
+V-0333	PASS	"abc $x^2$" 문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-0334	PASS	\max	
+V-0335	PASS	\sqrt[\placeholder{}]{\placeholder{}}	
+V-0336	PASS	["제곱근sqrt"]	
+V-0337	PASS	MATH-FIELD 수식 모드 {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abc "},{"type":"mathInline","attrs":{"latex":""}}]}]} true	
+V-0338	PASS	\prod_{\placeholder{}}^{\placeholder{}}	
+V-0339	PASS	notes=[] broken={}	
+V-0340	PASS	second.md New	
+V-0341	PASS	hidden visible visible	
+V-0342	PASS	["first","*a b","third"]	
+V-0343	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abc"}]}]} 줄 1, 열 1	
+V-0344	PASS	자동 저장됨; 10 keys took 592ms; last=paragraph 4999 with some textabcdefghij	
+V-0345	PASS	["none","solid"]	
+V-0346	PASS	110% focusInput=true	
+V-0347	PASS	50% 7.5px	
+V-0348	PASS	["*bodyX"] titleEdited=false	
+V-0349	PASS	\operatorname{arccot}	
+V-0350	PASS	\frac{\partial\placeholder{}}{\partial\placeholder{}}	
+V-0351	PASS	n1=null	
+V-0352	PASS	xrad	
+V-0353	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"a"},{"type":"mathInline","attrs":{"latex":"x"}}]}]}	
+V-0354	PASS	\mathrm{abc}	
+V-0355	PASS	"x y"	
+V-0356	PASS	121 ["모드","파일·편집","보기","구조","함수","그리스 문자","미적분·벡터해석","물리 표기","관계·연산 기호","단위"]	
+V-0357	PASS	["제곱근sqrt"]	
+V-0358	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"see $x^2$ here"}]},{"type":"paragraph","content":[{"type":"text","text":"line2"}]}]}	
+V-0359	PASS	[["단축키 일람 (Ctrl+/)","view.shortcuts"],["설정","app.settings"]]	
+V-0360	PASS	\nabla	
+V-0361	MANUAL		Manual-only: yes
+V-0362	PASS	"" 121	
+V-0363	PASS	\mathbb{Q}	
+V-0364	PASS	문장 모드 · 수식 2개에 알 수 없는 명령이 있습니다 clip="$\\foo$\n\n$$\\baz$$"	OS clipboard read back with CRLF line ends; judged on the text the page wrote to navigator.clipboard (LF)
+V-0365	PASS	{"k":1066,"e":1066,"t":"ab"}	
+V-0366	PASS	\le	
+V-0367	PASS	["\\begin{aligned}a & =b\\\\  & =cQ\\end{aligned}"]	
+V-0368	PASS	3\mathrm{rad}	
+V-0369	PASS	["*제목 없음"] 100% errors=0 n1=kept	
+V-0370	PASS	\iff	
+V-0371	PASS	_foo.md "$\\foo$\n" 문장 모드 · 수식 1개에 알 수 없는 명령이 있습니다	
+V-0372	PASS	\frac{a}{b}	
+V-0373	MANUAL		Manual-only: yes
+V-0374	PASS	\sqrt{x}	
+V-0375	PASS	secondX	
+V-0376	PASS	abc한글.md	Hangul inserted with keyboard.insertText; name read from download.suggestedFilename (env fact 3)
+V-0377	PASS	"p\\\\\\$q"	
+V-0378	PASS	DIV 줄 1, 열 2 ["\\alpha"]	
+V-0379	PASS	\left\lbrace\right\rbrace	
+V-0380	PASS	\operatorname{csch}	
+V-0381	PASS	a\cdot b	
+V-0382	PASS	MATH-FIELD abc	
+V-0383	FAIL	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"},{"type":"mathInline","attrs":{"latex":"x"}}]}]}	FAIL confirmed on separate re-run in a fresh context
+V-0384	FAIL	mode=문장 모드 · 노트 1개를 가져왔습니다 keys=["simplelatex:session","simplelatex:note:g1"] dialogs=["confirm:노트 1개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다."]	backup with app/version/notes/broken fields; FAIL confirmed on separate re-run in a fresh context
+V-0385	PASS	zzz=raw keys=["simplelatex:note:zzz:broken","simplelatex:session"] mode=문장 모드 · 가져올 새 노트가 없습니다 dialogs=[]	
+V-0386	PASS	str	
+V-0387	PASS	n2={"version":1,"id":"n2","title":"secondX","titleEdited":false,"doc":{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"secondX"}]}]},"updatedAt":1796521396915} list=["firstZ","secondX"]	
+V-0388	PASS	\operatorname{erf}	
+V-0389	PASS	n=1	
+V-0390	FAIL	label=ε rows=["ε|epsilon","ε 변형|varepsilon"]	FAIL confirmed on separate re-run in a fresh context
+V-0391	PASS	clip="abc" ae=INPUT.tab-rename	
+V-0392	PASS	\propto	
+V-0393	PASS	["simplelatex:note:aaa","simplelatex:note:bbb","simplelatex:session"]	
+V-0394	PASS	afterDelete=MATH-FIELD value=wz para=ab	
+V-0395	PASS	\eta	
+V-0396	PASS	2자	
+V-0397	PASS	ain	
+V-0398	MANUAL		Manual-only: yes
+V-0399	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"second"}]}]}	
+V-0400	PASS	\tau	

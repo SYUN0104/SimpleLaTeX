@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-1401	PASS	 $x^2$ endab	real Ctrl+X / Ctrl+V through the OS clipboard (env fact 1); text/plain was the real cut text, not "ignored"
+V-1402	PASS	oldnew	
+V-1403	PASS	.keys shown	
+V-1404	PASS	\begin{aligned} a &=b \\ &=c \end{aligne | title attr \begin{aligned} a &=b \\ &=c \end{aligne	
+V-1405	PASS	 · 읽을 수 없는 노트 2개를 건너뛰었습니다	
+V-1406	PASS	\pi	
+V-1407	PASS	\propto	
+V-1408	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]}]}; focus DIV	
+V-1409	PASS	90%; 13.5px/13.5px	
+V-1410	PASS	after Delete focus MATH-FIELD; value wxy; [{"type":"text","text":"a"},{"type":"mathInline","attrs":{"latex":"wxy"}}]	
+V-1411	PASS	Hi, Hi	
+V-1412	PASS	\upsilon	
+V-1413	PASS	[{"type":"paragraph","content":[{"type":"text","text":"a"}]}] / [{"type":"paragraph","content":[{"type":"text","text":"a"},{"type":"mathInline","attrs":{"latex":"xy"}}]}]	
+V-1414	PASS	MATH-FIELD z2	
+V-1415	PASS	\beta	
+V-1416	PASS	 · 백업 파일을 읽지 못했습니다; page responsive=true	21,000,000-space big.json
+V-1417	PASS	\frac{x}{y}	
+V-1418	PASS	undefined	light scheme (theme item)
+V-1419	PASS	수식 모드 · 수식 1개에 알 수 없는 명령이 있습니다	real Ctrl+C
+V-1420	PASS	\int_{\placeholder{}}^{\placeholder{}}	
+V-1421	PASS	first,*second,third	
+V-1422	PASS	[{"type":"paragraph","content":[{"type":"text","text":"ab"},{"type":"mathInline","attrs":{"latex":"\\gamma"}}]}]	
+V-1423	PASS	*one	
+V-1424	PASS	0	
+V-1425	PASS	costs \$5	
+V-1426	PASS	'' INPUT; then DIV.tiptap ProseMirror ProseMirror-focused	
+V-1427	PASS	\bar{\placeholder{}}	
+V-1428	PASS	\to	
+V-1429	PASS	단축키 일람 Ctrl+/ | 확대 Ctrl++ | 축소 Ctrl+- | 원래 크기 Ctrl+0 | 확대·축소 Ctrl+휠	
+V-1430	PASS	저장 중… -> 자동 저장됨	
+V-1431	PASS	\log	
+V-1432	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"x+1"}}]}]}; MATH-FIELD x+1	
+V-1433	PASS	[{"type":"paragraph","content":[{"type":"text","text":"hello"}]},{"type":"mathBlock","attrs":{"latex":"y"}},{"type":"paragraph"}]	
+V-1434	PASS	tabs *keep; list ["keep"]; keys 2 (simplelatex:note:0cf15a0e-4f16-450a-b620-2fd51674b2b4,simplelatex:session); later keys 2; any 'gone' stored=false	dialogs: confirm:"gonex" 노트를 영구 삭제할까요? 되돌릴 수 없습니다. (accepted = OK)
+V-1435	MANUAL		Manual-only: yes
+V-1436	PASS	\left\langle\placeholder{}\right|	
+V-1437	PASS	\Xi	
+V-1438	PASS	$a$	
+V-1439	PASS	ab; DIV.tiptap ProseMirror ProseMirror-focused	
+V-1440	PASS	dy	
+V-1441	PASS	n2 then n1	
+V-1442	PASS	title attr code points 40; tab text 40; lone surrogate=false	inserted with keyboard.insertText
+V-1443	MANUAL		Manual-only: yes
+V-1444	PASS	\max	
+V-1445	FAIL	\lim_{\inf\to\placeholder{}}	got the fail value; re-run in fresh separate context; FAIL confirmed on re-run
+V-1446	PASS	[{"type":"mathBlock","attrs":{"latex":""}},{"type":"paragraph","content":[{"type":"text","text":"abc"}]}]	
+V-1447	PASS	$y$	
+V-1448	PASS	settings=false	
+V-1449	PASS	\hbar	
+V-1450	PASS	''; 수식 모드 · 영문으로 전환하세요	
+V-1451	PASS	A,*C; C	
+V-1452	PASS	[1,"tab on","제목 없음"]	
+V-1453	MANUAL		Manual-only: yes
+V-1454	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abcdef"}]}]}	
+V-1455	PASS	tabs *A; stored B=false; list A	
+V-1456	PASS	ch	
+V-1457	PASS	제목 없음,제목 없음,*제목 없음; simplelatex:session	
+V-1458	PASS	A; first on=true; DIV	
+V-1459	PASS	{"type":"doc","content":[{"type":"paragraph"}]}; A,*제목 없음	
+V-1460	MANUAL		Manual-only: yes
+V-1461	PASS	$\bm{F}$; 문장 모드 · 전체를 LaTeX로 복사했습니다	
+V-1462	PASS	center; dx=0.0	
+V-1463	PASS	\mu	
+V-1464	PASS	t\n\n$$\begin{aligned} \alpha x &=1 \\ y &=2 \end{aligned}$$	Windows clipboard returned CRLF; compared after CRLF->LF
+V-1465	PASS	\approx	
+V-1466	PASS	tab1 after reload: firstY; tab2 showed firstY	second page opened in the same browser context
+V-1467	PASS	\cos	
+V-1468	FAIL	\left\langle\left|\placeholder{}\right\rangle\right|	expected \left\langle\placeholder{}\middle|\placeholder{}\right\rangle; re-run in fresh separate context; FAIL confirmed on re-run
+V-1469	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]}]}; 줄 1, 열 3	
+V-1470	PASS	editor new; stored new; stored after 0.8 s new	precondition built: n1 text old, End, Ctrl+M, x; backup n1 text new (updatedAt 1800000000000); dialogs: confirm:노트 1개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다.
+V-1471	PASS	\perp	
+V-1472	PASS	dialog=false; MATH-FIELD xy	
+V-1473	PASS	\gamma	
+V-1474	PASS	DIV; 줄 2, 열 1	
+V-1475	PASS	simplelatex:note:n1,simplelatex:note:n2,simplelatex:note:n7:broken,simplelatex:session; n7:broken=RAW7	dialogs: none
+V-1476	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abc"}]}]}	
+V-1477	PASS	n2,n1	
+V-1478	FAIL	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"x"}}]}]} / {"type":"doc","content":[{"type":"paragraph"}]}; DIV	re-run in fresh separate context; FAIL confirmed on re-run
+V-1479	PASS	\operatorname{arcoth}	
+V-1480	PASS	latex x^{}; clip $x^{}$	
+V-1481	MANUAL		Manual-only: yes
+V-1482	PASS	\dim	
+V-1483	PASS	$\pi a$	
+V-1484	PASS	1 note keys; list A	
+V-1485	PASS	plain	
+V-1486	FAIL	[{"type":"mathBlock","attrs":{"latex":"\\begin{aligned}a & =b\\\\  & =c\\end{aligned}"}},{"type":"paragraph"}]; MATH-FIELD; 줄 1, 열 1	re-run in fresh separate context; FAIL confirmed on re-run
+V-1487	PASS	sqrt | 단축키 검색	
+V-1488	PASS	\tanh	
+V-1489	PASS	v $\mathbf{F}$	
+V-1490	PASS	\therefore	
+V-1491	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"txt"},{"type":"mathInline","attrs":{"latex":"\\delta"}}]}]}	
+V-1492	FAIL	[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":""}}]}]	re-run in fresh separate context; FAIL confirmed on re-run
+V-1493	FAIL	\lim_{\sup\to\placeholder{}}	got the fail value; re-run in fresh separate context; FAIL confirmed on re-run
+V-1494	PASS	\mathbb{N}	
+V-1495	PASS	$AB$	
+V-1496	PASS	$\alpha b$	
+V-1497	PASS	줄 1, 열 4; 3자	
+V-1498	PASS	110%; MATH-FIELD x	
+V-1499	PASS	$\mathrm{D}$	
+V-1500	PASS	\mathrm{Ns}	

@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-0601	PASS	\frac{\partial\placeholder{}}{\partial\placeholder{}}	
+V-0602	PASS	{"type":"doc","content":[{"type":"paragraph"}]}	
+V-0603	PASS	P() settings=true	
+V-0604	PASS	field=\lim_{\placeholder{}\to\placeholder{}} clip=$\lim_{\to}$	
+V-0605	PASS	panel=false text=ab	precondition panel opened with Ctrl+/
+V-0606	PASS	["first","*Zed","third"] focus=tiptap ProseMirror ProseMirror-focused	
+V-0607	PASS	\operatorname{arcsech}	
+V-0608	PASS	\angle	
+V-0609	PASS	새 노트|Alt+N; 노트 열기|Ctrl+O; 이름 바꾸기|F2; ---; 파일로 내보내기|Ctrl+S; ---; 노트 삭제	
+V-0610	PASS	300% 45px	
+V-0611	PASS	notice= · 백업 파일을 읽지 못했습니다 settings=false	
+V-0612	PASS	DIV 줄 2, 열 1	
+V-0613	FAIL	0 panels; focus DIV.ProseMirror (mode 문장 모드)	1st Escape in the empty search box already returned focus to the math field (value ab); the 2nd Escape then exited the math to text, so after closing the panel focus is .ProseMirror, not MATH-FIELD. Same on a separate re-run with 300 ms waits
+V-0614	PASS	오늘 17:33	now=오늘 17:33
+V-0615	PASS	\operatorname{Re}	
+V-0616	RECHECK	no reload	F5 pressed by automation does not trigger the browser reload (browser-reserved key); keydown reached the page, defaultPrevented=false
+V-0617	PASS	\vec{F}2	
+V-0618	PASS	["구조:분수 /"]	text entered with insertText (paste-equivalent)
+V-0619	PASS	text=new tabs=["*n1t"] notice= · 노트 1개를 가져왔습니다	backup made with the app's export from a separate context (n1 'new', T+100000); dialogs=1
+V-0620	FAIL	\operatorname{kg}	rm + kg gives \operatorname{kg} instead of \mathrm{kg}; confirmed on separate re-run
+V-0621	PASS	\mathbf{F}	
+V-0622	PASS	\cosh	
+V-0623	PASS	data-theme=null dark-bg=rgb(39, 39, 39) light-bg=rgb(255, 255, 255)	emulated dark as the item states
+V-0624	PASS	stored ab=true	
+V-0625	PASS	\mathbb{R}	
+V-0626	PASS	P(abc) settings=true	
+V-0627	PASS	3+rad	
+V-0628	PASS	["x","*제목 없음"] dialogs=0 focus=DIV	
+V-0629	PASS	\vec{2}	
+V-0630	PASS	MATH-FIELD ["\\alpha"]	
+V-0631	PASS	"t\n\n$$\\begin{aligned} x &\\le y \\\\ z &\\not=w \\end{aligned}$$"	OS clipboard readback has CRLF line ends; compared the text the app wrote to the clipboard
+V-0632	PASS	121	
+V-0633	PASS	"one\n\ntwo"	OS clipboard readback has CRLF line ends; compared the text the app wrote to the clipboard
+V-0634	PASS	\mp	
+V-0635	PASS	100	
+V-0636	PASS	a=b	
+V-0637	PASS	원의 방정식은 $x^2+y^2=r^2$	Korean text entered with insertText (paste/IME-commit equivalent)
+V-0638	PASS	160% 24px; 300%	
+V-0639	PASS	text/plain=a $x$ b json={"type":"doc","content":[{"type":"paragraph"}]}	
+V-0640	PASS	P(aq$x$)	
+V-0641	PASS	\forall	
+V-0642	PASS	\arg	
+V-0643	PASS	["simplelatex:session"]	
+V-0644	PASS	clip=$\foo$ mode=문장 모드 · 수식 1개에 알 수 없는 명령이 있습니다	
+V-0645	PASS	abXcd	
+V-0646	PASS	theme=light status=false panel=true	theme item: default light colour scheme
+V-0647	PASS	rows=0 empty=찾는 단축키가 없습니다	panel opened with Ctrl+/; text via insertText
+V-0648	PASS	\times	
+V-0649	PASS	2\mathrm{rad}	
+V-0650	PASS	\left\langle\placeholder{}\right|	
+V-0651	PASS	\partial	
+V-0652	PASS	\mathbb{C}	
+V-0653	PASS	P(ab) DIV 문장 모드	
+V-0654	PASS	["*제목 없음"] keys=["simplelatex:session"]	
+V-0655	PASS	줄 1, 열 6	
+V-0656	PASS	no download	
+V-0657	PASS	\sinh	
+V-0658	PASS	\operatorname{tr}	
+V-0659	PASS	0 DIV.tiptap ProseMirror ProseMirror-focused	
+V-0660	PASS	\varepsilon	
+V-0661	PASS	P(topZ) MB(y) P()	
+V-0662	PASS	["simplelatex:session"]	
+V-0663	PASS	settings=false MATH-FIELD xy	
+V-0664	PASS	P(hello$x$)	
+V-0665	PASS	P(hello) P(world$x$)	
+V-0666	PASS	text/plain=" $x^2$ end" doc=P(ab)	synthetic cut (as the item says); focus before cut=DIV
+V-0667	MANUAL		manual-only: not executed
+V-0668	FAIL	\lim_{\inf\to\placeholder{}}	lim converts first, so liminf gives \lim_{\inf\to\placeholder{}}; confirmed on separate re-run
+V-0669	PASS	MATH-FIELD abc	
+V-0670	PASS	AA	
+V-0671	MANUAL		manual-only: not executed
+V-0672	PASS	\operatorname{arcosh}	
+V-0673	PASS	app=simplelatex v=1 exportedAt=number notes=livey/6814ab9c-844f-4c30-bf21-1073607110ed,Alpha/aaa broken={"aaa":"orig-broken","zzz":"{bad json"} focus=MATH-FIELD	file=simplelatex-backup-2026-12-05.json
+V-0674	PASS	140%, 300%	session seeded with one note n1 and zoom 137
+V-0675	PASS	center	
+V-0676	PASS	a\ll b	
+V-0677	PASS	light=#ffffff dark=#272727	theme item: started light as the item states
+V-0678	PASS	0,2,1	items=3
+V-0679	PASS	dy	
+V-0680	FAIL	\vec{a}b	Space left the accent: b ended up outside (\vec{a}b); confirmed on separate re-run
+V-0681	PASS	1st=문장 모드 · 수식 1개에 알 수 없는 명령이 있습니다; 2nd=문장 모드	
+V-0682	PASS	MATH-FIELD maths=["xy"]	
+V-0683	PASS	abcd DIV	
+V-0684	PASS	\lim_{\placeholder{}\to\placeholder{}}	
+V-0685	FAIL	\frac{a}{\frac{b}{\placeholder{}}}	first / makes a fraction immediately, second / nests another fraction; same result with 10, 35 and 120 ms key gaps on separate re-runs
+V-0686	PASS	\\\$z	
+V-0687	PASS	confirm="second" 노트를 영구 삭제할까요? 되돌릴 수 없습니다. tabs=["first","*third"] n2=null	
+V-0688	PASS	one	
+V-0689	PASS	\sin	
+V-0690	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"pre bold "},{"type":"mathInline","attrs":{"latex":"x^2"}}]},{"type":"paragraph","content":[{"type":"text","text":"Head"}]}]}	
+V-0691	MANUAL		manual-only: not executed
+V-0692	PASS	저장 실패 [status-cell warn] -> 자동 저장됨; stored has secondXY=true	
+V-0693	PASS	$x^{y}$	
+V-0694	PASS	\prod_{\placeholder{}}^{\placeholder{}}	
+V-0695	MANUAL		manual-only: not executed
+V-0696	PASS	$x^2{}^{\circ}$	
+V-0697	PASS	\tan	
+V-0698	PASS	\propto	
+V-0699	PASS	$$a=b$$	mode=문장 모드 · 전체를 LaTeX로 복사했습니다
+V-0700	PASS	after1=MATH-FIELD('') after3=MATH-FIELD('') after4=DIV json={"type":"doc","content":[{"type":"paragraph"}]}	

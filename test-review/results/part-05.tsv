@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-0401	PASS	["*My Name"] titleEdited=true	
+V-0402	PASS	\ker	
+V-0403	PASS	display=["none","none"] menus/bodyChildren before=0:2 after=0:2	
+V-0404	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"},{"type":"mathInline","attrs":{"latex":"y"}},{"type":"text","text":"Z"}]}]}	
+V-0405	PASS	110% 90% 100%	
+V-0406	PASS	true false	
+V-0407	PASS	"$\\foo$" 문장 모드 · 수식 1개에 알 수 없는 명령이 있습니다	real Ctrl+C (env fact 1)
+V-0408	PASS	["A","*B","C"]	
+V-0409	PASS	"$a$ $b$"	
+V-0410	PASS	"$f^{\\prime\\prime}$"	
+V-0411	PASS	str	
+V-0412	PASS	"$a$"	
+V-0413	FAIL	"$a+$"	FAIL confirmed on separate re-run in a fresh context
+V-0414	PASS	\zeta	
+V-0415	PASS	{"tag":"MATH-FIELD","inSpan":true} ["수식 모드",true] {"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":""}}]}]}	
+V-0416	PASS	"$\\mathrm{d} x$"	
+V-0417	PASS	doc=\begin{aligned}a&=b\\&\end{aligned} value=\begin{aligned}a&=b\\&\end{aligned}	
+V-0418	PASS	{"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":"a=b"}},{"type":"paragraph"}]} -> {"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":"a=b"}},{"type":"paragraph","content":[{"type":"text","text":"x"}]}]}	
+V-0419	PASS	\dot{\theta}	
+V-0420	PASS	"" "ab"	
+V-0421	PASS	문장 모드 · 백업 파일을 읽지 못했습니다	
+V-0422	PASS	\partial	
+V-0423	PASS	"t\n\n$$x\\\\y$$"	OS clipboard read back with CRLF line ends; judged on the text the page wrote to navigator.clipboard (LF)
+V-0424	PASS	["ab"] DIV	
+V-0425	PASS	\operatorname{arcsec}	
+V-0426	PASS	\left\|\placeholder{}\right\|	
+V-0427	PASS	"$ab$"	
+V-0428	PASS	cth	
+V-0429	PASS	[{"label":"인라인 수식","kbd":"Ctrl+M"},{"label":"블록 수식","kbd":"Ctrl+Shift+M"},{"label":"수식에서 나가기","kbd":"Esc"},{"label":"블록 수식에서 줄 추가","kbd":"Enter"}]	
+V-0430	PASS	MATH-FIELD x 수식 모드 · 영문으로 전환하세요	
+V-0431	PASS	80% 12px	
+V-0432	PASS	["hello world","hello world"]	
+V-0433	PASS	abc	
+V-0434	PASS	mode=문장 모드 · 백업 파일을 읽지 못했습니다 dialogs=[] keys=["simplelatex:session"] settings=0 ae=DIV.tiptap ProseMirror ProseMirror-focused	file 21.0 MB
+V-0435	PASS	before=500 after=500	lines typed as l0..l59; scrollTop set by script
+V-0436	PASS	co\sec	
+V-0437	PASS	5\operatorname{\mathrm{kg}}	
+V-0438	PASS	>\twoheadrightarrow	
+V-0439	PASS	줄 2, 열 3	
+V-0440	PASS	문장 모드 · 백업 파일을 읽지 못했습니다	
+V-0441	PASS	110% DIV 90% 100%	
+V-0442	MANUAL		Manual-only: yes
+V-0443	PASS	\iff	
+V-0444	PASS	문장 모드 {"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abQ"},{"type":"mathInline","attrs":{"latex":"x"}}]}]}	
+V-0445	FAIL	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abc"}]},{"type":"paragraph","content":[{"type":"text","text":"def"}]}]} pos=줄 2, 열 1	FAIL confirmed on separate re-run in a fresh context
+V-0446	FAIL	줄 2, 열 4	FAIL confirmed on separate re-run in a fresh context
+V-0447	PASS	\mathrm{ab}	
+V-0448	PASS	{"type":"text","anchor":6,"head":6}	
+V-0449	PASS	["*BC"] BC	
+V-0450	PASS	\ell	
+V-0451	PASS	\times	
+V-0452	PASS	\ddot{\placeholder{}}	
+V-0453	PASS	["*blurred"] DIV	
+V-0454	PASS	plain="cost \\$5 is $x^2$ ok\n\nnext" html="" internal=present with mathInline prevented=true	synthetic copy as written in the item
+V-0455	PASS	\begin{aligned}a & =b\\  & =c\end{aligned}	
+V-0456	MANUAL		Manual-only: yes
+V-0457	PASS	math-fields=0 ae=DIV {"type":"doc","content":[{"type":"paragraph"}]}	
+V-0458	PASS	"ab\n\ncd"	OS clipboard read back with CRLF line ends; judged on the text the page wrote to navigator.clipboard (LF)
+V-0459	PASS	\operatorname{rank}	
+V-0460	PASS	"$x^{2}$"	
+V-0461	MANUAL		Manual-only: yes
+V-0462	PASS	\in	
+V-0463	PASS	3\operatorname{\mathrm{kg}}	
+V-0464	PASS	\min t	
+V-0465	PASS	300% 45px	
+V-0466	PASS	"$$\\begin{aligned} a &\\not=b \\\\ &\\not=c \\end{aligned}$$"	
+V-0467	MANUAL		Manual-only: yes
+V-0468	PASS	after Ctrl+S MATH-FIELD; file="ab$x^2$\n"; value=x^23	
+V-0469	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]}]}	
+V-0470	PASS	x\ll y	
+V-0471	PASS	\infty	
+V-0472	PASS	["A"]	
+V-0473	PASS	문장 모드 · 읽을 수 없는 노트 1개를 건너뛰었습니다 ["*제목 없음"] unchanged=true	
+V-0474	PASS	\theta	
+V-0475	PASS	MATH-FIELD MATH-FIELD dd=false	
+V-0476	PASS	\int	
+V-0477	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"aQb"}]}]} 문장 모드	
+V-0478	PASS	\ddot{\placeholder{}}	
+V-0479	PASS	mode=문장 모드 · 읽을 수 없는 노트 4개를 건너뛰었습니다 list=[] dialog=저장된 노트가 없습니다 errors=0	notes built as version-1 notes with one field changed each
+V-0480	PASS	["\\beta"]	
+V-0481	PASS	\left\lbrack\right\rbrack	
+V-0482	PASS	\operatorname{tr}	
+V-0483	PASS	\upsilon	
+V-0484	PASS	줄 2, 열 3	
+V-0485	PASS	0 DIV	
+V-0486	PASS	["a","*제목 없음"]	panel opened with Ctrl+/
+V-0487	PASS	DIV {"type":"doc","content":[{"type":"paragraph"}]}	
+V-0488	PASS	0	
+V-0489	PASS	["confirm:\"ab\" 노트를 영구 삭제할까요? 되돌릴 수 없습니다."]	
+V-0490	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]}]}	
+V-0491	PASS	\operatorname{arcoth}	
+V-0492	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"},{"type":"mathInline","attrs":{"latex":"\\beta"}}]}]}	
+V-0493	PASS	\arg	
+V-0494	PASS	"$$y$$"	real Ctrl+C (env fact 1)
+V-0495	PASS	AA	
+V-0496	PASS	["*Third"]	
+V-0497	PASS	d06cf62f-67c8-4d01-b4ff-f231439f4a63 -> 36cb68d8-f27f-470e-857c-425ebef24ac3 ["*제목 없음"] ["simplelatex:session"]	
+V-0498	PASS	"menu copy"	
+V-0499	PASS	ids=["aaa"] keys=["app","version","exportedAt","notes","broken"] settings=0 ae=DIV	
+V-0500	PASS	\Lambda	

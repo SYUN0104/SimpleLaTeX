@@ -1,0 +1,27 @@
+{"label":"F = m a with vectors","keys":"vecF=mveca","live":"\\vec{F}=m\\vec{a}","doc":"[[\"\\\\vec{F}=m\\\\vec{a}\"]]","copied":"$\\vec{F}=m\\vec{a}$","mode":"문장 모드","errors":["error: Failed to load resource: the server responded with a status of 404 (Not Found)"]}
+{"label":"vec F with spaces between words","keys":"vec F = m vec a","live":"\\vec{}F=m\\vec{}a","doc":"[[\"\\\\vec{}F=m\\\\vec{}a\"]]","copied":"$\\vec{}F=m\\vec{}a$","mode":"문장 모드","errors":[]}
+{"label":"vec after a letter (m vec a, no space)","keys":"mveca","live":"m\\vec{a}","doc":"[[\"m\\\\vec{a}\"]]","copied":"$m\\vec{a}$","mode":"문장 모드","errors":[]}
+{"label":"vec AB (two letters)","keys":"vecAB","live":"\\vec{AB}","doc":"[[\"\\\\vec{AB}\"]]","copied":"$\\vec{AB}$","mode":"문장 모드","errors":[]}
+{"label":"vec r prime","keys":"vecr'","live":"\\vec{r}^{\\prime}","doc":"[[\"\\\\vec{r}^{\\\\prime}\"]]","copied":"$\\vec{r}^{\\prime}$","mode":"문장 모드","errors":[]}
+{"label":"vec F sub net","keys":"vecF_net","live":"\\vec{F}_{net}","doc":"[[\"\\\\vec{F}_{net}\"]]","copied":"$\\vec{F}_{net}$","mode":"문장 모드","errors":[]}
+{"label":"vec F_1 + vec F_2","keys":"vecF_1{ArrowRight}+vecF_2","live":"\\vec{F}_1+\\vec{F}_2","doc":"[[\"\\\\vec{F}_1+\\\\vec{F}_2\"]]","copied":"$\\vec{F}_1+\\vec{F}_2$","mode":"문장 모드","errors":[]}
+{"label":"vec a dot vec b (*)","keys":"veca*vecb","live":"\\vec{a}\\cdot\\vec{b}","doc":"[[\"\\\\vec{a}\\\\cdot\\\\vec{b}\"]]","copied":"$\\vec{a}\\cdot\\vec{b}$","mode":"문장 모드","errors":[]}
+{"label":"vec a cross vec b","keys":"vecacrossvecb","live":"\\vec{a}\\times\\vec{b}","doc":"[[\"\\\\vec{a}\\\\times\\\\vec{b}\"]]","copied":"$\\vec{a}\\times\\vec{b}$","mode":"문장 모드","errors":[]}
+{"label":"vec omega (Greek inside)","keys":"vecomega","live":"\\vec{\\omega}","doc":"[[\"\\\\vec{\\\\omega}\"]]","copied":"$\\vec{\\omega}$","mode":"문장 모드","errors":[]}
+{"label":"vec nabla","keys":"vecnabla","live":"\\vec{\\nabla}","doc":"[[\"\\\\vec{\\\\nabla}\"]]","copied":"$\\vec{\\nabla}$","mode":"문장 모드","errors":[]}
+{"label":"vec E paren","keys":"vecE(x)","live":"\\vec{E}\\left(x\\right)","doc":"[[\"\\\\vec{E}\\\\left(x\\\\right)\"]]","copied":"$\\vec{E}\\left(x\\right)$","mode":"문장 모드","errors":[]}
+{"label":"vec F comma","keys":"vecF,vecG","live":"\\vec{F},\\vec{G}","doc":"[[\"\\\\vec{F},\\\\vec{G}\"]]","copied":"$\\vec{F},\\vec{G}$","mode":"문장 모드","errors":[]}
+{"label":"vec F close paren inside (","keys":"(vecF)","live":"\\left(\\vec{F}\\right)","doc":"[[\"\\\\left(\\\\vec{F}\\\\right)\"]]","copied":"$\\left(\\vec{F}\\right)$","mode":"문장 모드","errors":[]}
+{"label":"|vec F| via abs","keys":"absvecF","live":"\\left|\\vec{F}\\right|","doc":"[[\"\\\\left|\\\\vec{F}\\\\right|\"]]","copied":"$\\left|\\vec{F}\\right|$","mode":"문장 모드","errors":[]}
+{"label":"vec v then v (vv disabled)","keys":"vecvv","live":"\\vec{vv}","doc":"[[\"\\\\vec{vv}\"]]","copied":"$\\vec{vv}$","mode":"문장 모드","errors":[]}
+{"label":"vec x x (xx disabled)","keys":"vecxx","live":"\\vec{xx}","doc":"[[\"\\\\vec{xx}\"]]","copied":"$\\vec{xx}$","mode":"문장 모드","errors":[]}
+{"label":"ArrowRight out of accent then letter","keys":"vecF{ArrowRight}x","live":"\\vec{F}x","doc":"[[\"\\\\vec{F}x\"]]","copied":"$\\vec{F}x$","mode":"문장 모드","errors":[]}
+{"label":"Backspace right after vec","keys":"vec{Backspace}","live":"","doc":"[[]]","copied":"","mode":"문장 모드","errors":[]}
+{"label":"Backspace after vec F","keys":"vecF{Backspace}{Backspace}","live":"\\vec{}","doc":"[[\"\\\\vec{}\"]]","copied":"$\\vec{}$","mode":"문장 모드","errors":[]}
+{"label":"hat i + hat j","keys":"hati+hatj","live":"\\hat{i}+\\hat{j}","doc":"[[\"\\\\hat{i}+\\\\hat{j}\"]]","copied":"$\\hat{i}+\\hat{j}$","mode":"문장 모드","errors":[]}
+{"label":"bf F = m bf a","keys":"bfF=mbfa","live":"\\mathbf{F}=m\\mathbf{a}","doc":"[[\"\\\\mathbf{F}=m\\\\mathbf{a}\"]]","copied":"$\\mathbf{F}=m\\mathbf{a}$","mode":"문장 모드","errors":[]}
+{"label":"vec F / m","keys":"vecF/m","live":"\\frac{\\vec{F}}{m}","doc":"[[\"\\\\frac{\\\\vec{F}}{m}\"]]","copied":"$\\frac{\\vec{F}}{m}$","mode":"문장 모드","errors":[]}
+{"label":"vec F space then letter","keys":"vecF{Space}x","live":"\\vec{F}x","doc":"[[\"\\\\vec{F}x\"]]","copied":"$\\vec{F}x$","mode":"문장 모드","errors":[]}
+{"label":"dv vec r dt","keys":"dvvecr{ArrowRight}t","live":"\\frac{\\mathrm{d}\\vec{r}t}{\\mathrm{d}\\placeholder{}}","doc":"[[\"\\\\frac{\\\\mathrm{d}\\\\vec{r}t}{\\\\mathrm{d}\\\\placeholder{}}\"]]","copied":"$\\frac{\\mathrm{d}\\vec{r}t}{\\mathrm{d}}$","mode":"문장 모드","errors":[]}
+{"label":"block: vec F = m vec a, Enter, = m vec a","keys":"vecF=mveca{Enter}=mvecg","live":"\\begin{aligned}\\vec{F} & =m\\vec{a}\\\\  & =m\\vec{g}\\end{aligned}","doc":"[\"\\\\begin{aligned}\\\\vec{F} & =m\\\\vec{a}\\\\\\\\  & =m\\\\vec{g}\\\\end{aligned}\",[]]","copied":"$$\\begin{aligned} \\vec{F} &=m\\vec{a} \\\\ &=m\\vec{g} \\end{aligned}$$","mode":"문장 모드","errors":[]}
+{"label":"block: vec at start of second line","keys":"a=b{Enter}vecF=c","live":"\\begin{aligned}a & =b\\\\  & \\vec{F}=c\\end{aligned}","doc":"[\"\\\\begin{aligned}a&=b\\\\\\\\\\\\vec{F}&=c\\\\end{aligned}\",[]]","copied":"$$\\begin{aligned} a &=b \\\\ \\vec{F} &=c \\end{aligned}$$","mode":"문장 모드","errors":[]}

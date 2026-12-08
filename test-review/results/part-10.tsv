@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-0901	PASS	\sec	failed once in the batch (first item of the run: focus was still the text editor, no math field); passed on separate re-run
+V-0902	PASS	["*A1"]	
+V-0903	PASS	["r","*제목 없음"]	
+V-0904	PASS	rows=["제곱근sqrt"] h3=["구조"]	panel opened with Ctrl+/
+V-0905	PASS	x_1	
+V-0906	PASS	0	
+V-0907	PASS	MB(x) P(y)	
+V-0908	PASS	P(ab$zx$)	focus=MATH-FIELD
+V-0909	PASS	\operatorname{arcsinh}	
+V-0910	PASS	$x^{}$	mode=문장 모드 · 전체를 LaTeX로 복사했습니다
+V-0911	PASS	\sigma	
+V-0912	PASS	\begin{aligned}a & =bZ\\  & \end{aligned}	
+V-0913	PASS	["*A"] notes=A errors=0	
+V-0914	MANUAL		manual-only: not executed
+V-0915	PASS	MATH-FIELD 수식 모드	
+V-0916	PASS	["first","second","*제목 없음","third"] title=새 노트 (Alt+N)	
+V-0917	FAIL	notice= · 가져올 새 노트가 없습니다	user is not told that notes were unreadable: notice is 가져올 새 노트가 없습니다; confirmed on separate re-run
+V-0918	PASS	1 DIV.tiptap ProseMirror ProseMirror-focused	
+V-0919	PASS	$f^{\prime\prime}$	
+V-0920	PASS	mode=문장 모드 · 전체를 LaTeX로 복사했습니다	clipboard=$$a\tag{1}$$
+V-0921	PASS	["*A","B"]	
+V-0922	PASS	field=\operatorname*{\mathrm{arg~max}}_{\placeholder{}} clip=$\operatorname*{\mathrm{arg~max}}_{}$ notice= · 전체를 LaTeX로 복사했습니다	
+V-0923	PASS	["*제목 없음"] list=["A1"] key kept=true	
+V-0924	PASS	field=5\operatorname{\mathrm{km}} clip=$5\mathrm{km}$	
+V-0925	PASS	open:true INPUT.tab-rename; after Esc: dialog=false INPUT.tab-rename value=zz	
+V-0926	PASS	$a$ $b$	
+V-0927	MANUAL		manual-only: not executed
+V-0928	PASS	["qw"]	
+V-0929	PASS	300% 45px	
+V-0930	PASS	\det	
+V-0931	MANUAL		manual-only: not executed
+V-0932	PASS	\begin{aligned}a & =b\\  & =cz\end{aligned}	
+V-0933	PASS	\begin{aligned}a & =b\\  & =c\end{aligned}	field=\begin{aligned}a & =b\\  & =c\end{aligned}
+V-0934	PASS	P(r) MB() P()	
+V-0935	PASS	["*body"] DIV.tiptap ProseMirror ProseMirror-focused	
+V-0936	PASS	A	
+V-0937	PASS	["*제목 없음"] ["simplelatex:session"]	
+V-0938	PASS	{"type":"text","anchor":1,"head":1}	
+V-0939	PASS	a	
+V-0940	PASS	"doomed" 노트를 영구 삭제할까요? 되돌릴 수 없습니다.	dialog dismissed after reading
+V-0941	PASS	 · 백업 파일을 읽지 못했습니다	
+V-0942	PASS	\therefore	
+V-0943	PASS	\left|\placeholder{}\right\rangle	
+V-0944	PASS	x_1	
+V-0945	PASS	\operatorname{artanh}	
+V-0946	PASS	\hat{\placeholder{}}	
+V-0947	PASS	wz	
+V-0948	PASS	\iota	
+V-0949	PASS		
+V-0950	PASS	\arctan	
+V-0951	PASS	a\ge b	
+V-0952	PASS	-	
+V-0953	PASS	\ge	
+V-0954	PASS	clip=q dd=0	notice= · 전체를 LaTeX로 복사했습니다
+V-0955	PASS	\gcd	
+V-0956	PASS	alph	
+V-0957	PASS	before=12px,12px,11px,15px after=12px,12px,11px,19.5px	
+V-0958	PASS	P(zz) menuOpen=true	
+V-0959	PASS	ft	
+V-0960	PASS	P(Z)	
+V-0961	PASS		
+V-0962	MANUAL		manual-only: not executed
+V-0963	PASS	clip=second dialog=false	
+V-0964	PASS	light	theme item: default light colour scheme
+V-0965	PASS	\ddot{\placeholder{}}	
+V-0966	PASS	["*A"]	
+V-0967	PASS	{"v":"abc","s":0,"e":3,"d":"backward","f":true}	
+V-0968	PASS	P(ab) DIV 줄 1, 열 3	
+V-0969	PASS	P(pre) MB(a=b) P(Tpost)	mode after ArrowDown=수식 모드
+V-0970	PASS	P($y$z)	
+V-0971	PASS	P(second); P(Yfirst)	
+V-0972	PASS	xy	
+V-0973	PASS	["first","second","*제목 없음","third"] tiptap ProseMirror ProseMirror-focused	
+V-0974	PASS	\tilde{ab}	
+V-0975	MANUAL		manual-only: not executed
+V-0976	PASS	MATH-FIELD \frac12	
+V-0977	PASS	P(a$x$y) DIV	
+V-0978	PASS	\nabla	
+V-0979	PASS	sh	
+V-0980	MANUAL		manual-only: not executed
+V-0981	PASS	\ln	
+V-0982	PASS	MATH-FIELD ["ab"]	
+V-0983	PASS	\tilde{\placeholder{}}	
+V-0984	PASS	\partial	
+V-0985	PASS	$\frac{}{2}$	mode=문장 모드 · 전체를 LaTeX로 복사했습니다
+V-0986	PASS	a\overset{?}{=}b	
+V-0987	PASS	문장 모드 · 복사하지 못했습니다	
+V-0988	PASS	MB(y) P() MATH-FIELD	
+V-0989	PASS	mode=수식 모드 P(a$y$b)	
+V-0990	PASS	{"n":1,"cls":"tab on","t":"제목 없음","pm":true,"ls":1}	new browser context (empty storage), loaded once
+V-0991	PASS	dialog=true	
+V-0992	PASS	\sum_{\placeholder{}}^{\placeholder{}}	
+V-0993	PASS	mode=문장 모드 keys=["simplelatex:session"]	confirm=노트 1개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다.; backup file written by hand in the app's backup format
+V-0994	PASS	\operatorname{arctanh}	
+V-0995	PASS	["*one","two"]	
+V-0996	PASS	a_b_c_d__e_f_g_h_i.md	title=a/b:c*d?"e<f>g|h\i
+V-0997	PASS	"$\\unicode{\"24}$"	notice= · 수식 1개에 알 수 없는 명령이 있습니다
+V-0998	BLOCKED		step 5 cannot be executed as written: after steps 1-4 (three ArrowUp) the caret is at the end of line 1 (MathLive position 5, prefix a=b), and ArrowLeft only moves within line 1, so it never reaches the empty middle line. The caret was on the middle line (right cell) after the 2nd ArrowUp (position 7)
+V-0999	PASS	ab	
+V-1000	PASS	abc	

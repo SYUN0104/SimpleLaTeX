@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-0201	PASS	110% 16.5px	
+V-0202	PASS	["모드","파일·편집","보기","구조","함수","그리스 문자","미적분·벡터해석","물리 표기","관계·연산 기호","단위"]	
+V-0203	PASS	\begin{aligned}a&\le b\\&\end{aligned}	
+V-0204	PASS	\nu	
+V-0205	PASS	100% 15px	
+V-0206	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"hello"},{"type":"mathInline","attrs":{"latex":"x"}}]}]}	
+V-0207	PASS	문장 모드 · 백업 파일을 읽지 못했습니다 dialogs=[]	
+V-0208	PASS	MATH-FIELD x	
+V-0209	PASS	' sqrt '=1 'sqrt'=1	
+V-0210	PASS	\coth	
+V-0211	PASS	["simplelatex:note:n1","simplelatex:note:n2","simplelatex:session"] dialogs=["confirm:노트 1개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다."]	confirm dismissed (Cancel)
+V-0212	PASS	\approx	
+V-0213	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]},{"type":"paragraph","content":[{"type":"text","text":"cd"},{"type":"mathInline","attrs":{"latex":"x"}}]}]}	
+V-0214	PASS	tabs=["*제목 없음"] mode=문장 모드 session={"version":1,"openTabIds":["78f3e491-ce99-4309-a878-dbdc8c6a12f5"],"activeTabId":"78f3e491-ce99-4309-a878-dbdc8c6a12f5","zoom":100,"theme":"system","shortcutPanelOpen":false,"statusBarVisible":true}	
+V-0215	FAIL	\alpha	FAIL confirmed on separate re-run in a fresh context
+V-0216	PASS	{"type":"doc","content":[{"type":"paragraph"}]}	
+V-0217	PASS	\nabla\times	
+V-0218	PASS	\left\langle\placeholder{}\right\rangle	
+V-0219	FAIL	\lim_{\inf\to\placeholder{}}	FAIL confirmed on separate re-run in a fresh context
+V-0220	PASS	문장 모드 · 백업 파일을 읽지 못했습니다 | 문장 모드	
+V-0221	PASS	["q"] MATH-FIELD	
+V-0222	PASS	[{"label":"인라인 수식","kbd":"Ctrl+M"},{"label":"블록 수식","kbd":"Ctrl+Shift+M"},{"label":"수식에서 나가기","kbd":"Esc"},{"label":"블록 수식에서 줄 추가","kbd":"Enter"}]	
+V-0223	PASS	open-dialog=true	
+V-0224	PASS	["*B2"] ["B2"] DIV	
+V-0225	FAIL	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":""}}]}]}	FAIL confirmed on separate re-run in a fresh context
+V-0226	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"txt"},{"type":"mathInline","attrs":{"latex":"yz"}}]}]}	
+V-0227	PASS	\min	
+V-0228	PASS	long title	
+V-0229	PASS	open-dialog=false	
+V-0230	PASS	{"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":"a=b"}},{"type":"paragraph","content":[{"type":"text","text":"txt"}]}]}	
+V-0231	RECHECK	from=4 (4 of 5 runs); from=1 (1 run)	flips: failed in batch, passed on first re-run, failed again on 3 further re-runs in fresh contexts; Home after Esc usually leaves the caret at 4 (compare V-0035)
+V-0232	PASS	{"d":0,"scrolled":500}	viewport 1200x500
+V-0233	PASS	"" DIV	
+V-0234	PASS	"$$\\frac{1}{2}$$"	synthetic copy as written in the item
+V-0235	PASS	1 0	
+V-0236	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"mathInline","attrs":{"latex":"y"}},{"type":"text","text":"z"}]}]}	
+V-0237	PASS	tg	
+V-0238	PASS	\tau	
+V-0239	PASS	["a=bc"]	
+V-0240	MANUAL		Manual-only: yes
+V-0241	PASS	\mathbb{Z}	
+V-0242	MANUAL		Manual-only: yes
+V-0243	PASS	MATH-FIELD "x" 수식 모드 ["x"]	
+V-0244	PASS	dialog=false ae=tiptap ProseMirror ProseMirror-focused	
+V-0245	PASS	\sinh	
+V-0246	PASS	110% dpr 1.0000000149011612->1.0000000149011612	browser page zoom judged by unchanged devicePixelRatio (indicator not observable)
+V-0247	PASS	\approx	
+V-0248	PASS	줄 2, 열 1	
+V-0249	PASS	rows=2 keys=["simplelatex:note:n2","simplelatex:session","simplelatex:note:n1"]	
+V-0250	PASS	\sqrt{\placeholder{}}	
+V-0251	PASS	{"type":"doc","content":[{"type":"paragraph"}]} clip="ab $x$ cd"	
+V-0252	PASS	step7 value="" doc=["x"]; step10 MATH-FIELD "x"	
+V-0253	PASS	\kappa	
+V-0254	PASS	\infty	
+V-0255	PASS	-	
+V-0256	PASS	0 MATH-FIELD 수식 모드	
+V-0257	PASS	{"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":"y"}},{"type":"paragraph","content":[{"type":"text","text":"hello"}]}]} 줄 2, 열 1	
+V-0258	PASS	{"type":"doc","content":[{"type":"mathBlock","attrs":{"latex":""}},{"type":"paragraph"}]} MATH-FIELD	
+V-0259	PASS	mode=문장 모드 · 노트 1개를 가져왔습니다 list=["keepme"] tabs=["제목 없음","*keepme"] doc=["keepme"]	
+V-0260	MANUAL		Manual-only: yes
+V-0261	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"plain"}]}]}	
+V-0262	PASS	줄 1, 열 4 수식 모드	
+V-0263	PASS	90% 13.5px	
+V-0264	PASS	ctg	
+V-0265	PASS	["가나"] 2자 줄 1, 열 3 문장 모드	
+V-0266	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"},{"type":"mathInline","attrs":{"latex":"z"}}]}]}	
+V-0267	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abcd"}]}]}	
+V-0268	PASS	110%	
+V-0269	PASS	3k	
+V-0270	PASS	130%	keydowns dispatched at the focused editor (bubbling)
+V-0271	PASS	nn	
+V-0272	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abc"}]},{"type":"mathBlock","attrs":{"latex":"x"}},{"type":"paragraph"}]}	
+V-0273	PASS	th	
+V-0274	PASS	5자 줄 1, 열 6	
+V-0275	PASS	arctg	
+V-0276	PASS	"$\\operatorname*{\\mathrm{arg~max}}_{x}$"	
+V-0277	PASS	문장 모드 · 복사하지 못했습니다	
+V-0278	PASS	\pm	
+V-0279	PASS	dd=false MATH-FIELD xy	
+V-0280	PASS	"$$\\begin{aligned} a &=b \\\\ &=c \\end{aligned}$$"	
+V-0281	PASS	S.md "a$\\foo$ $\\bar{x}$ $\\baz$\n" mode=문장 모드 · 수식 2개에 알 수 없는 명령이 있습니다	
+V-0282	PASS	["R","*제목 없음"] rename=0 DIV	
+V-0283	PASS	confirm=["confirm:노트 2개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다."] mode=문장 모드 · 노트 2개를 가져왔습니다 tabs ["*제목 없음"]->["*제목 없음"] keys=["simplelatex:session","simplelatex:note:aaa","simplelatex:note:bbb","simplelatex:note:ccc:broken"] list=["Alpha2","Beta"]	
+V-0284	PASS	a\le b	
+V-0285	PASS	\chi	
+V-0286	PASS	["*x^2 is"]	
+V-0287	PASS	mi	
+V-0288	PASS	120% 100% 15px	
+V-0289	PASS	tab=TWO editor=TWO dialogs=["confirm:노트 1개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다."]	backup file written in the app backup format (app, version, notes, broken)
+V-0290	PASS	\hat{\placeholder{}}	
+V-0291	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"abc"}]},{"type":"mathBlock","attrs":{"latex":""}},{"type":"paragraph","content":[{"type":"text","text":"def"}]}]}	
+V-0292	PASS	\left(\right)	
+V-0293	MANUAL		Manual-only: yes
+V-0294	MANUAL		Manual-only: yes
+V-0295	PASS	hidden visible visible	
+V-0296	PASS	["first","*Cus"]	
+V-0297	PASS	\sin	
+V-0298	PASS	MATH-FIELD \beta math 수식 모드	
+V-0299	PASS	"$a=b$"	
+V-0300	PASS	{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"ab"}]}]}	

@@ -1,0 +1,101 @@
+id	verdict	actual	note
+V-0801	PASS	P(abc) dialog=true focus=DIV.tiptap ProseMirror ProseMirror-focused	
+V-0802	PASS	P(ab$x$cd)	
+V-0803	PASS	4자	
+V-0804	PASS	new	backup made by the app export in a separate context (n1 new, now+1h)
+V-0805	PASS	\in	
+V-0806	MANUAL		manual-only: not executed
+V-0807	PASS	["first","*third"] n2 stored=true	
+V-0808	PASS	2 DIV.tiptap ProseMirror ProseMirror-focused	
+V-0809	PASS	110% 16.5px	
+V-0810	PASS	\pi	
+V-0811	PASS	\begin{aligned}a&=b\\&\end{aligned} ; a=b	
+V-0812	PASS	\pm	
+V-0813	PASS	 · 백업 파일을 읽지 못했습니다	
+V-0814	PASS	\begin{aligned}a & =b\\  & =cz\end{aligned}	
+V-0815	PASS	3월 7일	no session stored (new empty tab)
+V-0816	PASS	\varepsilon	
+V-0817	PASS	P(t) P()	
+V-0818	FAIL	\frac{a}{\frac{b}{\placeholder{}}}	first / makes a fraction immediately and the second / nests another one; the // shortcut never fires (same with 10/35/120 ms gaps); confirmed on separate re-run
+V-0819	PASS	save=자동 저장됨 stored=hixy	precondition save cell=저장 실패
+V-0820	MANUAL		manual-only: not executed
+V-0821	PASS	x \in	
+V-0822	PASS	ab.md "ab\n"	
+V-0823	PASS	\mu	
+V-0824	PASS	sh	
+V-0825	PASS	["*E=mc^2"]	latex=E=mc^2
+V-0826	FAIL	\lim_{\sup\to\placeholder{}}	lim converts first, so limsup gives \lim_{\sup\to\placeholder{}}; confirmed on separate re-run
+V-0827	PASS	저장된 노트가 없습니다 dialogs=0 focus=DIV	
+V-0828	PASS	DIV 줄 2, 열 1 block=y	
+V-0829	PASS	MATH-FIELD xy	panel opened with Ctrl+/
+V-0830	PASS	\operatorname{arcsec}	
+V-0831	PASS	S.md "t\n\n$$\\begin{aligned} a &=b \\\\ &=c \\end{aligned}$$\n"	
+V-0832	PASS	["first","*imported"] renameBox=false	
+V-0833	PASS	$\begin{aligned} a &=b \\ c &=d \end{aligned}$	
+V-0834	PASS	::	
+V-0835	PASS	{"type":"doc","content":[{"type":"paragraph"}]} mode=문장 모드	
+V-0836	PASS	settings=true dialog=false	
+V-0837	PASS	ft	
+V-0838	PASS	["*ab"] titleEdited=false	after precondition tabs=["*My"]
+V-0839	PASS	first=MATH-FIELD('') second=MATH-FIELD('xy') doc=["xy"]	
+V-0840	PASS	110% dpr 1.0000000149011612->1.0000000149011612	
+V-0841	PASS	xmm	
+V-0842	PASS	\exp	
+V-0843	FAIL	ab	clipboard held only ab: the half-typed \pi command was not included; afterwards x went into the command (doc ab$\pix$); confirmed on separate re-run
+V-0844	MANUAL		manual-only: not executed
+V-0845	PASS	$x^\circ$	
+V-0846	PASS	\operatorname{erfc}	
+V-0847	PASS	MATH-FIELD P($x$)	
+V-0848	PASS	줄 1, 열 3	
+V-0849	PASS	notice= · 읽을 수 없는 노트 1개를 건너뛰었습니다 list=[] empty=저장된 노트가 없습니다	
+V-0850	PASS	\times	
+V-0851	PASS	\vec{2}	
+V-0852	PASS	110%, 120%	
+V-0853	PASS	seed	real Ctrl+C (copy events fire in this setup)
+V-0854	PASS	["rep.md"]	
+V-0855	PASS	\frac{\mathrm{d}y}{\mathrm{d}\placeholder{}}	
+V-0856	PASS	["*제목 없음"] keys=["simplelatex:session","simplelatex:note:n1"]	
+V-0857	PASS	MB(x) P(abc) sel={"type":"text","anchor":2,"head":2}	
+V-0858	PASS	P(a)	value before Escape=\bm{\placeholder{}}
+V-0859	PASS	\operatorname{sgn}	
+V-0860	PASS	["ab","*제목 없음"] dd=false	
+V-0861	PASS	0	
+V-0862	PASS	저장 실패 110%; 자동 저장됨 stored zoom=120	
+V-0863	PASS	\log x	
+V-0864	PASS	n4:fourth:오늘 17:44:sel, n3:third:11월 14일, n2:second:11월 14일, n1:first:11월 14일	
+V-0865	PASS	\operatorname{erfc}	
+V-0866	PASS	\infty	
+V-0867	PASS	confirm=노트 1개를 가져올까요? 같은 노트가 있으면 더 최근에 고친 쪽을 남깁니다. notice= · 노트 1개를 가져왔습니다	
+V-0868	PASS	단축키 일람|Ctrl+/; ---; 확대|Ctrl++; 축소|Ctrl+-; 원래 크기|Ctrl+0; ---; 상태 표시줄	
+V-0869	PASS	\nabla^{2}	
+V-0870	PASS	P(secondX)	
+V-0871	PASS	1 DIV.tiptap ProseMirror ProseMirror-focused	
+V-0872	PASS	["B","A"]	
+V-0873	PASS	0	
+V-0874	PASS	\angle	
+V-0875	PASS	["*제목 없음"] list=["kept"]	
+V-0876	PASS	\gg	
+V-0877	PASS	abc	
+V-0878	PASS	\vec{a}=b	
+V-0879	PASS	0	
+V-0880	PASS	2\times10^{3}	
+V-0881	PASS	\sup	
+V-0882	PASS	P(a$x$Qb) mode=문장 모드	
+V-0883	PASS	["제목 없음","*제목 없음"]	deviation: auto-repeat simulated by 10 keydown(KeyN) with Alt held (repeat=true after the first)
+V-0884	PASS	\sqrt[3]{x}	
+V-0885	PASS	anchor=["제목 없음.md"] suggested=제목 없음.md content="\n"	
+V-0886	PASS	\operatorname{arccsch}	
+V-0887	PASS	["A","C","B"]	
+V-0888	PASS	step9=MB(a=b) P(); step12=P()	
+V-0889	PASS	["xz"] MATH-FIELD	
+V-0890	PASS	\begin{aligned}a&=b\\&\end{aligned} ; a=b	
+V-0891	PASS	\theta	
+V-0892	PASS	\left|\placeholder{}\right|	
+V-0893	PASS	xy	
+V-0894	PASS	\Pi	
+V-0895	PASS	P(abc) MB() P()	
+V-0896	PASS	["first","제목 없음","*second"] noteKeys=2	
+V-0897	PASS	P(ab $x+1$)	precondition doc=P(ab )
+V-0898	PASS	$\left(x\right)$	
+V-0899	PASS	["simplelatex:session"] -> ["simplelatex:note:09520d6d-9ad3-42bb-80f3-2abb7261c71b","simplelatex:session"]	
+V-0900	PASS	문장 모드 · 백업 파일을 읽지 못했습니다	
