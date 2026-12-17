@@ -50,6 +50,7 @@ export function insertBlockMath(view: EditorView): boolean {
   const block = state.schema.nodes.mathBlock.create({ latex: '' });
   const tr = state.tr;
   let blockPos: number;
+  let split = false;
   if (para.content.size === 0) {
     blockPos = $pos.before();
     tr.replaceWith(blockPos, $pos.after(), block);
@@ -61,6 +62,7 @@ export function insertBlockMath(view: EditorView): boolean {
     tr.insert(blockPos, block);
   } else {
     tr.split($pos.pos);
+    split = true;
     blockPos = $pos.pos + 1; // Between the two split paragraphs
     tr.insert(blockPos, block);
   }
@@ -68,7 +70,7 @@ export function insertBlockMath(view: EditorView): boolean {
   if (!tr.doc.resolve(after).nodeAfter?.isTextblock) tr.insert(after, state.schema.nodes.paragraph.create());
   // The text cursor goes into the paragraph after the block (it is set again on exiting the math)
   tr.setSelection(TextSelection.create(tr.doc, after + 1)).scrollIntoView();
-  const insert = markMathInsert(view, tr, $pos.pos);
+  const insert = markMathInsert(view, tr, $pos.pos, split);
   view.dispatch(tr);
   enterMath(view, blockPos, 'start', insert);
   return true;

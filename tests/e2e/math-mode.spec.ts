@@ -998,6 +998,55 @@ test.describe('D-06: a no-op math edit leaves no undo step', () => {
     await page.keyboard.press('Control+z');
     await expect.poll(() => docSummary(page)).toEqual(['$$x=1$$', '']);
   });
+
+  // Wave 1 review: focus moving straight from the fresh empty math into another formula left an undo step
+  test('empty inline math left by clicking another formula: the first Ctrl+Z removes cd', async ({ page }) => {
+    await page.keyboard.type('ab');
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x');
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+    await page.waitForTimeout(600); // prosemirror-history starts a new group after 500 ms
+    await page.keyboard.type('cd');
+    await page.waitForTimeout(600);
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await page.waitForTimeout(300);
+    await page.locator('span.math-inline').first().click();
+    await page.waitForTimeout(400);
+    await expectMathMode(page);
+    await expect.poll(async () => strip(await mathValue(page))).toBe('x');
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+    await expect.poll(() => docSummary(page)).toEqual(['ab$x$cd']);
+    await page.keyboard.press('Control+z');
+    await expect.poll(() => docSummary(page)).toEqual(['ab$x$']);
+  });
+
+  test('empty block math left by clicking an inline formula: the first Ctrl+Z removes cd', async ({ page }) => {
+    await page.keyboard.type('ab');
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x');
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+    await page.waitForTimeout(600);
+    await page.keyboard.type('cd');
+    await page.waitForTimeout(600);
+    await page.keyboard.press('Control+Shift+m');
+    await expectMathMode(page);
+    await page.waitForTimeout(300);
+    await page.locator('span.math-inline').first().click();
+    await page.waitForTimeout(400);
+    await expectMathMode(page);
+    await expect.poll(async () => strip(await mathValue(page))).toBe('x');
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+    await expect.poll(() => docSummary(page)).toEqual(['ab$x$cd']);
+    await page.keyboard.press('Control+z');
+    await expect.poll(() => docSummary(page)).toEqual(['ab$x$']);
+  });
 });
 
 // D-07 (decision: restore the document as it was): Esc in an empty block math inserted mid-paragraph used to leave the

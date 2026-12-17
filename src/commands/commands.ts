@@ -1,6 +1,6 @@
 /** Command definitions shared by the menus, icons and global keyboard shortcuts (keymap.ts). All of them call the same `run`. */
 import { getEditor } from '../editor/noteSwitch';
-import { focusedMathHistory, focusedMathPos, leaveFocusedMath } from '../editor/nodes/mathNodeView';
+import { focusEditorView, focusedMathHistory, focusedMathPos, leaveFocusedMath } from '../editor/nodes/mathNodeView';
 import { insertBlockMath, insertInlineMath } from '../editor/nodes/mathKeymap';
 import {
   activeTitle,
@@ -45,7 +45,7 @@ function history(kind: 'undo' | 'redo'): void {
   if (focusedMathHistory(kind)) return;
   const ed = getEditor();
   if (!ed) return;
-  ed.view.focus();
+  focusEditorView(ed.view);
   if (kind === 'undo') ed.commands.undo();
   else ed.commands.redo();
 }

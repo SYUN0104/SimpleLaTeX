@@ -11,7 +11,13 @@ import {
   replaceNote,
   showNote,
 } from '../editor/noteSwitch';
-import { commitFocusedMath, completeFocusedLatex, focusedMathPos, leaveFocusedMath } from '../editor/nodes/mathNodeView';
+import {
+  commitFocusedMath,
+  completeFocusedLatex,
+  focusedMathPos,
+  focusEditorView,
+  leaveFocusedMath,
+} from '../editor/nodes/mathNodeView';
 import { charCount, cursorInfo } from '../editor/cursorInfo';
 import { setCursor, showNotice } from '../editor/status';
 import type { JSONNode } from '../editor/serialize/toLatex';
@@ -349,11 +355,14 @@ function openInEditor(id: string): void {
   refreshCursor();
 }
 
-/** Gives the focus to the editor. Leaves it alone if it is already inside the editor (math included) */
+/**
+ * Gives the focus to the editor (the shortcut search box, dialogs and menus hand it back through here). Leaves it alone if it is already inside
+ * the editor (math included). A key pressed right after acts on the text at once (focusEditorView: Home / Ctrl+Home are not undone)
+ */
 export function focusEditor(): void {
   const ed = getEditor();
   if (!ed || ed.view.dom.contains(document.activeElement)) return;
-  ed.view.focus();
+  focusEditorView(ed.view);
 }
 
 // ---------- Notes and tabs ----------

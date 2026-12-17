@@ -83,24 +83,29 @@ function sameRows(a: string, b: string): boolean {
 }
 
 /**
- * Focuses the editor after the app has set its selection itself (leaving math).
+ * Gives the focus to the editor's text from the app's own code (leaving math, a note switch, the shortcut search box or a dialog handing
+ * the focus back, undo from the menu). Every such call goes through here.
  * prosemirror-view treats a DOM selection change to the very start of the document within 200 ms of a `focus` event on the editor as the
  * browser resetting the selection after focus, and puts the state's selection back (DOMObserver.flush, prosemirror-view 1.44:
- * `view.input.lastFocus > Date.now() - 200`). After the app's own view.focus() the selection is already the one the app chose, so that rule
- * would only swallow Home / Ctrl+Home pressed right away (F-07). The focus time is therefore cleared once focus has moved.
+ * `view.input.lastFocus > Date.now() - 200`). After the app's own view.focus() the selection is already the one in the state (view.focus()
+ * writes it to the DOM), so that rule would only swallow Home / Ctrl+Home pressed right away (F-07). The focus time is therefore cleared when
+ * this call moved the focus. If the editor already had the focus, no `focus` event ran and the time is left alone.
  * Assumption (not public API): `view.input.lastFocus` is that focus time (a number). If it is missing, nothing is changed. The F-07 e2e tests
- * fail if this stops working.
+ * and the shell-focus "Home right after the focus returns to the editor" tests fail if this stops working.
  */
-function focusEditorView(view: EditorView): void {
+export function focusEditorView(view: EditorView): void {
+  const hadFocus = view.hasFocus();
   view.focus();
+  if (hadFocus) return;
   const input = (view as unknown as { input?: { lastFocus?: unknown } }).input;
   if (input && typeof input.lastFocus === 'number') input.lastFocus = 0;
 }
 
 /**
  * A math insert that can still be taken back without a trace (D-06, D-07). While the inserted math is empty and the document has not changed
- * since the insert, leaving it (Esc, Backspace, a click elsewhere, a note switch) restores the document from before the insert (a block insert
- * that split a paragraph joins it again) and the undo history from before it, so the next Ctrl+Z undoes the previous real edit.
+ * since the insert, leaving it (Esc, Backspace, a click elsewhere, the focus moving into another formula, a note switch) restores the document
+ * from before the insert (a block insert that split a paragraph joins it again) and the undo history from before it, so the next Ctrl+Z undoes
+ * the previous real edit. (Exception in MathNodeView.remove: a split paragraph is not joined while another formula has the focus.)
  */
 export interface MathInsert {
   /** Undo group (composition meta) of the insert; the first commit joins it (see markMathInsert) */
@@ -113,11 +118,14 @@ export interface MathInsert {
   readonly caret: number;
   /** Undo history from before the insert (null if it cannot be read: then the take-back is not used) */
   readonly history: HistorySnapshot | null;
+  /** Whether the insert split a paragraph (block math in the middle of one): taking it back joins the halves again */
+  readonly splitParagraph: boolean;
 }
 
 /**
  * Tags the transaction that inserts empty math with an undo group mark, and records what is needed to take the insert back (MathInsert).
  * Call it after the last step of tr and before dispatching it. caret: the text position the insert was made at, in the document before tr.
+ * splitParagraph: whether tr split a paragraph to make room for the math.
  *
  * When that math's first commit (or its deletion while empty, if the insert cannot be taken back) carries the same composition value,
  * prosemirror-history groups them as one unit regardless of the time gap (its rule: same composition meta, same group).
@@ -126,7 +134,7 @@ export interface MathInsert {
  * Assumption: no other transaction recorded in the undo history may come between the insert and the first commit (prosemirror-history 1.5
  * always merges into the previous group when composition matches). Recheck this if a feature is added that changes the document while empty math has focus.
  */
-export function markMathInsert(view: EditorView, tr: Transaction, caret: number): MathInsert {
+export function markMathInsert(view: EditorView, tr: Transaction, caret: number, splitParagraph = false): MathInsert {
   const group = `math-insert-${++insertSeq}`;
   tr.setMeta('composition', group);
   return {
@@ -135,6 +143,7 @@ export function markMathInsert(view: EditorView, tr: Transaction, caret: number)
     inverse: tr.steps.map((step, i) => step.invert(tr.docs[i])).reverse(),
     caret,
     history: historySnapshot(view.state),
+    splitParagraph,
   };
 }
 
@@ -260,7 +269,7 @@ let replacingDoc = false;
 
 /**
  * Calls fn while the document is swapped for another note's. Meanwhile the previous note's math NodeViews are not reused for other nodes
- * of the other note via update() but are created anew (so instance state such as insertGroup and rowEditGroup, and late-running empty-math
+ * of the other note via update() but are created anew (so instance state such as insert and rowEditGroup, and late-running empty-math
  * deletion, do not carry over to the other note). Nodes with identical content (node.eq) are reused by PM as is, without update().
  */
 export function whileReplacingDoc(fn: () => void): void {
@@ -653,17 +662,22 @@ export class MathNodeView implements NodeView {
 
   /**
    * Deletes the math node. With side, moves the cursor to the text on that side and focuses the editor.
-   * Math that is still the untouched result of an insert takes the insert back instead (document and undo history as before it, D-06/D-07).
-   * Not when focus has moved into another math (side null): joining a split paragraph again would re-create that math's field.
+   * Math that is still the untouched result of an insert takes the insert back instead (document and undo history as before it, D-06/D-07),
+   * also when the focus has moved straight from it into another formula (side null). Taking back an inline insert, or a block insert that
+   * did not split a paragraph, only removes the inserted nodes (or turns the block back into the empty paragraph it replaced): every other
+   * node stays the same object, so ProseMirror keeps the focused formula's node view and field (only its position shifts; getPos follows).
+   * The one exception is a block insert that split a paragraph while another formula has the focus: joining the halves again builds a new
+   * paragraph, and ProseMirror re-creates the node views of the second half instead of moving them, so a focused field there would be
+   * replaced and lose the focus. That case keeps the plain deletion (the halves stay split; the insert and the deletion are one undo step).
    */
   remove(side: 'before' | 'after' | null): void {
     const pos = this.getPos();
     if (pos === undefined || this.destroyed) return;
     const other = focusedView();
-    const back = other && other !== this ? null : this.takeBackInsert();
+    const back = other && other !== this && this.insert?.splitParagraph ? null : this.takeBackInsert();
     if (back && this.insert) {
       if (side === null) {
-        // The selection (a click elsewhere) follows the restored document as is
+        // The selection (a click elsewhere, or where it was while another formula took the focus) follows the restored document as is
         avoidMathNodeSelection(back);
         this.view.dispatch(back);
         return;

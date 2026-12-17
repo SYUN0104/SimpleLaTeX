@@ -4,7 +4,7 @@ import type { Editor } from '@tiptap/core';
 import type { Node as PMNode } from '@tiptap/pm/model';
 import { EditorState, TextSelection } from '@tiptap/pm/state';
 import type { JSONNode } from './serialize/toLatex';
-import { whileReplacingDoc } from './nodes/mathNodeView';
+import { focusEditorView, whileReplacingDoc } from './nodes/mathNodeView';
 import { showNotice } from './status';
 
 let editor: Editor | null = null;
@@ -129,6 +129,6 @@ export function showNote(id: string, json: JSONNode): boolean {
   whileReplacingDoc(() => view.updateState(next));
   currentId = id;
   if (host) host.scrollTop = scrollTops.get(id) ?? 0;
-  view.focus();
+  focusEditorView(view);
   return readable;
 }

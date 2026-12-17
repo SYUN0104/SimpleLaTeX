@@ -13,6 +13,13 @@ const SIMPLE_COMMANDS: Readonly<Record<string, string>> = {
   mright: '\\right',
 };
 
+/**
+ * Units whose inline shortcut gives \operatorname{X} (mathlive/shortcuts.ts §5 G; MathLive serializes them as
+ * \operatorname{\mathrm{X}}). Exported as \mathrm{X}. MathLive 0.111.4 also re-serializes a function name such as
+ * \operatorname{sech} as \operatorname{\mathrm{sech}} once the formula is edited further; that one keeps \operatorname (§5 I).
+ */
+const UNITS: ReadonlySet<string> = new Set(['mm', 'cm', 'km', 'kg']);
+
 /** Delimiters `\middle` accepts (KaTeX's list, ASCII and command forms) */
 const DELIMITERS: ReadonlySet<string> = new Set([
   '(', ')', '[', ']', '<', '>', '/', '|', '.',
@@ -153,7 +160,7 @@ function scan(s: string): string {
     }
 
     if (name === 'operatorname') {
-      // \operatorname{\mathrm{X}} → \mathrm{X}
+      // \operatorname{\mathrm{X}}: a unit → \mathrm{X}, anything else (a function name) → \operatorname{X}
       const k = skipSpaces(s, j);
       const end = groupEnd(s, k);
       if (end >= 0) {
@@ -161,7 +168,8 @@ function scan(s: string): string {
         if (/^\\mathrm(?![A-Za-z])/.test(inner)) {
           const m = skipSpaces(inner, '\\mathrm'.length);
           if (groupEnd(inner, m) === inner.length) {
-            out += `\\mathrm{${scan(inner.slice(m + 1, -1))}}`;
+            const body = scan(inner.slice(m + 1, -1));
+            out += UNITS.has(body.trim()) ? `\\mathrm{${body}}` : `\\operatorname{${body}}`;
             i = end;
             continue;
           }

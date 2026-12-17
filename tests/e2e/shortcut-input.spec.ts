@@ -162,7 +162,8 @@ test.describe('F-03 units only right after a digit', () => {
   // Defect cases: after an operator (\sin, \int, \ln are MathLive "operator" atoms) and at the start of a bracket
   for (const [keys, expected] of [
     ['sinmm', '\\sin mm'],
-    ['intrad', '\\int rad'],
+    // Typed with a space: without it `tr` matches from the `t` of `int` (MathLive matching, kept; see the block below)
+    ['int rad', '\\int rad'],
     ['lnkg', '\\ln kg'],
     ['(kg', '\\left(kg\\right)'],
   ] as const) {
@@ -340,6 +341,43 @@ test.describe('F-11 no // shortcut', () => {
   test('guard: "a//b" is two fractions as before', async ({ page }) => {
     await typeInNewMath(page, 'a//b');
     await expectMathValue(page, `\\frac{a}{\\frac{b}{${P}}}`);
+  });
+});
+
+// ---------- Shortcuts that build on letters of an earlier conversion (wave 1 review) ----------
+// MathLive matches a shortcut against the letters typed so far, including letters an earlier shortcut already converted
+// (`sint` gives \sin t at the t, then `theta` still converts). The fix loop decided no change to this matching; these are
+// the values of the code before the fix loop, and common physics input depends on them.
+
+test.describe('shortcuts after an earlier conversion keep MathLive matching', () => {
+  for (const [keys, expected] of [
+    ['sintheta', '\\sin\\theta'],
+    ['2sintheta', '2\\sin\\theta'],
+    ['x=sintheta', 'x=\\sin\\theta'],
+    ['F=mgsintheta', 'F=mg\\sin\\theta'],
+    ['sintau', '\\sin\\tau'],
+    ['sinthetadtheta', '\\sin\\theta d\\theta'],
+    ['costheta', '\\cos\\theta'],
+    ['dell', 'd\\ell'],
+    ['psigma', 'p\\sigma'],
+    ['Repsilon', 'R\\epsilon'],
+  ] as const) {
+    test(`"${keys}" gives ${expected}`, async ({ page }) => {
+      await typeInNewMath(page, keys);
+      await expectMathValue(page, expected);
+    });
+  }
+
+  test('guard: "sint" gives \\sin t', async ({ page }) => {
+    await typeInNewMath(page, 'sint');
+    await expectMathValue(page, '\\sin t');
+  });
+
+  // The cost of that matching (docs/spec.md §5 intro): `intrdr` gives \in\operatorname{tr}dr. A space after `int` ends the
+  // match (Space flushes MathLive's inline-shortcut input history), so ∫ r dr can be typed this way.
+  test('"int rdr" (with a space) gives \\int rdr', async ({ page }) => {
+    await typeInNewMath(page, 'int rdr');
+    await expectMathValue(page, '\\int rdr');
   });
 });
 

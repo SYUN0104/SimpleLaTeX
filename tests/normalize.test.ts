@@ -61,6 +61,25 @@ describe('normalizeLatex: \\operatorname{\\mathrm{X}}', () => {
   it('leaves a plain \\operatorname alone', () => {
     expect(norm('\\operatorname{sech}x')).toBe('\\operatorname{sech}x');
   });
+
+  // Once a formula is edited, MathLive 0.111.4 re-serializes \operatorname{sech} as \operatorname{\mathrm{sech}} (measured
+  // 2026-12-17). Function names keep \operatorname on export (§5 I); only the units become \mathrm.
+  it('keeps \\operatorname for a function name that MathLive wrote with \\mathrm inside', () => {
+    expect(norm('\\operatorname{\\mathrm{sech}}x+3\\operatorname{\\mathrm{mm}}')).toBe('\\operatorname{sech}x+3\\mathrm{mm}');
+  });
+
+  it('keeps \\operatorname for every function name of §5 I', () => {
+    const names = ['sech', 'csch', 'arcsec', 'arccsc', 'arccot', 'arsinh', 'arccosh', 'arcsinh', 'sgn', 'erf', 'erfc', 'lcm', 'tr', 'rank', 'Re', 'Im'];
+    for (const name of names) {
+      expect(norm(`\\operatorname{\\mathrm{${name}}}x`), name).toBe(`\\operatorname{${name}}x`);
+    }
+  });
+
+  it('still writes the units as \\mathrm', () => {
+    for (const unit of ['mm', 'cm', 'km', 'kg']) {
+      expect(norm(`3\\operatorname{\\mathrm{${unit}}}`), unit).toBe(`3\\mathrm{${unit}}`);
+    }
+  });
 });
 
 describe('normalizeLatex: \\degree', () => {

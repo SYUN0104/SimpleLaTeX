@@ -335,6 +335,35 @@ test.describe('D-03 tab-bar click from the shortcut search box', () => {
   });
 });
 
+// ---------- Wave 1 review: keys act at once after the app hands the focus back to the editor (as F-07 for math) ----------
+
+test.describe('Home right after the focus returns to the editor', () => {
+  test('after the search box hands the focus back, Home moves to the line start at once', async ({ page }) => {
+    await page.keyboard.type('abcd');
+    await page.keyboard.press('Control+/');
+    await expect(panel(page)).toBeVisible();
+    await searchBox(page).click();
+    await expect(searchBox(page)).toBeFocused();
+    await clickEmptyTabBar(page);
+    await expectEditorFocused(page);
+    await page.keyboard.press('Home');
+    await page.keyboard.press('X');
+    await expect.poll(() => docSummary(page)).toEqual(['Xabcd']);
+  });
+
+  test('(guard) after switching notes by clicking a tab, Home moves to the line start at once', async ({ page }) => {
+    await page.keyboard.type('abcd');
+    await page.keyboard.press('Alt+n');
+    await expect(page.locator('.tab')).toHaveCount(2);
+    await page.keyboard.type('zz');
+    await page.locator('.tab .tab-title').first().click();
+    await expectEditorFocused(page);
+    await page.keyboard.press('Home');
+    await page.keyboard.press('X');
+    await expect.poll(() => docSummary(page)).toEqual(['Xabcd']);
+  });
+});
+
 // ---------- D-09: Ctrl+S with the rename box open commits the typed name first ----------
 
 test.describe('D-09 Ctrl+S during a rename', () => {

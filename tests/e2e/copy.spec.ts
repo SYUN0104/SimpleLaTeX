@@ -402,6 +402,18 @@ test.describe('Ctrl+C inside a math field (no selection = whole field)', () => {
     const clip = await clipboardStripped(page);
     expect(clip).toBe('d=$3\\mathrm{mm}$');
   });
+
+  // Typing after a function makes MathLive re-serialize it as \operatorname{\mathrm{sech}} (measured 2026-12-17):
+  // the function name keeps \operatorname on export (§5 I), the unit becomes \mathrm
+  test('a function name keeps \\operatorname after more is typed: sechx+3mm', async ({ page }) => {
+    await makeInline(page, 'sechx+3mm');
+    await page.keyboard.press('Control+Shift+c');
+    expect(await clipboardStripped(page)).toBe('$\\operatorname{sech}x+3\\mathrm{mm}$');
+    await page.keyboard.press('ArrowLeft');
+    await expectMathMode(page);
+    await copy(page);
+    expect(await strip(copied)).toBe('$\\operatorname{sech}x+3\\mathrm{mm}$');
+  });
 });
 
 // ---------- Partly filled math ----------
