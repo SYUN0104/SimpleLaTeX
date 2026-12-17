@@ -125,6 +125,32 @@ describe('normalizeLatex: MathLive-only commands', () => {
   });
 });
 
+// MathLive 0.111.4 serializes the delimiter of \middle as a group when the braket template is inserted (\middle{|}),
+// which KaTeX rejects ("Invalid delimiter type 'ordgroup'"). Export writes the bare delimiter.
+describe('normalizeLatex: \\middle{X}', () => {
+  it('unwraps the delimiter of a braket', () => {
+    const out = normalizeLatex('\\left\\langle a\\middle{|}b\\right\\rangle');
+    expect(strip(out)).toBe('\\left\\langlea\\middle|b\\right\\rangle');
+    parses(out);
+  });
+
+  it('unwraps a command delimiter', () => {
+    const out = normalizeLatex('\\left(a\\middle{\\|}b\\right)');
+    expect(strip(out)).toBe(strip('\\left(a\\middle\\|b\\right)'));
+    parses(out);
+  });
+
+  it('keeps a bare \\middle delimiter as it is', () => {
+    expect(normalizeLatex('\\left\\langle a\\middle|b\\right\\rangle')).toBe('\\left\\langle a\\middle|b\\right\\rangle');
+  });
+
+  it('is stable when applied twice', () => {
+    const once = normalizeLatex('\\left\\langle \\placeholder{}\\middle{|}\\placeholder{}\\right\\rangle');
+    expect(normalizeLatex(once)).toBe(once);
+    parses(once);
+  });
+});
+
 describe('normalizeLatex: pass-through', () => {
   const standard = [
     '\\frac{1}{2}+\\sqrt{x}',

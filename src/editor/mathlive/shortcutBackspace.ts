@@ -32,6 +32,26 @@ function internalOf(mf: MathfieldElement): MathfieldInternal | null {
   return mfi && Array.isArray(mfi.inlineShortcutBuffer) && typeof mfi.model?.setState === 'function' ? mfi : null;
 }
 
+/**
+ * Shift+Backspace in math behaves exactly like Backspace (D-12; Shift is often still held after typing a capital letter).
+ * MathLive binds it to deleteForward, and in math mode to removeColumn (which does nothing outside a matrix), and the Backspace
+ * rules here and in MathNodeView did not all accept it. Instead of teaching every path about Shift, the event itself is made to
+ * read shiftKey = false (an own property shadows the KeyboardEvent getter). Every listener after this one on the host, and
+ * MathLive's own handling in its shadow DOM, which runs after the host's capture listeners, then sees a plain Backspace:
+ * MathLive's keybinding lookup (deleteBackward, also in LaTeX command mode), its inline-shortcut input history (one entry
+ * popped, where shift+[Backspace] would flush it), the rule below, and MathNodeView's empty-math and empty-line rules.
+ * The empty-accent rule in accentExit.ts runs before this listener and accepts Shift itself.
+ * (Rebinding shift+[Backspace] through the public keybindings option would still flush the input history.)
+ */
+function treatShiftBackspaceAsBackspace(e: KeyboardEvent): void {
+  if (e.key !== 'Backspace' || !e.shiftKey || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  try {
+    Object.defineProperty(e, 'shiftKey', { value: false });
+  } catch {
+    // If the property cannot be redefined, Shift+Backspace keeps MathLive's default
+  }
+}
+
 export function attachShortcutBackspace(mf: MathfieldElement): { detach: () => void; reset: () => void } {
   // History entries of key input converted by an inline shortcut. The conversion ends synchronously inside keydown and leaves an unnamed
   // snapshot() at the end, so lastOp becomes ''. Auto-closing brackets leave 'insert-fence' inside keydown; exponent conversion happens
@@ -57,11 +77,13 @@ export function attachShortcutBackspace(mf: MathfieldElement): { detach: () => v
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
+    treatShiftBackspaceAsBackspace(e);
     try {
       entryBeforeKey = lastEntry(internalOf(mf));
     } catch {
       entryBeforeKey = undefined;
     }
+    // (Shift+Backspace already reads shiftKey = false here)
     if (e.key !== 'Backspace' || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     if (mf.mode !== 'math') return;
     try {

@@ -568,7 +568,7 @@ test.describe('review regressions: empty aligned and undo', () => {
     await expect.poll(async () => (await docSummary(page))[0]).toContain('x');
   });
 
-  test('Enter then Esc is undone with a single Ctrl+Z', async ({ page }) => {
+  test('Enter then Esc (tidied back to the same value) leaves no undo step (D-06)', async ({ page }) => {
     await startBlock(page);
     await pressKeys(page, 'a=b');
     await page.waitForTimeout(600);
@@ -579,8 +579,8 @@ test.describe('review regressions: empty aligned and undo', () => {
     await page.keyboard.press('Escape');
     await expectTextMode(page);
     await expect.poll(() => docSummary(page)).toEqual(['$$a=b+c$$', '']);
-    await page.keyboard.press('Control+z'); // Enter + the cleanup on exit
-    await page.keyboard.press('Control+z'); // +c
+    // Enter and the cleanup on exit cancel out and leave no history entry, so the first Ctrl+Z undoes +c
+    await page.keyboard.press('Control+z');
     await expect.poll(async () => (await docSummary(page))[0]).toBe('$$a=b$$');
   });
 

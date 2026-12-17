@@ -64,7 +64,9 @@ export const shortcutCatalog: readonly CatalogEntry[] = [
   e(G, 'β', 'beta'),
   e(G, 'γ', 'gamma'),
   e(G, 'δ', 'delta'),
-  e(G, 'ε', 'epsilon'),
+  // Each label is the glyph MathLive 0.111.4 renders for the command: \epsilon ϵ (U+03F5) and \varepsilon ε (U+03B5),
+  // \phi ϕ (U+03D5) and \varphi φ (U+03C6), as in TeX
+  e(G, 'ϵ', 'epsilon'),
   e(G, 'ζ', 'zeta'),
   e(G, 'η', 'eta'),
   e(G, 'θ', 'theta'),
@@ -79,7 +81,7 @@ export const shortcutCatalog: readonly CatalogEntry[] = [
   e(G, 'σ', 'sigma'),
   e(G, 'τ', 'tau'),
   e(G, 'υ', 'upsilon'),
-  e(G, 'φ', 'phi'),
+  e(G, 'ϕ', 'phi'),
   e(G, 'χ', 'chi'),
   e(G, 'ψ', 'psi'),
   e(G, 'ω', 'omega'),
@@ -93,9 +95,9 @@ export const shortcutCatalog: readonly CatalogEntry[] = [
   e(G, 'Φ', 'Phi'),
   e(G, 'Ψ', 'Psi'),
   e(G, 'Ω', 'Omega'),
-  e(G, 'ε 변형', 'varepsilon'),
+  e(G, 'ε', 'varepsilon'),
   e(G, 'ϑ', 'vartheta'),
-  e(G, 'ϕ', 'varphi'),
+  e(G, 'φ', 'varphi'),
 
   // D. Calculus and vector analysis
   e(C, '합', 'sum'),

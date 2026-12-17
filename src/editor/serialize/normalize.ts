@@ -13,6 +13,17 @@ const SIMPLE_COMMANDS: Readonly<Record<string, string>> = {
   mright: '\\right',
 };
 
+/** Delimiters `\middle` accepts (KaTeX's list, ASCII and command forms) */
+const DELIMITERS: ReadonlySet<string> = new Set([
+  '(', ')', '[', ']', '<', '>', '/', '|', '.',
+  '\\{', '\\}', '\\|',
+  ...[
+    'lparen', 'rparen', 'lbrack', 'rbrack', 'lbrace', 'rbrace', 'lfloor', 'rfloor', 'lceil', 'rceil',
+    'langle', 'rangle', 'lt', 'gt', 'lvert', 'rvert', 'lVert', 'rVert', 'lgroup', 'rgroup', 'lmoustache', 'rmoustache',
+    'backslash', 'vert', 'Vert', 'uparrow', 'Uparrow', 'downarrow', 'Downarrow', 'updownarrow', 'Updownarrow',
+  ].map((name) => `\\${name}`),
+]);
+
 const isLetter = (c: string | undefined): boolean => c !== undefined && /[A-Za-z]/.test(c);
 const isSpace = (c: string | undefined): boolean => c !== undefined && /\s/.test(c);
 
@@ -193,6 +204,22 @@ function scan(s: string): string {
           out = splice(out, ch, s[i]);
           continue;
         }
+      }
+      out += s.slice(i, j);
+      i = j;
+      continue;
+    }
+
+    if (name === 'middle') {
+      // \middle{|} → \middle| : MathLive 0.111.4 writes the delimiter of \middle as a group (the braket template),
+      // which KaTeX rejects ("Invalid delimiter type 'ordgroup'"). A bare delimiter (\middle|) is left as it is.
+      const k = skipSpaces(s, j);
+      const end = groupEnd(s, k);
+      const delim = end >= 0 ? s.slice(k + 1, end - 1).trim() : '';
+      if (DELIMITERS.has(delim)) {
+        out = splice(out + '\\middle', delim, s[end]);
+        i = end;
+        continue;
       }
       out += s.slice(i, j);
       i = j;

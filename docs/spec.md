@@ -78,7 +78,7 @@ Menu items:
 - A search box at the top, and below it a list by category: `모드` (Modes) / `파일·편집` (File / Edit) / `보기` / `수식 입력` (Math input) (§5 A–G).
 - The list is generated automatically from the actual keyboard shortcut and inline shortcut definitions, so what it shows never drifts from what the keys do.
 - The open/closed state is remembered.
-- Details (Phase 5, user-confirmed 2026-12-04): `수식 입력` is divided into the §5 subgroups (`구조` (Structure), `함수` (Functions), `그리스 문자` (Greek letters), `미적분·벡터해석` (Calculus and vector analysis), `물리 표기` (Physics notation), `관계·연산 기호` (Relations and operators), `단위` (Units)). The title and the search box stay at the top when the list scrolls. Opening and closing the panel leaves the focus in the editor or the math field unchanged.
+- Details (Phase 5, user-confirmed 2026-12-04): `수식 입력` is divided into the §5 subgroups (`구조` (Structure), `함수` (Functions), `그리스 문자` (Greek letters), `미적분·벡터해석` (Calculus and vector analysis), `물리 표기` (Physics notation), `관계·연산 기호` (Relations and operators), `단위` (Units)). The title and the search box stay at the top when the list scrolls. Opening and closing the panel leaves the focus in the editor or the math field unchanged. Each Greek-letter row shows the glyph its command renders in MathLive (`epsilon` ϵ, `varepsilon` ε, `phi` ϕ, `varphi` φ; fix loop F-13).
 
 ### 2.5 Status bar
 Five cells separated by vertical dividers.
@@ -130,8 +130,14 @@ One small popover covers everything.
   - While a LaTeX command is being typed after `\`, `Enter` and `Esc` confirm the command and `Backspace` deletes only the typed characters (MathLive default behavior). The math is not considered empty at that point.
   - In text, `Backspace` right after math and `Delete` right before math do not delete the math; they move into it (this prevents deleting a long formula in one keystroke by mistake).
   - `Backspace` right after a symbol produced by an inline shortcut deletes only the last typed character (Desmos style; user decision: option A): `3km` ⌫ → `3k` (then `g` → 3 kg), `alpha` ⌫ → `alph`, `sinh` ⌫ → `sin`, `->` ⌫ → `-`. Further `Backspace` presses also revert one character at a time (`alpha` `b` ⌫⌫ → `alph`, `sinh` ⌫⌫ → `si`). This applies only right after an inline shortcut is typed. After the caret is moved with the arrow keys or a click, or after an automatic conversion that is not an inline shortcut (closing brackets, `2e3` → 2×10³), MathLive's default behavior applies (the whole symbol is deleted). Inline shortcuts that create placeholders, such as `sqrt` and `vec`, also keep the default behavior.
+  - `Shift+Backspace` behaves exactly like `Backspace`, in math (every rule above, empty math, empty lines of multi-line math, a LaTeX command being typed) and in text (right after math it moves into the math) (fix loop D-12, 2026-12-17).
   - `Ctrl+M` with text selected does not delete the selection; it inserts math at the end of the selection.
   - `Ctrl+Shift+M` places block math as follows: in an empty paragraph, in place of that paragraph; at the end of a paragraph, after it; at the start, before it; in the middle, it splits the paragraph and fills the gap. There is always a paragraph after block math.
+- Fix loop details (2026-12-17):
+  - Math that is inserted and left untouched restores the document exactly as it was before `Ctrl+M` / `Ctrl+Shift+M` (a paragraph split by block math is joined again, the paragraph added after the block is removed, the caret returns to where it was) and leaves no undo step, whichever way it is left (`Esc`, `Ctrl+M`, an arrow key, `Backspace`, a click elsewhere, a note switch). The next `Ctrl+Z` undoes the edit before. (If focus moves straight from the fresh empty math into another formula, the empty math is removed as before, with one undo step.)
+  - Undo after deleting a formula's characters one by one: the document follows each committed keystroke, and an empty value is never committed. So after `xy` ⌫ ⌫ and the removal of the emptied formula, `Ctrl+Z` brings the formula back with the last non-empty value (`x`), and the next `Ctrl+Z` gives `xy`. Deleting everything at once (select all, `Backspace`) restores the whole formula with one `Ctrl+Z`. (Kept as is: D-08.)
+  - After leaving math, keys act on the text at once (`Home` / `Ctrl+Home` right after `Esc` move the caret immediately).
+  - Leaving math with an arrow key happens once MathLive has finished that keystroke. `↑` out of block math that is the first block creates an empty paragraph above and puts the caret there; a key typed right after lands there.
 - Hangul composition input does not go into math and is ignored. The status bar briefly shows a notice.
 - Inside math, the inline shortcuts in §5 are converted automatically.
 
@@ -141,7 +147,7 @@ One small popover covers everything.
 - To exit block math, press `Esc`, or `↓` at the end of the last line.
 - Copy result: `$$\begin{aligned} a &= b \\ &= c \end{aligned}$$`
 - Details (set in Phase 3, 2026-12-02):
-  - `Enter` inserts an empty line **after** the line with the caret (it does not split the line, even in the middle) and moves to the right cell of the new line. In empty math it does nothing. One `Enter` is one undo step. `Ctrl/Alt+Enter` does nothing inside math.
+  - `Enter` inserts an empty line **after** the line with the caret (it does not split the line, even in the middle) and moves to the right cell of the new line. In empty math it does nothing. One `Enter` is one undo step; if the lines it added are removed again by the cleanup on exit (`Enter` then `Esc`), it leaves no undo step at all. `Ctrl/Alt+Enter` does nothing inside math.
   - The alignment point is the first **top-level** relation operator of the line (`=` `<` `>` `\le` `\ge` `\ne` `\approx` `\equiv` `\sim` `\propto` `\to` `\Rightarrow` `\iff` `\overset{?}{=}` and so on; operators inside brackets, groups and matrices are ignored). A line without a relation operator starts at the alignment point.
   - Lines are realigned on `Enter` (that line) and when math is exited (all lines), not while typing. On exit, empty lines are removed, and if only one line remains, `aligned` is unwrapped back into ordinary single-line math. A line where `=` was typed in the left cell is also realigned at this point.
   - `Backspace` on an empty line deletes the line and moves the caret to the end of the previous line. `Backspace` at the start of a cell on a line with content does nothing (lines are not merged).
@@ -159,6 +165,8 @@ One small popover covers everything.
 - Pressing `Ctrl+Shift+C` briefly shows `전체를 LaTeX로 복사했습니다` (Copied all as LaTeX) in the status bar.
 - Output LaTeX follows the compatibility rules in §5 I.
 - Math that contains commands that will not render elsewhere (a hand-typed typo such as `\thta`) is copied as is, and the status bar briefly shows `수식 N개에 알 수 없는 명령이 있습니다` (N formulas contain unknown commands) (user decision, 2026-12-02).
+- `Ctrl+S`, `Ctrl+Shift+C` and the copy icon first complete a LaTeX command still being typed after `\`, in the field itself (as `Enter` does), so the file and the clipboard hold what is on screen. The math keeps the focus, and the next letter goes after the command (`\pi`, then `x` gives `\pi x`) (fix loop F-01).
+- If the math being edited was just emptied, the automatic title used for the `Ctrl+S` file name is taken from the exported content, so name and content agree (`ab` + emptied math → `ab.md`). A title set by hand is kept (fix loop F-09).
 
 ### 3.5 Notes and tabs
 - Notes are kept in browser storage, and open notes appear as tabs.
@@ -244,6 +252,8 @@ Written after checking MathLive 0.111's default inline shortcut table (source `s
 
 □ is a placeholder that the cursor moves into after the input.
 
+A shortcut may extend one that already converted (`sin` → `sinh`, `in` → `int`), but it never starts inside the letters of an earlier conversion: `int` then `rdr` gives ∫ rdr (before the fix loop, MathLive matched `tr` from the `t` of `int` and gave `\in\operatorname{tr}dr`).
+
 **A. Structure** (`구조`)
 
 | Input | Result | Type |
@@ -268,7 +278,8 @@ Written after checking MathLive 0.111's default inline shortcut table (source `s
 | Inverse hyperbolic | `arcsinh` `arcoth` `arccoth` | Added |
 | Exponential / logarithm | `exp` `ln` `lg` | Built-in |
 | Exponential / logarithm | `log` | Changed: the default is `log_□`, which always attaches a base placeholder. Changed to plain `log`; type the base yourself with `log_` |
-| Limit | `lim` (→ `lim_{□→□}`) `liminf` `limsup` | Built-in |
+| Limit | `lim` (→ `lim_{□→□}`) | Built-in |
+| Limit | `liminf` `limsup` (→ `liminf_{□}`, `limsup_{□}`) | Built-in values, reached through `lim`: `lim` converts at its third letter, and `inf` / `sup` typed as the first thing in its first box turn it into `\liminf_{□}` / `\limsup_{□}` (fix loop F-04). In the second box they stay `\inf` / `\sup` (`infty` gives ∞) |
 | Max / min | `max` `min` `argmax` `argmin` | Built-in |
 | Supremum / infimum | `sup` | Changed: by default it turns into the superset symbol ⊃. Changed to the supremum `\sup` |
 | Supremum / infimum | `inf` | Added (`\inf`). Infinity is `infty` or `oo` |
@@ -311,13 +322,15 @@ Variants: `varepsilon` `vartheta` `varphi`
 | `dot` `ddot` | `\dot{□}` `\ddot{□}` time derivatives |
 | `bar` `tilde` | `\bar{□}` `\tilde{□}` |
 | `cross` | × (cross product). The dot product is `*` → · |
-| `ket` `bra` `braket` | ∣□⟩, ⟨□∣, ⟨□∣□⟩ |
+| `ket` `bra` `braket` | ∣□⟩, ⟨□∣, ⟨□∣□⟩. `braket` is reached through `bra`: `ket` typed into the fresh, empty box of a `bra` turns it into ⟨□∣□⟩ with the caret in the first box; a bra that already has content stays as typed (`bra x ket` → a ket inside the bra) (fix loop F-05) |
 | `avg` | ⟨□⟩ average / expectation value |
 | `dag` | Superscript † |
 | `hbar` `ell` | ℏ, ℓ |
 | `rm` | `\mathrm{□}` upright text for units and subscripts (the letters typed from the placeholder onward become upright) |
 
 At the end of the placeholder of an accent (`vec` `hat` `dot` `ddot` `bar` `tilde`), pressing a key that is not a letter (`=` `+` `/` `^` `_`, digits and so on) first exits the accent. Letters stay inside, so `dot theta` becomes `\dot{\theta}`. `vec F / m` becomes `\frac{\vec{F}}{m}` (set in Phase 1).
+
+Space inside an accent body, including the empty body right after `vec` `hat` …, is ignored and the caret stays inside, so `vec F = m vec a` typed with spaces gives `\vec{F}=m\vec{a}`. Like Space elsewhere in math, it still ends the letters typed so far for inline shortcuts (`vec p` Space `i` → `\vec{pi}`). `Backspace` in an empty accent body removes the accent: `vecF` ⌫ → `\vec{□}`, ⌫ → empty math (still in math mode), ⌫ → the empty math is deleted (fix loop F-02, 2026-12-17).
 
 **F. Relations and operators** (`관계·연산 기호`)
 
@@ -338,8 +351,9 @@ At the end of the placeholder of an accent (`vec` `hat` `dot` `ddot` `bar` `tild
 | `therefore` | ∴ | Added |
 
 **G. Units** (`단위`)
-- `mm` `cm` `km` `kg` right after a number turn into upright units (built-in).
+- `mm` `cm` `km` `kg` right after a number turn into upright units (built-in values; changed: MathLive also converts them at the start of a field and after a function such as `\sin`, so the app restricts them to right after a digit).
 - `rad` right after a number becomes `\mathrm{rad}` (added; user request, Phase 1). It does not overlap with `grad` (∇).
+- All five convert only when the character right before their first letter is a digit (`3mm`, `2.5mm`, `3 rm kg`). At the start of a field or a bracket, after letters, operators or functions they stay plain letters (`rad` alone, `\sin mm`). `rm kg` gives `\mathrm{kg}` (fix loop F-03).
 - Other units are entered with `rm`.
 
 **H. Disabled built-in shortcuts**
@@ -354,14 +368,15 @@ The default table has entries that conflict with products of variables in physic
 | `dx` `dy` `dt` | They are output as MathLive-only commands that standard LaTeX does not have. Left as the ordinary letters `dx` |
 | `lb` `mi` `ft` `inch` | Rarely needed |
 | `>->>` `::` | They produce commands KaTeX does not have (`\twoheadrightarrowtail` `\Colon`) and are rarely needed (measured in Phase 1) |
+| `//` | It can never fire: the first `/` already makes a fraction. Its built-in output `\slash` is not in KaTeX either (fix loop F-11; `a//b` gives two nested fractions, as before) |
 
 **I. Output LaTeX compatibility rules**
 - Function names that standard LaTeX and KaTeX do not have are output as `\operatorname{...}`. These are: `sech` `csch` `arcsec` `arccsc` `arccot`, all inverse hyperbolic functions, and `sgn` `erf` `erfc` `lcm` `tr` `rank` `Re` `Im`. (Checked against the KaTeX support list: `\sin` `\cosh` `\coth` `\arctan` `\ln` `\det` `\dim` `\ker` `\sup` `\inf` and the like are used as the standard commands.)
 - If MathLive-only commands (`\degree`, `\doubleprime` and so on) remain, they are substituted with standard commands on export.
 - An automated test checks that the output of every inline shortcut parses in KaTeX without errors. It checks the whole merged inline shortcut table of the real app (`e2e/math-mode.spec.ts`).
-- Built-in entries caught by that check were changed to standard commands (Phase 1): `''` → `^{\prime\prime}` (default `\doubleprime`), `∂` → `\partial`, `∆` → `\Delta` (default `\differentialD`), `?=` → `\overset{?}{=}` (default `\questeq`), `//` → `/` (default `\slash`).
+- Built-in entries caught by that check were changed to standard commands (Phase 1): `''` → `^{\prime\prime}` (default `\doubleprime`), `∂` → `\partial`, `∆` → `\Delta` (default `\differentialD`), `?=` → `\overset{?}{=}` (default `\questeq`). (`//` → `/` was here until the fix loop; it is now disabled, §5 H.)
 - MathLive-only outputs that remain for inline shortcuts: `deg` → `\degree` (KaTeX supports it), and the unit `3mm` → `\operatorname{\mathrm{mm}}` (KaTeX parses it, but it is cleaned up to `\mathrm{mm}` on export, Phase 2).
-- Normalization on export (Phase 2, `serialize/normalize.ts`): placeholders `\placeholder{}` are removed (argument slots become `{}`), `\operatorname{\mathrm{X}}` → `\mathrm{X}`, `\degree` → `^{\circ}` (the default MathJax configuration in Obsidian does not know `\degree`; after a superscript it becomes `{}^{\circ}`), `\differentialD` `\capitalDifferentialD` `\exponentialE` `\imaginaryI` → `\mathrm{d}` `\mathrm{D}` `\mathrm{e}` `\mathrm{i}`, `\doubleprime` → `^{\prime\prime}`, `\questeq` → `\overset{?}{=}`, `\mleft`/`\mright` → `\left`/`\right`, `\error{x}` → `x`, `\unicode{"…}` → the character itself (special characters and surrogates stay as is), and trailing whitespace is removed (including a trailing `\ `). Any other math that KaTeX cannot parse is exported as is, with a warning (§3.4).
+- Normalization on export (Phase 2, `serialize/normalize.ts`): placeholders `\placeholder{}` are removed (argument slots become `{}`), `\operatorname{\mathrm{X}}` → `\mathrm{X}`, `\degree` → `^{\circ}` (the default MathJax configuration in Obsidian does not know `\degree`; after a superscript it becomes `{}^{\circ}`), `\differentialD` `\capitalDifferentialD` `\exponentialE` `\imaginaryI` → `\mathrm{d}` `\mathrm{D}` `\mathrm{e}` `\mathrm{i}`, `\doubleprime` → `^{\prime\prime}`, `\questeq` → `\overset{?}{=}`, `\mleft`/`\mright` → `\left`/`\right`, `\error{x}` → `x`, `\unicode{"…}` → the character itself (special characters and surrogates stay as is), `\middle{|}` → `\middle|` (a delimiter in braces, which KaTeX rejects; fix loop), and trailing whitespace is removed (including a trailing `\ `). Any other math that KaTeX cannot parse is exported as is, with a warning (§3.4).
 
 ---
 
@@ -398,6 +413,11 @@ APIs verified in the official docs (re-verified in Phase 0 against the 0.111.4 s
 - (measured in Phase 1, MathLive defect) Backspace after a symbol produced by an inline shortcut deletes the whole symbol but removes only the last character from the input history (`inlineShortcutBuffer`). So after `3km` ⌫ the screen shows `3`, yet typing `g` brings `kg` back. The same happens in a MathLive field with default settings. (MathLive has a path that turns Backspace right after an inline shortcut into undo, but it does not work because the unnamed `snapshot()` at the end of inline shortcut processing overwrites `undoManager.lastOp` with `''`.) The last entry of the input history holds "the state just before the last character was typed", so the workaround calls `model.setState` with that state and removes only the last entry from the history (`shortcutBackspace.ts`). The workaround applies only to entries of keys that an inline shortcut converted: right after a single key is processed (in the host's bubble-phase `keydown`; MathLive handles the key synchronously in the capture phase inside its shadow DOM), the entry is marked if a new entry appeared and `lastOp === ''`. Auto-closing brackets leave `insert-fence`, and exponent notation conversion happens separately 1 s later, so neither is caught. Ordinary characters are inserted by the sink's `input` after keydown, so the character right after an inline shortcut is marked too, but the check "if the text before the caret is exactly the last typed character, use the default behavior" filters it out (a safeguard that must not be removed). Marking on the `input` event fails under fast repeated typing, because the next key arrives first and the mark is lost; deciding by `lastOp` at the moment of Backspace goes wrong, because the default Backspace and window switches interfere. `setState` does not redraw, so `mf.selection = mf.selection` flags the field for redraw and the `scrollIntoView` command draws it on the spot (the setter alone defers it to the next animation frame). `setValue` does not clear the input history, so when a document value is put into the field by undo or a similar action (`setFieldValue`), the history is cleared as well (`flushInlineShortcutBuffer`). If it is not cleared, the old history brings deleted symbols back.
 - (measured in Phase 1) Inside an accent (`\vec` and the like), everything typed keeps going into the accent. Whether the caret is inside an accent cannot be read through the public API, so the code reads the internal model (`_mathfield.model`, assuming the pinned 0.111.4) to decide (`accentExit.ts`).
 - (measured in Phase 1) The `::part(container)` padding must be 0 so that inline math does not exceed the line height (15px × 2).
+- Verified in the fix loop (2026-12-17, 0.111.4 source and measurement):
+  - The inline shortcut context (`after`) is checked against the atom right before the first typed letter, skipping `subsup` and `placeholder` atoms: `digit` means an upright-mode `mord` whose value ends in a digit; `operator` means a `mop` / `operator` / `extensible-symbol` atom such as `\sin` or `\int` (not `+`). The built-in units used `nothing+digit+operator`.
+  - Space in math (no `mathModeSpace`) flushes the inline-shortcut input history and runs `moveAfterParent`; with the `\vec{□}` placeholder selected it deletes the placeholder first. `deleteBackward` at the start of an empty accent body does nothing. `Shift+Backspace` is bound to `deleteForward` (and `removeColumn` in math mode), and any keystroke string other than `[Backspace]` flushes the whole input history, so the app makes the event read `shiftKey = false` instead of adding a keybinding (`shortcutBackspace.ts`).
+  - A shortcut with a placeholder clears the input history when the caret moves into its box, so a longer shortcut that starts with it (`liminf` after `lim`, `braket` after `bra`) can never be matched; `shortcutRewrite.ts` rewrites the fresh template right after `inf` / `sup` / `ket` converts in it (a bubble-phase keydown listener runs synchronously right after MathLive's own key handling, before the late `input`). MathLive also tries every shorter tail of the input history, so a later shortcut could start inside the letters of an earlier conversion; the same module merges each conversion's entries while a key is matched.
+  - The braket template can serialize its middle delimiter as `\middle{|}`, which KaTeX rejects; normalization writes `\middle|`.
 
 ### 6.2 Document editor frameworks
 
@@ -421,6 +441,11 @@ Verified in Phase 4 (2026-12-03, Tiptap 3.35.1 / prosemirror-state and prosemirr
 - `updateState` does not fire Tiptap's `update` or `transaction` events. The status bar and other parts are updated directly after the switch.
 - So that PM does not reuse a math NodeView for a node of another note during the swap, `MathNodeView.update()` returns false while the switch is in progress (`whileReplacingDoc`).
 - Before the switch, the math being edited is committed and cleaned up the same way as on `Esc` (`leaveFocusedMath`), and a scheduled save runs immediately.
+
+Verified in the fix loop (2026-12-17, prosemirror-view 1.44, prosemirror-history 1.5):
+- prosemirror-view treats a DOM selection that lands on the start of the document within 200 ms of the editor's `focus` event as "the browser reset the selection after focus" and restores the state's selection. After the app focuses the editor itself (leaving math), that heuristic swallowed `Home` / `Ctrl+Home`; the app clears `view.input.lastFocus` right after its own `view.focus()` (guarded internal).
+- Leaving block math upward inside MathLive's keystroke handling made ProseMirror re-render the block while MathLive was still using its model (`announce` on a disposed field). The `move-out` exit runs in a microtask, after MathLive's handler returns and before the next key.
+- prosemirror-history has no API to drop an event. To leave no undo step for a math insert that ends with nothing, the app records the history plugin state before the insert and, when the math is left untouched, dispatches the inverse steps with the history plugin's own meta (`historyState`) so that state is restored as it was (guarded: if the plugin state cannot be found, the old behaviour stays).
 
 ### 6.3 Existing projects for reference (not used as is)
 
@@ -513,8 +538,9 @@ src/
       shortcuts.ts          inline shortcut table (the file users edit)
       shortcutCatalog.ts    inline shortcuts shown in the shortcut panel (category, name, trigger); a test fails if it drifts from the inline shortcut table
       styledPlaceholder.ts  bold/upright style for characters typed into bf/rm placeholders (works around a MathLive limit)
-      accentExit.ts         non-letter key at the end inside an accent → move out of the accent
-      shortcutBackspace.ts  Backspace after an inline shortcut symbol → delete only the last letter (MathLive defect workaround)
+      accentExit.ts         non-letter key at the end inside an accent → move out of the accent; Space stays inside; Backspace removes an empty accent
+      shortcutBackspace.ts  Backspace after an inline shortcut symbol → delete only the last letter (MathLive defect workaround); Shift+Backspace = Backspace
+      shortcutRewrite.ts    liminf / limsup / braket reached through lim / bra; no shortcut starting inside the letters of an earlier conversion
       imeGuard.ts           blocks Hangul composition inside math + notice
       align.ts              block math Enter, empty-line Backspace, cleanup on exit, keeping the caret in cells (only place that touches MathLive's internal model)
     serialize/
@@ -532,7 +558,8 @@ src/
     backup.ts               create, read and merge backup files (pure functions); the actual export and import are in workspace.ts
 tests/
   toLatex.test.ts, normalize.test.ts, aligned.test.ts, validate.test.ts, keys.test.ts, shortcuts.test.ts, notes.test.ts, shortcutCatalog.test.ts, backup.test.ts
-  e2e/math-mode.spec.ts, copy.spec.ts, multiline.spec.ts, tabs-autosave.spec.ts, zoom.spec.ts, panel-settings.spec.ts
+  e2e/math-mode.spec.ts, copy.spec.ts, multiline.spec.ts, tabs-autosave.spec.ts, zoom.spec.ts, panel-settings.spec.ts,
+      accents.spec.ts, shortcut-input.spec.ts
 ```
 
 Design principles:

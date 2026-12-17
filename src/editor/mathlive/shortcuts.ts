@@ -20,7 +20,9 @@ export const CUSTOM_SHORTCUTS: Readonly<Record<string, ShortcutValue>> = {
   arcoth: '\\operatorname{arcoth}',
   arccoth: '\\operatorname{arccoth}',
   log: '\\log', // The default is \log_{#?}
-  sup: '\\sup', // The default is \supset
+  // The default is \supset. The built-in liminf / limsup never fire as typed (lim converts first, then inf / sup in its
+  // first box): shortcutRewrite.ts turns that \lim into MathLive's own \liminf_{#?} / \limsup_{#?}
+  sup: '\\sup',
   inf: '\\inf',
   tr: { value: '\\operatorname{tr}', after: AFTER_NOT_LETTER }, // Avoids a clash with trace
   rank: '\\operatorname{rank}',
@@ -51,6 +53,7 @@ export const CUSTOM_SHORTCUTS: Readonly<Record<string, ShortcutValue>> = {
   cross: '\\times',
   ket: '\\left|#?\\right\\rangle',
   bra: '\\left\\langle#?\\right|',
+  // Never fires as typed (bra converts first, then ket inside it): shortcutRewrite.ts turns that bra into this value
   braket: '\\left\\langle#?\\middle|#?\\right\\rangle',
   avg: '\\left\\langle#?\\right\\rangle',
   dag: '^{\\dagger}',
@@ -72,15 +75,21 @@ export const CUSTOM_SHORTCUTS: Readonly<Record<string, ShortcutValue>> = {
   // The default becomes \in even after a letter, clashing with pin and the like
   in: { value: '\\in', after: AFTER_NOT_LETTER },
 
-  // G. Units: only right after a number, like the built-in mm, cm, km, kg (user request, Phase 1)
-  rad: { value: '\\mathrm{rad}', after: 'nothing+digit+operator' },
+  // G. Units: only right after a number (a digit atom right before the first letter). The built-in mm, cm, km, kg use
+  // 'nothing+digit+operator', which also converts at the start of a field or a bracket and after \sin, \int and the like
+  // (`mm` alone became a unit), so they are overridden with the same value and the context 'digit' alone.
+  // `3 rm k g` still converts: the upright placeholder is removed before k, so the digit 3 is the atom right before it.
+  mm: { value: '\\operatorname{mm}', after: 'digit' },
+  cm: { value: '\\operatorname{cm}', after: 'digit' },
+  km: { value: '\\operatorname{km}', after: 'digit' },
+  kg: { value: '\\operatorname{kg}', after: 'digit' },
+  rad: { value: '\\mathrm{rad}', after: 'digit' }, // User request, Phase 1
 
   // I. Built-in entries that output commands KaTeX lacks are mapped to standard commands (measured in Phase 1)
   "''": '^{\\prime\\prime}', // Default ^{\doubleprime}
   '∂': '\\partial', // Default \differentialD
   '∆': '\\Delta', // Default \differentialD
   '?=': '\\overset{?}{=}', // Default \questeq
-  '//': '/', // Default \slash
 };
 
 /** docs/spec.md §5 H: disabled built-in shortcuts */
@@ -93,6 +102,9 @@ export const REMOVED_SHORTCUTS: readonly string[] = [
   // Disabled because they output commands KaTeX lacks and are rarely needed (measured in Phase 1)
   '>->>', // \twoheadrightarrowtail
   '::', // \Colon
+  // Can never fire: MathLive's `/` key binding makes a fraction at the first `/` (a//b → two fractions). Removed so that the
+  // built-in '//': '\slash' (KaTeX lacks \slash) is not in the table either (fix loop F-11)
+  '//',
 ];
 
 /** A new object: the default table minus REMOVED, with CUSTOM written over it. The input is not changed */

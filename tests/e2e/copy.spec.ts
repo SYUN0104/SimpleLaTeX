@@ -685,3 +685,109 @@ test.describe('paste with a broken app-only format', () => {
     });
   }
 });
+
+// ---------- Fix loop wave 1, track C: export and copy-all while math is being edited ----------
+
+/** The latex of the inline math nodes in document order (spaces kept: `\pi x` and `\pix` must differ) */
+async function inlineLatexRaw(page: Page): Promise<string[]> {
+  return mathNodes(await getDoc(page)).map((n) => n.attrs?.latex ?? '');
+}
+
+// F-01: reload, tab switch and backup export already complete a `\command` that is still being typed; Ctrl+S and
+// Ctrl+Shift+C must do the same, so the file and the clipboard hold what is on screen.
+test.describe('F-01: export and copy-all complete a \\command still being typed', () => {
+  /** Optional text, Ctrl+M, then the keys one at a time; the command stays open (no Enter/Esc) */
+  async function typeOpenCommand(page: Page, text: string, keys: string): Promise<void> {
+    if (text) await page.keyboard.type(text);
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, keys);
+  }
+
+  test('Ctrl+S while \\pi is being typed exports ab$\\pi$ (V-0084)', async ({ page }) => {
+    await typeOpenCommand(page, 'ab', '\\pi');
+    const { content } = await downloadWithCtrlS(page);
+    expect(content).toBe('ab$\\pi$\n');
+    // After the export the math field and the document hold the completed command, and the math keeps the focus
+    // (as Ctrl+S already does for math that is not in command input)
+    await expect.poll(async () => strip(await mathValue(page))).toBe('\\pi');
+    await expect.poll(() => docSummary(page)).toEqual(['ab$\\pi$']);
+    await expectMathMode(page);
+  });
+
+  test('Ctrl+S while \\beta is being typed after a+ exports $a+\\beta$ (V-1617)', async ({ page }) => {
+    await typeOpenCommand(page, '', 'a+\\beta');
+    const { content } = await downloadWithCtrlS(page);
+    expect(content).toBe('$a+\\beta$\n');
+    await expect.poll(async () => strip(await mathValue(page))).toBe('a+\\beta');
+    await expect.poll(() => docSummary(page)).toEqual(['$a+\\beta$']);
+  });
+
+  test('Ctrl+Shift+C while \\beta is being typed after a+ copies $a+\\beta$ (V-0413)', async ({ page }) => {
+    await typeOpenCommand(page, '', 'a+\\beta');
+    await page.keyboard.press('Control+Shift+c');
+    await expectClipboard(page, '$a+\\beta$');
+    await expect.poll(async () => strip(await mathValue(page))).toBe('a+\\beta');
+    await expect.poll(() => docSummary(page)).toEqual(['$a+\\beta$']);
+  });
+
+  test('Ctrl+Shift+C while \\pi is being typed copies ab$\\pi$ (V-0843)', async ({ page }) => {
+    await typeOpenCommand(page, 'ab', '\\pi');
+    await page.keyboard.press('Control+Shift+c');
+    await expectClipboard(page, 'ab$\\pi$');
+    await expect.poll(async () => strip(await mathValue(page))).toBe('\\pi');
+    await expect.poll(() => docSummary(page)).toEqual(['ab$\\pi$']);
+  });
+
+  // Decision left open by the plan: the command is completed for good (not only in the copy), so the next letter
+  // goes after π as a new atom instead of extending the command to `\pix` (Notepad-like: what was copied is what stays).
+  test('after Ctrl+Shift+C completed \\pi, the next letter goes after it (V-0843 steps 7-9)', async ({ page }) => {
+    await typeOpenCommand(page, 'ab', '\\pi');
+    await page.keyboard.press('Control+Shift+c');
+    await expectClipboard(page, 'ab$\\pi$');
+    await page.waitForTimeout(200);
+    await expectMathMode(page);
+    await pressKeys(page, 'x');
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+    await expect.poll(() => inlineLatexRaw(page)).toEqual(['\\pi x']);
+  });
+
+  test('guard: Ctrl+S after the command was confirmed with Enter exports it (unchanged behaviour)', async ({ page }) => {
+    await typeOpenCommand(page, 'ab', '\\pi');
+    await page.keyboard.press('Enter');
+    await expect.poll(async () => strip(await mathValue(page))).toBe('\\pi');
+    const { content } = await downloadWithCtrlS(page);
+    expect(content).toBe('ab$\\pi$\n');
+  });
+});
+
+// F-09: Ctrl+S right after the math was emptied used to name the file after the deleted math (`abx.md` holding `ab`).
+// The name must agree with the content that is exported.
+test.describe('F-09: Ctrl+S file name follows the exported content', () => {
+  test('Ctrl+S right after emptying the math with Backspace saves ab.md with ab (V-1386)', async ({ page }) => {
+    await page.keyboard.type('ab');
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x');
+    await page.waitForTimeout(200);
+    await page.keyboard.press('Backspace');
+    await expect.poll(async () => strip(await mathValue(page))).toBe('');
+    await page.waitForTimeout(100);
+    expect(await activeTag(page)).toBe('MATH-FIELD');
+    const { name, content } = await downloadWithCtrlS(page);
+    expect(content).toBe('ab\n');
+    expect(name).toBe('ab.md');
+  });
+
+  test('guard: Ctrl+S with the math still holding x saves abx.md (unchanged behaviour)', async ({ page }) => {
+    await page.keyboard.type('ab');
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x');
+    await page.waitForTimeout(200);
+    const { name, content } = await downloadWithCtrlS(page);
+    expect(content).toBe('ab$x$\n');
+    expect(name).toBe('abx.md');
+  });
+});

@@ -1,6 +1,7 @@
 import type { Node as PMNode } from '@tiptap/pm/model';
-import { closeHistory, redo, undo } from '@tiptap/pm/history';
-import { NodeSelection, TextSelection, type Transaction } from '@tiptap/pm/state';
+import { closeHistory, redo, redoDepth, undo, undoDepth } from '@tiptap/pm/history';
+import { NodeSelection, TextSelection, type EditorState, type Plugin, type Transaction } from '@tiptap/pm/state';
+import type { Step } from '@tiptap/pm/transform';
 import type { EditorView, NodeView } from '@tiptap/pm/view';
 import { MathfieldElement } from 'mathlive';
 import { configureMathfield, focusMathfield, type MathDisplay } from '../mathlive/setup';
@@ -8,6 +9,7 @@ import { attachImeGuard } from '../mathlive/imeGuard';
 import { attachStyledPlaceholderFix } from '../mathlive/styledPlaceholder';
 import { attachAccentAutoExit } from '../mathlive/accentExit';
 import { attachShortcutBackspace } from '../mathlive/shortcutBackspace';
+import { attachShortcutRewrite } from '../mathlive/shortcutRewrite';
 import {
   addAlignedRow,
   atAlignedEdge,
@@ -16,7 +18,7 @@ import {
   removeEmptyRow,
   tidyField,
 } from '../mathlive/align';
-import { tidyAligned } from '../serialize/aligned';
+import { buildAligned, parseAligned, tidyAligned } from '../serialize/aligned';
 import { setMode, showNotice } from '../status';
 import { shortcutLetter } from '../keys';
 
@@ -31,18 +33,109 @@ const isMath = (node: PMNode | null | undefined): boolean =>
 
 let insertSeq = 0;
 let rowEditSeq = 0;
+
+/** The undo history (prosemirror-history plugin state) at some moment, to be put back by restoreHistory */
+interface HistorySnapshot {
+  readonly plugin: Plugin;
+  readonly value: unknown;
+}
+
 /**
- * Tags the transaction that inserts empty math with an undo group mark. When that math's first commit (or its deletion while empty) carries
- * the same value, prosemirror-history groups them as one unit regardless of the time gap (its rule: same composition meta, same group).
+ * Takes a snapshot of the undo history. prosemirror-history has no public API to drop an event, so an edit that turns out to change nothing
+ * (D-06, D-07) puts back the history from before it instead. Assumption (prosemirror-history 1.5.2, not public API): the history plugin's
+ * state has `done` / `undone` branches whose `eventCount` is what undoDepth / redoDepth return; that is how the plugin is found.
+ * null if it cannot be found (the caller then keeps the old behaviour: the no-op stays in the history as one invisible undo step).
+ */
+function historySnapshot(state: EditorState): HistorySnapshot | null {
+  try {
+    const done = undoDepth(state);
+    const undone = redoDepth(state);
+    for (const plugin of state.plugins) {
+      const value = plugin.getState(state) as { done?: { eventCount?: unknown }; undone?: { eventCount?: unknown } } | undefined;
+      if (value?.done?.eventCount === done && value?.undone?.eventCount === undone) return { plugin, value };
+    }
+  } catch {
+    // Unexpected structure: no snapshot
+  }
+  return null;
+}
+
+/**
+ * Makes the transaction put the undo history back to the snapshot. Only valid when the transaction's document equals the document the
+ * snapshot was taken on (the history's steps refer to its positions; a math node's latex may differ by MathLive's whitespace, see sameRows).
+ * Assumption (prosemirror-history 1.5.2, not public API): a transaction carrying the plugin's meta `{ redo, historyState }` makes the plugin
+ * adopt `historyState` as is (`applyTransaction`: `if (historyTr) return historyTr.historyState`; undo and redo use the same path).
+ * The e2e tests for D-06/D-07 fail if this stops working.
+ */
+function restoreHistory(tr: Transaction, snapshot: HistorySnapshot): Transaction {
+  return tr.setMeta(snapshot.plugin, { redo: false, historyState: snapshot.value });
+}
+
+/**
+ * Same math value up to the whitespace MathLive's serialization puts around aligned cells (`a & =b` and `a&=b`; the equivalence tidyField
+ * uses to decide that there is nothing to clean up)
+ */
+function sameRows(a: string, b: string): boolean {
+  if (a === b) return true;
+  const rowsA = parseAligned(a);
+  const rowsB = parseAligned(b);
+  return rowsA !== null && rowsB !== null && buildAligned(rowsA) === buildAligned(rowsB);
+}
+
+/**
+ * Focuses the editor after the app has set its selection itself (leaving math).
+ * prosemirror-view treats a DOM selection change to the very start of the document within 200 ms of a `focus` event on the editor as the
+ * browser resetting the selection after focus, and puts the state's selection back (DOMObserver.flush, prosemirror-view 1.44:
+ * `view.input.lastFocus > Date.now() - 200`). After the app's own view.focus() the selection is already the one the app chose, so that rule
+ * would only swallow Home / Ctrl+Home pressed right away (F-07). The focus time is therefore cleared once focus has moved.
+ * Assumption (not public API): `view.input.lastFocus` is that focus time (a number). If it is missing, nothing is changed. The F-07 e2e tests
+ * fail if this stops working.
+ */
+function focusEditorView(view: EditorView): void {
+  view.focus();
+  const input = (view as unknown as { input?: { lastFocus?: unknown } }).input;
+  if (input && typeof input.lastFocus === 'number') input.lastFocus = 0;
+}
+
+/**
+ * A math insert that can still be taken back without a trace (D-06, D-07). While the inserted math is empty and the document has not changed
+ * since the insert, leaving it (Esc, Backspace, a click elsewhere, a note switch) restores the document from before the insert (a block insert
+ * that split a paragraph joins it again) and the undo history from before it, so the next Ctrl+Z undoes the previous real edit.
+ */
+export interface MathInsert {
+  /** Undo group (composition meta) of the insert; the first commit joins it (see markMathInsert) */
+  readonly group: string;
+  /** The document right after the insert */
+  readonly doc: PMNode;
+  /** Steps that take `doc` back to the document from before the insert */
+  readonly inverse: readonly Step[];
+  /** Text position of the caret in the document from before the insert (the caret goes back there) */
+  readonly caret: number;
+  /** Undo history from before the insert (null if it cannot be read: then the take-back is not used) */
+  readonly history: HistorySnapshot | null;
+}
+
+/**
+ * Tags the transaction that inserts empty math with an undo group mark, and records what is needed to take the insert back (MathInsert).
+ * Call it after the last step of tr and before dispatching it. caret: the text position the insert was made at, in the document before tr.
+ *
+ * When that math's first commit (or its deletion while empty, if the insert cannot be taken back) carries the same composition value,
+ * prosemirror-history groups them as one unit regardless of the time gap (its rule: same composition meta, same group).
  * So undo never returns to "a state with only the empty math".
  *
  * Assumption: no other transaction recorded in the undo history may come between the insert and the first commit (prosemirror-history 1.5
  * always merges into the previous group when composition matches). Recheck this if a feature is added that changes the document while empty math has focus.
  */
-export function markMathInsert(tr: Transaction): string {
+export function markMathInsert(view: EditorView, tr: Transaction, caret: number): MathInsert {
   const group = `math-insert-${++insertSeq}`;
   tr.setMeta('composition', group);
-  return group;
+  return {
+    group,
+    doc: tr.doc,
+    inverse: tr.steps.map((step, i) => step.invert(tr.docs[i])).reverse(),
+    caret,
+    history: historySnapshot(view.state),
+  };
 }
 
 /** Deletes a math node. If no block would be left in the document, replaces it with an empty paragraph. */
@@ -185,12 +278,16 @@ export class MathNodeView implements NodeView {
   private readonly mf: MathfieldElement;
   private node: PMNode;
   private destroyed = false;
-  /** For math just inserted empty, the value from markMathInsert. Groups the first commit or deletion-while-empty with the insert as one undo unit */
-  insertGroup: string | null = null;
+  /**
+   * For math just inserted empty, the record from markMathInsert. Groups the first commit (or a deletion-while-empty that cannot take the
+   * insert back) with the insert as one undo unit, and lets leaving it empty take the insert back (takeBackInsert)
+   */
+  insert: MathInsert | null = null;
   private readonly detachImeGuard: () => void;
   private readonly styleFix: { detach: () => void; reset: () => void };
   private readonly detachAccentExit: () => void;
   private readonly shortcutBackspace: { detach: () => void; reset: () => void };
+  private readonly detachShortcutRewrite: () => void;
   /**
    * If the last commit was a line add or delete, the name of its undo group (composition meta). The next input commit starts a new unit,
    * and the cleanup (tidy) commit on exit joins this group (after Enter → Esc, one Ctrl+Z goes back to before the Enter).
@@ -198,6 +295,12 @@ export class MathNodeView implements NodeView {
   private rowEditGroup: string | null = null;
   /** The document right after a line edit was committed (decides whether the cleanup on exit may join the same unit) */
   private rowEditDoc: PMNode | null = null;
+  /**
+   * The value and the undo history from before the first of the line edits committed one right after another (with no other document
+   * change in between). If the cleanup on exit brings the value back to it (Enter then Esc), the history is put back too, so the line
+   * edits and the cleanup leave no undo step (D-06).
+   */
+  private rowEditStart: { latex: string; history: HistorySnapshot | null } | null = null;
 
   constructor(
     node: PMNode,
@@ -226,11 +329,19 @@ export class MathNodeView implements NodeView {
     this.styleFix = attachStyledPlaceholderFix(mf);
     this.detachAccentExit = attachAccentAutoExit(mf);
     this.shortcutBackspace = attachShortcutBackspace(mf);
+    // Rewrites longer shortcuts reached through a shorter one (liminf after lim, braket after bra) before the value is committed
+    this.detachShortcutRewrite = attachShortcutRewrite(mf);
     mf.addEventListener('input', () => this.commit());
     mf.addEventListener('move-out', (e) => {
-      const dir = e.detail.direction;
+      const side = e.detail.direction === 'forward' || e.detail.direction === 'downward' ? 'after' : 'before';
       e.preventDefault();
-      this.exit(dir === 'forward' || dir === 'downward' ? 'after' : 'before');
+      // MathLive dispatches move-out in the middle of its keystroke handling and then still uses its model (announce, preventDefault).
+      // Exiting here at once can detach the field (inserting a paragraph before a block math that is the first block re-renders it), and
+      // MathLive then fails on its disposed model (F-08). A microtask runs once MathLive's keydown handler has returned, but still within
+      // the same keystroke task, so a key typed right after already goes to the text.
+      queueMicrotask(() => {
+        if (!this.destroyed) this.exit(side);
+      });
     });
     // If the caret reaches outside the multi-line array (very start or end), moves it into a cell (after command handling, so as not to interrupt it)
     mf.addEventListener('selection-change', () => {
@@ -274,6 +385,7 @@ export class MathNodeView implements NodeView {
     }
     // Ends the group on exit (even if there was nothing to clean up, so the next edit does not join the old line-edit unit)
     this.rowEditGroup = null;
+    this.rowEditStart = null;
   }
 
   /** Moves focus into the math and places the caret at the start/end (without where, where it was before; inside a cell for multi-line math) */
@@ -317,8 +429,21 @@ export class MathNodeView implements NodeView {
 
   /** For math not yet committed since insertion, groups the transaction into the same undo unit as the insert */
   private groupWithInsert(tr: Transaction): Transaction {
-    if (this.insertGroup && this.node.attrs.latex === '') tr.setMeta('composition', this.insertGroup);
+    if (this.insert && this.node.attrs.latex === '') tr.setMeta('composition', this.insert.group);
     return tr;
+  }
+
+  /**
+   * If this math is still the untouched result of an insert (the document has not changed since, so nothing was committed), returns a
+   * transaction that restores the document and the undo history from before the insert (D-06, D-07). null otherwise.
+   */
+  private takeBackInsert(): Transaction | null {
+    const ins = this.insert;
+    const { state } = this.view;
+    if (!ins?.history || state.doc !== ins.doc) return null;
+    const tr = state.tr;
+    for (const step of ins.inverse) if (tr.maybeStep(step).failed) return null;
+    return restoreHistory(tr, ins.history);
   }
 
   private onKeyDown(e: KeyboardEvent): void {
@@ -419,6 +544,10 @@ export class MathNodeView implements NodeView {
     if (latex === this.node.attrs.latex) return;
     const tr = this.view.state.tr.setNodeMarkup(pos, undefined, { ...this.node.attrs, latex });
     if (kind === 'row-edit') {
+      // A run of line edits starts unless this one follows the previous line edit with nothing else in between
+      if (!this.rowEditGroup || this.view.state.doc !== this.rowEditDoc) {
+        this.rowEditStart = { latex: this.node.attrs.latex, history: historySnapshot(this.view.state) };
+      }
       // A line add or delete is an undo unit separate from the input before and after it
       closeHistory(tr);
       this.rowEditGroup = `row-edit-${++rowEditSeq}`;
@@ -426,9 +555,17 @@ export class MathNodeView implements NodeView {
     } else if (this.rowEditGroup) {
       // The commit right after a line add or delete: the cleanup on exit joins that unit (regardless of the time gap), input starts a new unit.
       // If the document changed for another reason in between, no merge (prosemirror-history always merges into the previous group when composition matches)
-      if (kind === 'tidy' && this.view.state.doc === this.rowEditDoc) tr.setMeta('composition', this.rowEditGroup);
-      else closeHistory(tr);
+      const start = this.rowEditStart;
+      if (kind === 'tidy' && this.view.state.doc === this.rowEditDoc) {
+        // The cleanup brings back the value from before the line edits (Enter then Esc): the document is as it was before them, so the
+        // history from before them is put back and the no-op leaves no undo step (D-06)
+        if (start?.history && sameRows(latex, start.latex)) restoreHistory(tr, start.history);
+        else tr.setMeta('composition', this.rowEditGroup);
+      } else {
+        closeHistory(tr);
+      }
       this.rowEditGroup = null;
+      this.rowEditStart = null;
     }
     this.view.dispatch(this.groupWithInsert(tr));
     if (kind === 'row-edit') this.rowEditDoc = this.view.state.doc;
@@ -449,6 +586,7 @@ export class MathNodeView implements NodeView {
     }
     this.commit();
     this.rowEditGroup = null;
+    this.rowEditStart = null;
     let mapped: { pos: number; deleted: boolean } | null = null;
     (kind === 'undo' ? undo : redo)(this.view.state, (tr) => {
       mapped = tr.mapping.mapResult(pos);
@@ -461,7 +599,7 @@ export class MathNodeView implements NodeView {
     if (next) {
       next.focus('end');
     } else {
-      this.view.focus();
+      focusEditorView(this.view);
       setMode('text');
     }
   }
@@ -513,10 +651,27 @@ export class MathNodeView implements NodeView {
     if (!this.destroyed && this.node.attrs.latex === '') this.remove(null);
   }
 
-  /** Deletes the math node. With side, moves the cursor to the text on that side and focuses the editor. */
+  /**
+   * Deletes the math node. With side, moves the cursor to the text on that side and focuses the editor.
+   * Math that is still the untouched result of an insert takes the insert back instead (document and undo history as before it, D-06/D-07).
+   * Not when focus has moved into another math (side null): joining a split paragraph again would re-create that math's field.
+   */
   remove(side: 'before' | 'after' | null): void {
     const pos = this.getPos();
     if (pos === undefined || this.destroyed) return;
+    const other = focusedView();
+    const back = other && other !== this ? null : this.takeBackInsert();
+    if (back && this.insert) {
+      if (side === null) {
+        // The selection (a click elsewhere) follows the restored document as is
+        avoidMathNodeSelection(back);
+        this.view.dispatch(back);
+        return;
+      }
+      back.setSelection(TextSelection.create(back.doc, this.insert.caret));
+      this.leaveTo(back.scrollIntoView());
+      return;
+    }
     const tr = this.groupWithInsert(this.view.state.tr);
     deleteMath(tr, pos, this.node);
     if (side === null) {
@@ -531,7 +686,7 @@ export class MathNodeView implements NodeView {
 
   private leaveTo(tr: Transaction): void {
     this.view.dispatch(tr);
-    this.view.focus();
+    focusEditorView(this.view);
     setMode('text');
   }
 
@@ -571,6 +726,7 @@ export class MathNodeView implements NodeView {
     this.styleFix.detach();
     this.detachAccentExit();
     this.shortcutBackspace.detach();
+    this.detachShortcutRewrite();
     if (this.dom.contains(document.activeElement)) setMode('text');
   }
 }

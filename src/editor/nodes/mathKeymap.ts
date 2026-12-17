@@ -3,14 +3,14 @@ import type { ResolvedPos } from '@tiptap/pm/model';
 import { isHistoryTransaction } from '@tiptap/pm/history';
 import { Plugin, PluginKey, Selection, TextSelection, type EditorState } from '@tiptap/pm/state';
 import type { EditorView } from '@tiptap/pm/view';
-import { markMathInsert, mathViewAt, removeStrayEmptyMath } from './mathNodeView';
+import { markMathInsert, mathViewAt, removeStrayEmptyMath, type MathInsert } from './mathNodeView';
 
 type Where = 'start' | 'end';
 
-function enterMath(view: EditorView, pos: number, where: Where, insertGroup: string | null = null): boolean {
+function enterMath(view: EditorView, pos: number, where: Where, insert: MathInsert | null = null): boolean {
   const mv = mathViewAt(view, pos);
   if (!mv) return false;
-  if (insertGroup) mv.insertGroup = insertGroup;
+  if (insert) mv.insert = insert;
   mv.focus(where);
   return true;
 }
@@ -32,9 +32,9 @@ export function insertInlineMath(view: EditorView): boolean {
   if (!$to.parent.canReplaceWith($to.index(), $to.index(), type)) return false;
   const pos = $to.pos;
   const tr = state.tr.insert(pos, type.create({ latex: '' })).scrollIntoView();
-  const group = markMathInsert(tr);
+  const insert = markMathInsert(view, tr, pos);
   view.dispatch(tr);
-  enterMath(view, pos, 'start', group);
+  enterMath(view, pos, 'start', insert);
   return true;
 }
 
@@ -68,9 +68,9 @@ export function insertBlockMath(view: EditorView): boolean {
   if (!tr.doc.resolve(after).nodeAfter?.isTextblock) tr.insert(after, state.schema.nodes.paragraph.create());
   // The text cursor goes into the paragraph after the block (it is set again on exiting the math)
   tr.setSelection(TextSelection.create(tr.doc, after + 1)).scrollIntoView();
-  const group = markMathInsert(tr);
+  const insert = markMathInsert(view, tr, $pos.pos);
   view.dispatch(tr);
-  enterMath(view, blockPos, 'start', group);
+  enterMath(view, blockPos, 'start', insert);
   return true;
 }
 
@@ -96,12 +96,16 @@ function strayEmptyMathPlugin(): Plugin {
   });
 }
 
-/** When arrow keys, Backspace or Delete in the text reach a math node, enters the math */
+/**
+ * When arrow keys, Backspace or Delete in the text reach a math node, enters the math.
+ * Shift+Backspace counts as Backspace (Tiptap's keymap deletes with it as with Backspace, so it must not delete a whole formula either, D-12);
+ * Shift with the other keys is left alone (selection).
+ */
 const enterMathPlugin = new Plugin({
   key: new PluginKey('enterMath'),
   props: {
     handleKeyDown(view, e) {
-      if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return false;
+      if ((e.shiftKey && e.key !== 'Backspace') || e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return false;
       const sel = view.state.selection;
       if (!(sel instanceof TextSelection) || !sel.empty) return false;
       const $p = sel.$from;

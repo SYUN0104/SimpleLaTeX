@@ -3,8 +3,8 @@ import { CATALOG_GROUPS, shortcutCatalog } from '../src/editor/mathlive/shortcut
 import { CUSTOM_SHORTCUTS, REMOVED_SHORTCUTS } from '../src/editor/mathlive/shortcuts';
 
 // docs/spec.md §5 I compatibility fixes only change the output of built-in entries and are not inline shortcuts the user
-// types, so the catalog does not include them.
-const CORRECTION_KEYS = new Set(["''", '∂', '∆', '?=', '//']);
+// types, so the catalog does not include them. (`//` was one of them until F-11 removed it: it is in REMOVED_SHORTCUTS now.)
+const CORRECTION_KEYS = new Set(["''", '∂', '∆', '?=']);
 
 const allTriggers = shortcutCatalog.flatMap((e) => e.triggers);
 const triggerSet = new Set(allTriggers);
@@ -101,4 +101,34 @@ describe('shortcutCatalog covers PLAN 5 A-G', () => {
       expect(missing).toEqual([]);
     });
   }
+});
+
+// F-13 (fix loop): a Greek row shows the glyph MathLive 0.111.4 renders for its command
+// (node_modules/mathlive/mathlive.mjs symbol table: \phi 981, \varphi 966, \epsilon 1013, \varepsilon 949).
+describe('F-13 Greek labels match the rendered glyph', () => {
+  const labelOf = (trigger: string): string | undefined =>
+    shortcutCatalog.find((e) => e.group === '그리스 문자' && e.triggers.includes(trigger))?.label;
+
+  for (const [trigger, glyph, name] of [
+    ['phi', '\u03d5', 'U+03D5 GREEK PHI SYMBOL'],
+    ['varphi', '\u03c6', 'U+03C6 GREEK SMALL LETTER PHI'],
+    ['epsilon', '\u03f5', 'U+03F5 GREEK LUNATE EPSILON SYMBOL'],
+    ['varepsilon', '\u03b5', 'U+03B5 GREEK SMALL LETTER EPSILON'],
+  ] as const) {
+    it(`labels the "${trigger}" row ${glyph} (${name})`, () => {
+      expect(labelOf(trigger)).toBe(glyph);
+    });
+  }
+
+  it('labels every Greek row with exactly one character (the symbol, no extra words)', () => {
+    const bad = shortcutCatalog
+      .filter((e) => e.group === '그리스 문자' && [...e.label].length !== 1)
+      .map((e) => `${e.triggers.join(' ')}: ${e.label}`);
+    expect(bad).toEqual([]);
+  });
+
+  it('gives no two Greek rows the same label', () => {
+    const labels = shortcutCatalog.filter((e) => e.group === '그리스 문자').map((e) => e.label);
+    expect(labels.filter((l, i) => labels.indexOf(l) !== i)).toEqual([]);
+  });
 });

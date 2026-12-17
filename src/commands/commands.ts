@@ -2,7 +2,6 @@
 import { getEditor } from '../editor/noteSwitch';
 import { focusedMathHistory, focusedMathPos, leaveFocusedMath } from '../editor/nodes/mathNodeView';
 import { insertBlockMath, insertInlineMath } from '../editor/nodes/mathKeymap';
-import { safeFileName } from '../state/notes';
 import {
   activeTitle,
   deleteActiveNote,
@@ -73,7 +72,7 @@ const list: readonly Command[] = [
     shortcut: 'Ctrl+S',
     run: () => {
       const ed = getEditor();
-      if (ed) exportMarkdown(ed, () => `${safeFileName(activeTitle())}.md`);
+      if (ed) exportMarkdown(ed, activeTitle);
     },
   },
   { id: 'note.delete', label: '노트 삭제', run: deleteActiveNote },

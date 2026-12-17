@@ -803,3 +803,270 @@ test.describe('review regressions', () => {
     await expect(page.locator('math-field')).toHaveCount(1);
   });
 });
+
+// ---------- Fix loop wave 1, track C: math node lifecycle ----------
+
+/** Presses each key, then waits `gap` ms (about a person's typing speed; F-07 depends on short gaps) */
+async function pressSeq(page: Page, keys: string[], gap = 35): Promise<void> {
+  for (const key of keys) {
+    await page.keyboard.press(key);
+    await page.waitForTimeout(gap);
+  }
+}
+
+const selectionFrom = (page: Page): Promise<number> =>
+  page.evaluate(
+    () =>
+      (window as unknown as { __simplelatex: { editor: { state: { selection: { from: number } } } } }).__simplelatex
+        .editor.state.selection.from,
+  );
+
+const positionCell = (page: Page) => page.locator('[data-status="position"]');
+
+// F-07: Home / Ctrl+Home pressed right after leaving inline math was ignored for about 200 ms, so the next letter
+// landed after the math. The keys go 35 ms apart with no waiting after Esc (the review saw 5/5 failures this way).
+test.describe('F-07: Home / Ctrl+Home right after leaving inline math', () => {
+  /** Ctrl+M, x, Esc, 35 ms apart; returns right after Esc without waiting for text mode */
+  async function inlineXThenEsc(page: Page): Promise<void> {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressSeq(page, ['x', 'Escape']);
+  }
+
+  test('Esc then Home at once: the next letter lands at the line start (V-0035, V-0231)', async ({ page }) => {
+    await page.keyboard.type('ab');
+    await inlineXThenEsc(page);
+    await pressSeq(page, ['Home', 'Z']);
+    await expect.poll(() => docSummary(page)).toEqual(['Zab$x$']);
+    await expectTextMode(page);
+  });
+
+  test('Esc then Ctrl+Home at once: the next letter lands at the document start (V-0446)', async ({ page }) => {
+    await page.keyboard.type('top');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('ab');
+    await inlineXThenEsc(page);
+    await pressSeq(page, ['Control+Home', 'Z']);
+    await expect.poll(() => docSummary(page)).toEqual(['Ztop', 'ab$x$']);
+    await expectTextMode(page);
+  });
+
+  test('Esc, cd, then Home at once: the next letter lands at the line start (V-0938)', async ({ page }) => {
+    await page.keyboard.type('ab');
+    await inlineXThenEsc(page);
+    await pressSeq(page, ['c', 'd', 'Home', 'Z']);
+    await expect.poll(() => docSummary(page)).toEqual(['Zab$x$cd']);
+    await expectTextMode(page);
+  });
+
+  test('guard: Home 500 ms after Esc moves to the line start (unchanged behaviour)', async ({ page }) => {
+    await page.keyboard.type('ab');
+    await inlineXThenEsc(page);
+    await page.waitForTimeout(500);
+    await pressSeq(page, ['Home', 'Z']);
+    await expect.poll(() => docSummary(page)).toEqual(['Zab$x$']);
+  });
+});
+
+// F-08: ArrowUp out of a block math that is the first block threw an uncaught TypeError inside MathLive
+// (`_Model.announce` on a field the app had already replaced), although the result was right.
+test.describe('F-08: ArrowUp out of a block math that is the first block', () => {
+  test('makes an empty paragraph above, moves the caret there in text mode, no page error (V-1164)', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.keyboard.press('Control+Shift+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'y');
+    await page.keyboard.press('ArrowUp');
+    await expectTextMode(page);
+    await expect.poll(() => docSummary(page)).toEqual(['', '$$y$$', '']);
+    expect(await docTypes(page)).toEqual(['paragraph', 'mathBlock', 'paragraph']);
+    await expect.poll(() => selectionFrom(page)).toBe(1);
+    await expect(positionCell(page)).toHaveText('줄 1, 열 1');
+    await page.waitForTimeout(300); // an error thrown late by MathLive would arrive by now
+    expect(errors).toEqual([]);
+  });
+
+  test('a key typed 35 ms after ArrowUp lands in the new paragraph above', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.keyboard.press('Control+Shift+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'y');
+    await pressSeq(page, ['ArrowUp', 'q']);
+    await expect.poll(() => docSummary(page)).toEqual(['q', '$$y$$', '']);
+    await expectTextMode(page);
+    await page.waitForTimeout(300);
+    expect(errors).toEqual([]);
+  });
+
+  test('guard: with a paragraph above, ArrowUp goes to its end and the next key lands there (unchanged behaviour)', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.keyboard.type('top');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Control+Shift+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'y');
+    await pressSeq(page, ['ArrowUp', 'q']);
+    await expect.poll(() => docSummary(page)).toEqual(['topq', '$$y$$', '']);
+    await expectTextMode(page);
+    await page.waitForTimeout(300);
+    expect(errors).toEqual([]);
+  });
+});
+
+// D-06 (decision: leave no history entry for a no-op): inserting empty math and leaving it, or Enter in single-line
+// block math tidied back unchanged on exit, must not cost an undo step that changes nothing visible.
+test.describe('D-06: a no-op math edit leaves no undo step', () => {
+  test('empty inline math inserted and left with Esc: the first Ctrl+Z removes ab (V-0542, V-0589)', async ({
+    page,
+  }) => {
+    await page.keyboard.type('ab');
+    await page.waitForTimeout(700);
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+    await expect.poll(() => docSummary(page)).toEqual(['ab']);
+    await page.waitForTimeout(100);
+    await page.keyboard.press('Control+z');
+    await expect.poll(() => docSummary(page)).toEqual(['']);
+    expect(await collectMath(page)).toEqual([]);
+    // Redo brings the text back, without any empty math
+    await page.keyboard.press('Control+y');
+    await expect.poll(() => docSummary(page)).toEqual(['ab']);
+    expect(await collectMath(page)).toEqual([]);
+  });
+
+  test('guard: ab, pause, cd, then Ctrl+M and Esc: the first Ctrl+Z removes cd (unchanged behaviour)', async ({
+    page,
+  }) => {
+    await page.keyboard.type('ab');
+    await page.waitForTimeout(600); // prosemirror-history starts a new group after 500 ms
+    await page.keyboard.type('cd');
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+    await expect.poll(() => docSummary(page)).toEqual(['abcd']);
+    await page.keyboard.press('Control+z');
+    await expect.poll(() => docSummary(page)).toEqual(['ab']);
+    expect(await collectMath(page)).toEqual([]);
+  });
+
+  test('single-line block math, Enter then Esc (tidied back): Ctrl+Z removes the block typed last (V-0312)', async ({
+    page,
+  }) => {
+    await page.keyboard.press('Control+Shift+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'a=b');
+    await page.waitForTimeout(700);
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+    await page.waitForTimeout(100);
+    await expect.poll(() => docSummary(page)).toEqual(['$$a=b$$', '']);
+    await page.keyboard.press('Control+z');
+    // Inserting the block and typing a=b were the last real edits (one undo group)
+    await expect.poll(() => docSummary(page)).toEqual(['']);
+    expect(await collectMath(page)).toEqual([]);
+  });
+
+  test('block math left, entered again, Enter then Esc (tidied back): one Ctrl+Z undoes the last real edit', async ({
+    page,
+  }) => {
+    await page.keyboard.press('Control+Shift+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x=1');
+    await page.waitForTimeout(600);
+    await pressKeys(page, '+2'); // the last real edit, in its own undo group
+    await page.waitForTimeout(600);
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+    await page.keyboard.press('ArrowUp'); // back into the block
+    await expectMathMode(page);
+    await page.keyboard.press('Enter');
+    await expect.poll(async () => strip(await mathValue(page))).toContain('\\begin{aligned}');
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+    await expect.poll(() => docSummary(page)).toEqual(['$$x=1+2$$', '']);
+    await page.keyboard.press('Control+z');
+    await expect.poll(() => docSummary(page)).toEqual(['$$x=1$$', '']);
+  });
+});
+
+// D-07 (decision: restore the document as it was): Esc in an empty block math inserted mid-paragraph used to leave the
+// paragraph split, and at the end of the last paragraph an extra empty paragraph; the start of a paragraph was already right.
+test.describe('D-07: Esc in an empty block math restores the document as it was', () => {
+  /** Types text, waits so that the typing is its own undo group, optionally moves the caret, then Ctrl+Shift+M and Esc */
+  async function emptyBlockThenEsc(page: Page, text: string, moveKeys: string[]): Promise<void> {
+    await page.keyboard.type(text);
+    await page.waitForTimeout(600);
+    await pressSeq(page, moveKeys);
+    await page.keyboard.press('Control+Shift+m');
+    await expectMathMode(page);
+    await expect(page.locator('div.math-block math-field')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expectTextMode(page);
+  }
+
+  test('mid-paragraph: one paragraph abcdef, caret between c and d (V-0445)', async ({ page }) => {
+    await emptyBlockThenEsc(page, 'abcdef', ['ArrowLeft', 'ArrowLeft', 'ArrowLeft']);
+    await expect.poll(() => docSummary(page)).toEqual(['abcdef']);
+    expect(await docTypes(page)).toEqual(['paragraph']);
+    await expect(page.locator('div.math-block')).toHaveCount(0);
+    await expect.poll(() => selectionFrom(page)).toBe(4);
+    await expect(positionCell(page)).toHaveText('줄 1, 열 4');
+    await page.keyboard.type('Z');
+    await expect.poll(() => docSummary(page)).toEqual(['abcZdef']);
+  });
+
+  test('mid-paragraph: the next Ctrl+Z undoes the earlier typing (no invisible step)', async ({ page }) => {
+    await emptyBlockThenEsc(page, 'abcdef', ['ArrowLeft', 'ArrowLeft', 'ArrowLeft']);
+    await expect.poll(async () => (await docSummary(page)).join('')).toBe('abcdef');
+    await page.keyboard.press('Control+z');
+    await expect.poll(() => docSummary(page)).toEqual(['']);
+    expect(await collectMath(page)).toEqual([]);
+  });
+
+  test('end of the last paragraph: exactly one paragraph abc, caret at its end (V-0799)', async ({ page }) => {
+    await emptyBlockThenEsc(page, 'abc', []);
+    await expect.poll(() => docSummary(page)).toEqual(['abc']);
+    expect(await docTypes(page)).toEqual(['paragraph']);
+    await expect(page.locator('div.math-block')).toHaveCount(0);
+    await expect.poll(() => selectionFrom(page)).toBe(4);
+    await expect(positionCell(page)).toHaveText('줄 1, 열 4');
+    await page.keyboard.type('Z');
+    await expect.poll(() => docSummary(page)).toEqual(['abcZ']);
+  });
+
+  test('end of the last paragraph: the next Ctrl+Z undoes the earlier typing (no invisible step)', async ({ page }) => {
+    await emptyBlockThenEsc(page, 'abc', []);
+    await page.keyboard.press('Control+z');
+    await expect.poll(() => docSummary(page)).toEqual(['']);
+    expect(await collectMath(page)).toEqual([]);
+  });
+
+  test('guard: start of a paragraph: one paragraph abc, caret at its start (V-0343)', async ({ page }) => {
+    await emptyBlockThenEsc(page, 'abc', ['Home']);
+    await expect.poll(() => docSummary(page)).toEqual(['abc']);
+    expect(await docTypes(page)).toEqual(['paragraph']);
+    await expect.poll(() => selectionFrom(page)).toBe(1);
+    await expect(positionCell(page)).toHaveText('줄 1, 열 1');
+    await page.keyboard.type('Z');
+    await expect.poll(() => docSummary(page)).toEqual(['Zabc']);
+  });
+
+  test('start of a paragraph: the next Ctrl+Z undoes the earlier typing (no invisible step)', async ({ page }) => {
+    await emptyBlockThenEsc(page, 'abc', ['Home']);
+    await expect.poll(() => docSummary(page)).toEqual(['abc']);
+    await page.keyboard.press('Control+z');
+    await expect.poll(() => docSummary(page)).toEqual(['']);
+    expect(await collectMath(page)).toEqual([]);
+  });
+});

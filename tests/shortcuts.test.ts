@@ -18,6 +18,9 @@ const EXPECTED_REMOVED = [
   'dx', 'dy', 'dt',
   'lb', 'mi', 'ft', 'inch',
   '>->>', '::', // Produce commands KaTeX does not have (added to docs/spec.md §5 H after measurement in Phase 1)
+  // F-11 (fix loop, option a): `//` can never fire (the first `/` already makes a fraction), so the entry is removed.
+  // Only dropping the custom override would bring back MathLive's built-in `'//': '\\slash'`, so it is disabled here.
+  '//',
 ];
 
 // Inputs whose Type is "added" or "changed" in docs/spec.md §5 (A–F), plus 'in' from the instruction doc
@@ -140,5 +143,107 @@ describe('buildShortcuts', () => {
 
   it('works on a frozen input', () => {
     expect(() => buildShortcuts(Object.freeze(defaults()))).not.toThrow();
+  });
+});
+
+// ---------- Fix loop wave 1, track A (F-03, F-04, F-05, F-11) ----------
+
+/**
+ * MathLive 0.111.4 built-in entries copied verbatim from node_modules/mathlive/mathlive.mjs
+ * (`INLINE_SHORTCUTS`: the `// UNITS` block, `lim`, `liminf`, `limsup`, `grad` and `//`).
+ */
+const MATHLIVE_DEFAULTS: Readonly<Record<string, ShortcutValue>> = {
+  // UNITS
+  mm: { after: 'nothing+digit+operator', value: '\\operatorname{mm}' },
+  cm: { after: 'nothing+digit+operator', value: '\\operatorname{cm}' },
+  km: { after: 'nothing+digit+operator', value: '\\operatorname{km}' },
+  kg: { after: 'nothing+digit+operator', value: '\\operatorname{kg}' },
+  ft: { after: 'nothing+digit+operator', value: '\\operatorname{ft}' },
+  inch: { after: 'nothing+digit+operator', value: '\\operatorname{inch}' },
+  mi: { after: 'nothing+digit+operator', value: '\\operatorname{mi}' },
+  // Functions and other entries the track touches
+  lim: '\\lim_{#?\\to#?}',
+  liminf: '\\liminf_{#?}',
+  limsup: '\\limsup_{#?}',
+  grad: '\\nabla',
+  '//': '\\slash',
+};
+
+/**
+ * The context keywords MathLive's validateShortcut() checks, in its order. It tests each with `after.includes(keyword)`,
+ * so this list is matched the same way. An entry without `after` (or a plain string) converts in every context.
+ */
+const MATHLIVE_CONTEXTS = [
+  'nothing', 'letter', 'digit', 'function', 'frac', 'surd', 'binop', 'relop',
+  'operator', 'punct', 'array', 'openfence', 'closefence', 'text', 'space',
+] as const;
+
+/** The contexts (left neighbours) after which MathLive converts this entry, exactly as validateShortcut() decides */
+function convertsAfter(v: ShortcutValue | undefined): string[] {
+  if (v === undefined) return [];
+  if (typeof v === 'string' || v.after === undefined) return [...MATHLIVE_CONTEXTS];
+  const after = v.after;
+  return MATHLIVE_CONTEXTS.filter((k) => after.includes(k));
+}
+
+describe('F-03 units convert only right after a digit (docs/spec.md §5 G)', () => {
+  const built = (): Record<string, ShortcutValue> => buildShortcuts(MATHLIVE_DEFAULTS);
+
+  for (const unit of ['mm', 'cm', 'km', 'kg', 'rad']) {
+    it(`"${unit}" in the built table converts only after a digit (context "digit" alone)`, () => {
+      expect(convertsAfter(built()[unit])).toEqual(['digit']);
+    });
+
+    it(`"${unit}" in the built table still produces the upright unit`, () => {
+      const v = built()[unit];
+      expect(v).toBeDefined();
+      expect(valueOf(v!)).toContain(unit);
+    });
+  }
+
+  it('keeps the disabled built-in units (ft, inch, mi) out of the table', () => {
+    const out = built();
+    for (const k of ['ft', 'inch', 'mi']) expect(Object.hasOwn(out, k), k).toBe(false);
+  });
+
+  it('keeps grad as the built-in \\nabla (rad must not shadow it)', () => {
+    expect(built().grad).toBe('\\nabla');
+  });
+});
+
+describe('F-04 liminf / limsup keep the MathLive built-in values (docs/spec.md §5 B)', () => {
+  it('keeps lim, liminf and limsup from the defaults unchanged', () => {
+    const out = buildShortcuts(MATHLIVE_DEFAULTS);
+    expect(valueOf(out.lim!)).toBe('\\lim_{#?\\to#?}');
+    expect(valueOf(out.liminf!)).toBe('\\liminf_{#?}');
+    expect(valueOf(out.limsup!)).toBe('\\limsup_{#?}');
+  });
+
+  it('keeps inf and sup as the plain functions', () => {
+    expect(valueOf(CUSTOM_SHORTCUTS.inf!)).toBe('\\inf');
+    expect(valueOf(CUSTOM_SHORTCUTS.sup!)).toBe('\\sup');
+  });
+});
+
+describe('F-05 bra, ket and braket values (docs/spec.md §5 E)', () => {
+  it('keeps the three templates', () => {
+    expect(valueOf(CUSTOM_SHORTCUTS.bra!)).toBe('\\left\\langle#?\\right|');
+    expect(valueOf(CUSTOM_SHORTCUTS.ket!)).toBe('\\left|#?\\right\\rangle');
+    expect(valueOf(CUSTOM_SHORTCUTS.braket!)).toBe('\\left\\langle#?\\middle|#?\\right\\rangle');
+  });
+});
+
+describe('F-11 the // shortcut is removed', () => {
+  it('is not a key of CUSTOM_SHORTCUTS', () => {
+    expect(Object.hasOwn(CUSTOM_SHORTCUTS, '//')).toBe(false);
+  });
+
+  it('is in REMOVED_SHORTCUTS', () => {
+    expect(REMOVED_SHORTCUTS).toContain('//');
+  });
+
+  it("is not in the built table even though MathLive's defaults have '//': '\\slash'", () => {
+    const out = buildShortcuts(MATHLIVE_DEFAULTS);
+    expect(Object.hasOwn(out, '//')).toBe(false);
   });
 });
