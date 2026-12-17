@@ -1,5 +1,7 @@
 # Handoff: fix loop for the test-review findings
 
+> In a cloud session, `cloud-session.md` (same folder) overrides the branch, push, commit and review-stop rules and the browser-pane steps in this file.
+
 Written 2026-12-05 at the end of the test-and-debug session, for the session that designs and runs the fix loop. It is self-contained: read it together with `bug-report.md` (the evidence) in the same folder.
 
 ## 0. What the user decided

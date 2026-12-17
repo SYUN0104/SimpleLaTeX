@@ -1,8 +1,8 @@
 # Fix loop instruction doc — test-review findings
 
-Written 2026-12-07 on the user's PC. Source: `test-review/fix-loop-handoff.md` (items, causes, suggested approaches) and `test-review/bug-report.md` (evidence).
+> In a cloud session, `cloud-session.md` (same folder) overrides the branch, push, commit and review-stop rules and the browser-pane steps in this file.
 
-> In a cloud session, `cloud-session.md` (same folder) overrides §0's branch and push rules and the browser-pane steps; `PLAN.md` sections cited here are summarized there.
+Written 2026-12-07. Source: `test-review/fix-loop-handoff.md` (items, causes, suggested approaches) and `test-review/bug-report.md` (evidence).
 
 ## 0. Scope and rules
 
@@ -16,14 +16,14 @@ Baseline on `fix/test-review` (2026-12-07): type check passes, Vitest 9 files / 
 
 ## 1. Waves and tracks
 
-Two waves. Inside a wave, tracks run in parallel because their files do not overlap (`PLAN.md` §12.5). No `src/` edits while a full Playwright run is in progress, so each wave ends with one integrated check.
+Two waves here; wave 3 (convenience items) is in `convenience-plan.md` (local: `.omc/plans/convenience.md`). Inside a wave, tracks run in parallel because their files do not overlap (`PLAN.md` §12.5). No `src/` edits while a full Playwright run is in progress, so each wave ends with one integrated check.
 
 | Wave | Track | Items | Files the track owns | Executor |
 |---|---|---|---|---|
 | 1 | A. Shortcut table and panel | F-03, F-04, F-05, F-11, F-13 | `src/editor/mathlive/shortcuts.ts`, `shortcutCatalog.ts`, a new rewrite helper `src/editor/mathlive/shortcutRewrite.ts` if F-04/F-05 take option (a); tests `tests/shortcuts.test.ts`, `tests/shortcutCatalog.test.ts`, new `tests/e2e/shortcut-input.spec.ts` | opus |
 | 1 | B. Accents | F-02, D-12 | `src/editor/mathlive/accentExit.ts`, `shortcutBackspace.ts`; new `tests/e2e/accents.spec.ts` | opus |
 | 1 | C. Math node lifecycle and export | F-01, F-07, F-08, F-09, D-06, D-07, D-08 | `src/editor/nodes/mathNodeView.ts`, `mathKeymap.ts`, `src/commands/exportCommands.ts`; tests in `tests/e2e/copy.spec.ts`, `math-mode.spec.ts` | opus |
-| 2 | D. Workspace, storage, import | F-06, F-10, F-12, D-04, D-05, D-10, D-11 | `src/state/*`, `src/shell/OpenNoteDialog.tsx`; tests `tests/notes.test.ts`, `backup.test.ts`, `tests/e2e/tabs-autosave.spec.ts`, `panel-settings.spec.ts` | sonnet |
+| 2 | D. Workspace, storage, import | F-06, F-10, F-12, D-04, D-05, D-10, D-11 | `src/state/*`, `src/editor/noteSwitch.ts` (`docFromJSON`, for F-12), `src/shell/OpenNoteDialog.tsx`; tests `tests/notes.test.ts`, `backup.test.ts`, `tests/e2e/tabs-autosave.spec.ts`, `panel-settings.spec.ts` | sonnet |
 | 2 | E. Shell focus and menus | D-01, D-02, D-03, D-09, D-13, D-14 | `src/shell/*` except `OpenNoteDialog.tsx`, `src/commands/keymap.ts`, `commands.ts`; new `tests/e2e/shell-focus.spec.ts` | sonnet |
 
 Notes on the split:
@@ -32,7 +32,9 @@ Notes on the split:
 - Tracks A and B both read MathLive's internal model (`_mathfield.model`). Each keeps its own code; neither edits the other's file. If a shared helper turns out to be needed, the Orchestrator adds it between waves.
 - `docs/spec.md` is edited by the Orchestrator after each wave from the tracks' notes (one writer, no conflicts).
 
-## 2. Decisions (recommended option first; the user confirms before implementation)
+## 2. Decisions (confirmed)
+
+The user confirmed every recommendation below on 2026-12-16. Implement the "Recommendation" column; do not ask again.
 
 ### Defects with a choice
 | ID | Choice | Recommendation |
@@ -59,7 +61,7 @@ Notes on the split:
 | D-11 | A note with a future stored time keeps the future time when edited (deliberate, Phase 5) | Keep; document in spec §3.5 |
 | D-12 | Shift+Backspace in math does nothing | Treat it like Backspace |
 | D-13 | `상태 표시줄` menu item has no on/off check mark | Add a check mark like the theme items (a small design change) |
-| D-14 | With the status bar hidden, a save failure is invisible | Keep for now: local-files L2 replaces the storage layer and its save-failure display; decide there |
+| D-14 | With the status bar hidden, a save failure is invisible | No change in wave 2. In local-files L2, show the status bar while a save is failing (`convenience-plan.md` C-08) |
 
 ## 3. Per-wave procedure
 
@@ -71,7 +73,7 @@ Notes on the split:
 6. Update `docs/spec.md`, `PLAN.md` §9 known limitations that the fixes remove, and §0.5/§0.6.
 7. Report (`PLAN.md` §12.7) and stop for the user's review. After approval, commit on `fix/test-review` (message `fix: <summary>`), no push.
 
-Stop and ask (`PLAN.md` §12.6): a fix needs a UI element or feature not in the spec; the same item is still failing after 3 attempts (F-07's root cause is unknown, so it may hit this); a fix conflicts with the undecided unit option A (§13.1, Space after a number).
+Stop and ask (`PLAN.md` §12.6): a fix needs a UI element or feature not in the spec; the same item is still failing after 3 attempts (F-07's root cause is unknown, so it may hit this); a fix conflicts with the unit-input trial (`convenience-plan.md` §7, Space after a number).
 
 ## 4. Done when
 
@@ -83,3 +85,5 @@ Stop and ask (`PLAN.md` §12.6): a fix needs a UI element or feature not in the 
 ## 5. Log
 
 - 2026-12-07: branch created; type check and Vitest pass on it.
+- 2026-12-07: the user moved the loop to a cloud session. A copy of this doc (`test-review/fix-loop-plan.md`) and `test-review/cloud-session.md` were pushed on `claude/inspiring-carson-s68pk0` (`baf1e75`). Decisions in §2 still unconfirmed.
+- 2026-12-16: nothing had come back from the cloud (no branch or PR on GitHub). The user confirmed all of §2, asked for the convenience items to be decided, and extended the cloud work to the local-files/PWA plan.
