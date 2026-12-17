@@ -62,19 +62,27 @@ function insertMath(display: 'inline' | 'block'): void {
   else insertBlockMath(ed.view);
 }
 
+/**
+ * Commits an open rename box, as Enter does, so the export is named with the typed name (Alt+N commits it in the same way, through the focus
+ * moving to the new note). Blurring the box commits the name and returns the focus to the editor (RenameInput in TabBar.tsx).
+ */
+function commitRename(): void {
+  const active = document.activeElement;
+  if (active instanceof HTMLInputElement && active.classList.contains('tab-rename')) active.blur();
+}
+
+/** Ctrl+S / "File → Export to file": exports the selected note as Markdown named after its title */
+function exportNote(): void {
+  commitRename();
+  const ed = getEditor();
+  if (ed) exportMarkdown(ed, activeTitle);
+}
+
 const list: readonly Command[] = [
   { id: 'note.new', label: '새 노트', shortcut: 'Alt+N', run: newNote },
   { id: 'note.open', label: '노트 열기', shortcut: 'Ctrl+O', run: () => setOpenDialog(!getWorkspace().openDialog) },
   { id: 'note.rename', label: '이름 바꾸기', shortcut: 'F2', run: () => startRename() },
-  {
-    id: 'note.export',
-    label: '파일로 내보내기',
-    shortcut: 'Ctrl+S',
-    run: () => {
-      const ed = getEditor();
-      if (ed) exportMarkdown(ed, activeTitle);
-    },
-  },
+  { id: 'note.export', label: '파일로 내보내기', shortcut: 'Ctrl+S', run: exportNote },
   { id: 'note.delete', label: '노트 삭제', run: deleteActiveNote },
   { id: 'edit.undo', label: '실행 취소', shortcut: 'Ctrl+Z', run: () => history('undo') },
   { id: 'edit.redo', label: '다시 실행', shortcut: 'Ctrl+Y', run: () => history('redo') },

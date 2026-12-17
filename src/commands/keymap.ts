@@ -2,6 +2,7 @@
 // It runs in the capture phase, before the keydown handlers of math (MathLive) and the editor.
 // Handled keys get preventDefault (blocks browser zoom, open and save).
 // Ctrl+M / Ctrl+Shift+M / Ctrl+Z / Ctrl+Y are not handled here (the editor and math handle them).
+// Tab / Shift+Tab in the editor's text is ignored (default prevented) so the focus does not leave the editor.
 // The rename input box, the open-note dialog, the settings popover and the shortcut search box take Esc/Enter/arrow keys directly (keys not handled here).
 // In an input box F2 keeps the input's default behavior; in the shortcut search box only the inSearch commands run.
 import { shortcutLetter } from '../editor/keys';
@@ -46,12 +47,26 @@ export function commandForKey(e: KeyboardEvent, inInput: boolean): CommandId | n
   return null;
 }
 
+/**
+ * Tab / Shift+Tab in the editor's text. The editor has no use for Tab, and the browser's default would move the focus out of the editor
+ * (to the page body or the shortcut search box), so the next typed keys would be lost. Inside math the key is left to MathLive (it exits the math).
+ */
+function isTextTab(e: KeyboardEvent, target: EventTarget | null): boolean {
+  if (e.key !== 'Tab' || e.ctrlKey || e.metaKey || e.altKey || !(target instanceof Element)) return false;
+  // At window level the target of a key typed in math is the <math-field> host (retargeted out of its shadow DOM)
+  return target.closest('#editor .ProseMirror') !== null && target.closest('math-field') === null;
+}
+
 /** Vertical delta counted as one Ctrl + mouse wheel notch. Fine-grained touchpad deltas are accumulated */
 const WHEEL_STEP = 50;
 
 /** Installs the global keyboard shortcuts and Ctrl + mouse wheel zooming. Returns a function that removes them */
 export function installKeymap(): () => void {
   const onKeyDown = (e: KeyboardEvent): void => {
+    if (isTextTab(e, e.target)) {
+      e.preventDefault(); // Ignored: the focus and the caret stay where they are
+      return;
+    }
     const target = e.target as Element | null;
     const inInput = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
     const id = commandForKey(e, inInput);

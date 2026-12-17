@@ -32,6 +32,8 @@ body {
 .dd-item { display: flex; justify-content: space-between; gap: 20px; padding: 4px 9px; border-radius: 4px; }
 .dd-item:hover { background: var(--surface-hover); }
 .dd-item span:last-child { color: var(--text-3); }
+/* On/off check of a toggle item (상태 표시줄): same icon and color as the theme checks in settings */
+.dd-item span.dd-check { display: flex; align-items: center; color: inherit; }
 .dd-sep { height: 1px; margin: 3px 0; background: var(--line); }
 
 /* Open-note dialog: same look as the dropdowns, centered below the menu bar */

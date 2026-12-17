@@ -790,4 +790,26 @@ test.describe('F-09: Ctrl+S file name follows the exported content', () => {
     expect(content).toBe('ab$x$\n');
     expect(name).toBe('abx.md');
   });
+
+  // A title set by hand never follows the document, even when the editor's document (still holding the emptied math) gives the
+  // same auto title. (Confirming a rename to the current auto title does not pin it, D-10, so the title is pinned while it is `ab`.)
+  test('a title set by hand is kept even when it equals the auto title of the editor document: abx.md holding ab', async ({ page }) => {
+    await page.keyboard.type('ab');
+    await page.keyboard.press('F2');
+    await page.locator('.tab input.tab-rename').fill('abx');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.tab input.tab-rename')).toHaveCount(0);
+    await page.keyboard.press('End');
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x');
+    await page.waitForTimeout(200);
+    await page.keyboard.press('Backspace');
+    await expect.poll(async () => strip(await mathValue(page))).toBe('');
+    await page.waitForTimeout(100);
+    expect(await activeTag(page)).toBe('MATH-FIELD');
+    const { name, content } = await downloadWithCtrlS(page);
+    expect(content).toBe('ab\n');
+    expect(name).toBe('abx.md');
+  });
 });

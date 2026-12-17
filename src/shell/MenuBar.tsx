@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react';
-import { IconCopy, IconKeyboard, IconMathFunction, IconSettings, IconSquareRoot2 } from '@tabler/icons-react';
+import { IconCheck, IconCopy, IconKeyboard, IconMathFunction, IconSettings, IconSquareRoot2 } from '@tabler/icons-react';
 import { centerIcons, commands, commandTitle, menus, rightIcons, runCommand, type CommandId } from '../commands/commands';
+import { useWorkspace } from '../state/workspace';
 
 const icons: Partial<Record<CommandId, ComponentType<{ size?: number }>>> = {
   'edit.inlineMath': IconMathFunction,
@@ -32,6 +33,9 @@ function IconButton({ id, onRun }: { id: CommandId; onRun: (id: CommandId) => vo
 export function MenuBar() {
   const [open, setOpen] = useState<number | null>(null);
   const barRef = useRef<HTMLDivElement>(null);
+  const { statusBarVisible } = useWorkspace();
+  /** On/off state of the items that toggle something (shown with a check mark like the theme items in settings) */
+  const checked: Partial<Record<CommandId, boolean>> = { 'view.statusBar': statusBarVisible };
 
   useEffect(() => {
     if (open === null) return;
@@ -39,8 +43,12 @@ export function MenuBar() {
       if (!barRef.current?.contains(e.target as Node)) setOpen(null);
     };
     const onKey = (e: KeyboardEvent): void => {
-      if (e.key !== 'Escape') return;
-      e.stopPropagation(); // Only closes the menu; if math is being edited, it does not exit the math
+      // The modifier keys themselves leave it open (so the Ctrl of Ctrl+O does not close it before the O)
+      if (/^(Shift|Control|Alt|Meta|CapsLock)$/.test(e.key)) return;
+      // Esc only closes the menu; if math is being edited, it does not exit the math
+      if (e.key === 'Escape') e.stopPropagation();
+      // Any other key closes it and still does its own work: a typed character goes into the editor (math included), and a shortcut
+      // that opens another popup (Ctrl+O) does not leave the menu open beside it. The menu has no keyboard navigation.
       setOpen(null);
     };
     window.addEventListener('mousedown', onDown, true);
@@ -77,14 +85,20 @@ export function MenuBar() {
                     key={item}
                     className="dd-item"
                     data-command={item}
-                    role="menuitem"
+                    role={checked[item] === undefined ? 'menuitem' : 'menuitemcheckbox'}
+                    aria-checked={checked[item]}
                     onClick={(e) => {
                       e.stopPropagation();
                       run(item);
                     }}
                   >
                     <span>{commands[item].label}</span>
-                    <span>{commands[item].shortcut ?? ''}</span>
+                    {checked[item] === undefined ? (
+                      <span>{commands[item].shortcut ?? ''}</span>
+                    ) : (
+                      // A toggle has no keyboard shortcut: the check mark takes the shortcut's place, so the labels stay aligned
+                      <span className="dd-check">{checked[item] && <IconCheck size={13} />}</span>
+                    )}
                   </div>
                 ),
               )}

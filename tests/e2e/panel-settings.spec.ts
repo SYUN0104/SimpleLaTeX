@@ -1189,3 +1189,201 @@ test('the page has no console errors while the panel and settings are used', asy
   await page.keyboard.press('Control+/');
   expect(errors).toEqual([]);
 });
+
+// ---------- Wave 2, track D: backup import (F-10, D-05, F-12) ----------
+
+/** The notice in the mode cell, without the mode label in front ('' when there is none) */
+async function noticeText(page: Page): Promise<string> {
+  const text = (await modeCell(page).innerText()).trim();
+  return text.replace(/^(문장|수식) 모드\s*(·\s*)?/, '');
+}
+
+/**
+ * Waits for a notice to appear (one other than `previous`) and returns its exact text.
+ * Reading it once it is there (instead of polling for the expected text) makes a wrong notice fail with its real text,
+ * not with the empty cell left after the notice times out.
+ */
+async function nextNotice(page: Page, previous = ''): Promise<string> {
+  let text = '';
+  await expect
+    .poll(async () => {
+      text = await noticeText(page);
+      return text !== '' && text !== previous;
+    })
+    .toBe(true);
+  return text;
+}
+
+/** A note with no content whose title was not changed by hand (titleEdited: false) */
+const emptyNote = (id: string, updatedAt: number, extra: Record<string, unknown> = {}) => ({
+  version: 1,
+  id,
+  title: '제목 없음',
+  titleEdited: false,
+  doc: { type: 'doc', content: [{ type: 'paragraph' }] },
+  updatedAt,
+  ...extra,
+});
+
+const getDoc = (page: Page): Promise<PMNode> =>
+  page.evaluate(
+    () =>
+      (
+        window as unknown as { __simplelatex: { editor: { getJSON(): unknown } } }
+      ).__simplelatex.editor.getJSON() as PMNode,
+  );
+
+const blockTypes = async (page: Page): Promise<string[]> => ((await getDoc(page)).content ?? []).map((n) => n.type);
+
+const FAR_FUTURE = Date.now() + 10 * 24 * 3600 * 1000;
+
+test.describe('backup import skips empty untitled notes (F-10)', () => {
+  test('a backup holding only an empty untitled note: no confirm, 가져올 새 노트가 없습니다, nothing stored, the list stays empty (V-1787)', async ({ page }) => {
+    const messages = handleDialogs(page, true);
+    await importFile(page, backupFile([emptyNote('e1', FAR_FUTURE)]));
+    expect(await nextNotice(page)).toBe('가져올 새 노트가 없습니다');
+    expect(messages).toEqual([]);
+    expect(await noteKeys(page)).toEqual([]);
+    await page.locator('#editor .ProseMirror').click();
+    await page.keyboard.press('Control+o');
+    await expect(page.locator('.open-dialog .open-empty')).toHaveText('저장된 노트가 없습니다');
+  });
+
+  test('an empty untitled note next to a note with text: confirm and notice count 1, only the note with text is stored and listed (V-1787)', async ({ page }) => {
+    const messages = handleDialogs(page, true);
+    await importFile(page, backupFile([emptyNote('e1', FAR_FUTURE), mkNote('t1', 'TEXT note', FAR_FUTURE)]));
+    expect(await nextNotice(page)).toBe('노트 1개를 가져왔습니다');
+    expect(messages).toEqual([IMPORT_CONFIRM(1)]);
+    expect(await noteKeys(page)).toEqual(['simplelatex:note:t1']);
+    await page.locator('#editor .ProseMirror').click();
+    await page.keyboard.press('Control+o');
+    const items = page.locator('.open-dialog .open-item');
+    await expect(items).toHaveCount(1);
+    await expect(items.first()).toContainText('TEXT note');
+  });
+
+  test('empty means no text and no math: empty paragraphs around an empty block math are skipped too', async ({ page }) => {
+    const messages = handleDialogs(page, true);
+    const doc = { type: 'doc', content: [{ type: 'paragraph' }, { type: 'mathBlock', attrs: { latex: '' } }, { type: 'paragraph' }] };
+    await importFile(page, backupFile([emptyNote('e2', FAR_FUTURE, { doc })]));
+    expect(await nextNotice(page)).toBe('가져올 새 노트가 없습니다');
+    expect(messages).toEqual([]);
+    expect(await noteKeys(page)).toEqual([]);
+  });
+
+  test('an empty untitled note does not replace a stored note with the same id', async ({ page }) => {
+    await page.keyboard.type('keep me');
+    await waitSaved(page);
+    const key = (await noteKeys(page))[0];
+    const id = key.replace('simplelatex:note:', '');
+    const before = await storedRaw(page, key);
+    const messages = handleDialogs(page, true);
+    await importFile(page, backupFile([emptyNote(id, FAR_FUTURE)]));
+    expect(await nextNotice(page)).toBe('가져올 새 노트가 없습니다');
+    expect(messages).toEqual([]);
+    expect(await storedRaw(page, key)).toBe(before);
+    await expect(page.locator('#editor .ProseMirror')).toContainText('keep me');
+  });
+
+  test('guard: an empty note that was renamed (titleEdited: true) is still imported and listed', async ({ page }) => {
+    const messages = handleDialogs(page, true);
+    await importFile(page, backupFile([emptyNote('r1', FAR_FUTURE, { title: '빈 노트 제목', titleEdited: true })]));
+    expect(await nextNotice(page)).toBe('노트 1개를 가져왔습니다');
+    expect(messages).toEqual([IMPORT_CONFIRM(1)]);
+    expect(await noteKeys(page)).toEqual(['simplelatex:note:r1']);
+    await page.locator('#editor .ProseMirror').click();
+    await page.keyboard.press('Control+o');
+    const items = page.locator('.open-dialog .open-item');
+    await expect(items).toHaveCount(1);
+    await expect(items.first()).toContainText('빈 노트 제목');
+  });
+});
+
+test.describe('backup import reports unreadable entries (D-05)', () => {
+  test('2 notes imported and 1 unreadable: 노트 2개를 가져왔습니다 (읽을 수 없는 노트 1개 건너뜀); the confirm still counts 2 (V-0384)', async ({ page }) => {
+    const messages = handleDialogs(page, true);
+    await importFile(
+      page,
+      backupFile([mkNote('g1', 'GOOD ONE', FAR_FUTURE), { id: 'bad', title: 5 }, mkNote('g2', 'GOOD TWO', FAR_FUTURE)]),
+    );
+    expect(await nextNotice(page)).toBe('노트 2개를 가져왔습니다 (읽을 수 없는 노트 1개 건너뜀)');
+    expect(messages).toEqual([IMPORT_CONFIRM(2)]);
+    expect((await noteKeys(page)).sort()).toEqual(['simplelatex:note:g1', 'simplelatex:note:g2']);
+  });
+
+  test('every entry unreadable: 가져올 새 노트가 없습니다 (읽을 수 없는 노트 2개 건너뜀), no confirm, nothing stored (V-0917, V-1526)', async ({ page }) => {
+    const messages = handleDialogs(page, true);
+    await importFile(page, backupFile([{ id: 'x' }, 5]));
+    expect(await nextNotice(page)).toBe('가져올 새 노트가 없습니다 (읽을 수 없는 노트 2개 건너뜀)');
+    expect(messages).toEqual([]);
+    expect(await noteKeys(page)).toEqual([]);
+  });
+
+  test('the skipped count also ends the could-not-save notice: 노트 2개를 가져왔지만 1개는 저장하지 못했습니다 (읽을 수 없는 노트 1개 건너뜀)', async ({ page }) => {
+    await page.evaluate(() => {
+      const setItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k: string, v: string) {
+        if (k.includes('failme')) throw new DOMException('full', 'QuotaExceededError');
+        return setItem.call(this, k, v);
+      };
+    });
+    handleDialogs(page, true);
+    await importFile(page, backupFile([mkNote('failme', 'F', FAR_FUTURE), 'garbage', mkNote('saved1', 'S', FAR_FUTURE)]));
+    expect(await nextNotice(page)).toBe('노트 2개를 가져왔지만 1개는 저장하지 못했습니다 (읽을 수 없는 노트 1개 건너뜀)');
+  });
+
+  test('an empty untitled note is not counted as unreadable: 가져올 새 노트가 없습니다 (읽을 수 없는 노트 1개 건너뜀)', async ({ page }) => {
+    const messages = handleDialogs(page, true);
+    await importFile(page, backupFile([emptyNote('e1', FAR_FUTURE), { id: 'bad' }]));
+    expect(await nextNotice(page)).toBe('가져올 새 노트가 없습니다 (읽을 수 없는 노트 1개 건너뜀)');
+    expect(messages).toEqual([]);
+    expect(await noteKeys(page)).toEqual([]);
+  });
+
+  test('guard: without unreadable entries the notices stay exactly as they were', async ({ page }) => {
+    const messages = handleDialogs(page, true);
+    const file = backupFile([mkNote('g1', 'GOOD ONE', FAR_FUTURE), mkNote('g2', 'GOOD TWO', FAR_FUTURE)]);
+    await importFile(page, file);
+    expect(await nextNotice(page)).toBe('노트 2개를 가져왔습니다');
+    await importFile(page, file);
+    expect(await nextNotice(page, '노트 2개를 가져왔습니다')).toBe('가져올 새 노트가 없습니다');
+    expect(messages).toEqual([IMPORT_CONFIRM(2)]);
+  });
+});
+
+test.describe('a note ending with block math gets a paragraph after it when imported (F-12)', () => {
+  const blockAtEnd = (id: string, text: string, updatedAt: number) => ({
+    version: 1,
+    id,
+    title: text,
+    titleEdited: false,
+    doc: { type: 'doc', content: [para(text), { type: 'mathBlock', attrs: { latex: 'E=mc^2' } }] },
+    updatedAt,
+  });
+
+  test('imported, then opened with Ctrl+O: [paragraph p, block math, empty paragraph]', async ({ page }) => {
+    handleDialogs(page, true);
+    await importFile(page, backupFile([blockAtEnd('blk', 'p', FAR_FUTURE)]));
+    expect(await nextNotice(page)).toBe('노트 1개를 가져왔습니다');
+    await page.locator('#editor .ProseMirror').click();
+    await page.keyboard.press('Control+o');
+    await page.locator('.open-dialog .open-item[data-note-id="blk"]').click();
+    await expect(page.locator('.tabs .tab.on')).toHaveAttribute('data-note-id', 'blk');
+    await expect.poll(() => blockTypes(page)).toEqual(['paragraph', 'mathBlock', 'paragraph']);
+    const doc = await getDoc(page);
+    expect(doc.content?.[0]).toEqual(para('p'));
+    expect(doc.content?.[1]).toEqual({ type: 'mathBlock', attrs: { latex: 'E=mc^2' } });
+    expect(doc.content?.[2]?.content ?? []).toEqual([]);
+  });
+
+  test('the open note replaced by the import shows [paragraph, block math, empty paragraph] at once', async ({ page }) => {
+    await page.keyboard.type('old content');
+    await waitSaved(page);
+    const id = (await noteKeys(page))[0].replace('simplelatex:note:', '');
+    handleDialogs(page, true);
+    await importFile(page, backupFile([blockAtEnd(id, 'NEW', FAR_FUTURE)]));
+    expect(await nextNotice(page)).toBe('노트 1개를 가져왔습니다');
+    await expect.poll(() => blockTypes(page)).toEqual(['paragraph', 'mathBlock', 'paragraph']);
+    expect((await getDoc(page)).content?.[0]).toEqual(para('NEW'));
+  });
+});

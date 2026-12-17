@@ -66,13 +66,18 @@ export function safeFileName(title: string): string {
 
 const pad2 = (n: number): string => String(n).padStart(2, '0');
 
-/** Modified-time display: "Today 14:05" if today, otherwise "Dec 2" (month M, day D) (local time) */
+/**
+ * Modified-time display (local time): "Today 14:05" if today, "Dec 2" (month M, day D) earlier or later in the current year,
+ * and "2023, Nov 14" (year YYYY, month M, day D) in another year, so an old note cannot be read as this year's
+ */
 export function formatUpdated(ts: number, now: number): string {
   const d = new Date(ts);
   const n = new Date(now);
-  const sameDay = d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
+  const sameYear = d.getFullYear() === n.getFullYear();
+  const sameDay = sameYear && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
   if (sameDay) return `오늘 ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-  return `${d.getMonth() + 1}월 ${d.getDate()}일`;
+  const monthDay = `${d.getMonth() + 1}월 ${d.getDate()}일`;
+  return sameYear ? monthDay : `${d.getFullYear()}년 ${monthDay}`;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>

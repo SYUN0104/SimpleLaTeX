@@ -68,6 +68,10 @@ Menu items:
 | | `확대 / 축소 / 원래 크기` (Zoom in / Zoom out / Original size) | `Ctrl` + `+` / `-` / `0` |
 | | `상태 표시줄` (Status bar) | |
 
+- Details (fix loop, 2026-12-17):
+  - `보기 → 상태 표시줄` shows a check mark while the status bar is visible: the same check as the theme items in settings, in the shortcut column (D-13).
+  - An open menu closes on any key other than a modifier alone, and the key still does its own work (a character is typed into the editor or the math, `Ctrl+O` opens the open-note dialog). `Esc` closes only the menu, even while math is being edited (D-02).
+
 ### 2.3 Editor area
 - A blank page with only margins. Text and math mix in one document.
 - Only the math being edited is shown with an accent-color border and a faint background. All other math has no decoration and looks like body text.
@@ -78,7 +82,7 @@ Menu items:
 - A search box at the top, and below it a list by category: `모드` (Modes) / `파일·편집` (File / Edit) / `보기` / `수식 입력` (Math input) (§5 A–G).
 - The list is generated automatically from the actual keyboard shortcut and inline shortcut definitions, so what it shows never drifts from what the keys do.
 - The open/closed state is remembered.
-- Details (Phase 5, user-confirmed 2026-12-04): `수식 입력` is divided into the §5 subgroups (`구조` (Structure), `함수` (Functions), `그리스 문자` (Greek letters), `미적분·벡터해석` (Calculus and vector analysis), `물리 표기` (Physics notation), `관계·연산 기호` (Relations and operators), `단위` (Units)). The title and the search box stay at the top when the list scrolls. Opening and closing the panel leaves the focus in the editor or the math field unchanged. Each Greek-letter row shows the glyph its command renders in MathLive (`epsilon` ϵ, `varepsilon` ε, `phi` ϕ, `varphi` φ; fix loop F-13).
+- Details (Phase 5, user-confirmed 2026-12-04): `수식 입력` is divided into the §5 subgroups (`구조` (Structure), `함수` (Functions), `그리스 문자` (Greek letters), `미적분·벡터해석` (Calculus and vector analysis), `물리 표기` (Physics notation), `관계·연산 기호` (Relations and operators), `단위` (Units)). The title and the search box stay at the top when the list scrolls. Opening and closing the panel leaves the focus in the editor or the math field unchanged. Each Greek-letter row shows the glyph its command renders in MathLive (`epsilon` ϵ, `varepsilon` ε, `phi` ϕ, `varphi` φ; fix loop F-13). If the search box loses the focus with nowhere for it to go (a click on empty tab-bar space, for example), the focus returns to the editor at the previous caret, or to the math being edited if the search box was entered from math (fix loop D-03).
 
 ### 2.5 Status bar
 Five cells separated by vertical dividers.
@@ -96,6 +100,7 @@ One small popover covers everything.
 - `테마` (Theme): `시스템 따름` (Follow system) (default) / `어둡게` (Dark) / `밝게` (Light)
 - `백업` (Backup): export all notes to a single file / import
 - Details (Phase 5, user-confirmed 2026-12-04): It opens below the gear and looks like the menu dropdowns. Three theme items (the chosen one checked) / divider / two backup items. Import goes through a confirm dialog; it adds notes that do not exist yet, and where the same note exists it keeps the more recently edited copy. Imported notes are not opened in tabs; they are opened from the open-note dialog (`Ctrl+O`).
+- Import details (fix loop, 2026-12-17): empty notes whose title was not changed by hand are skipped: they are not counted, stored or listed (an empty note that was renamed is imported) (F-10). If the file has entries that cannot be read as notes, the import notice ends with `(읽을 수 없는 노트 M개 건너뜀)` (Skipped M unreadable notes), e.g. `노트 2개를 가져왔습니다 (읽을 수 없는 노트 1개 건너뜀)`, and stays 4 s; without such entries the notices are unchanged (D-05).
 
 ### 2.7 Colors and sizes (initial values)
 
@@ -118,6 +123,7 @@ One small popover covers everything.
 ### 3.1 Text mode (default)
 - Korean and English text is typed as in an ordinary text editor. `Enter` splits paragraphs.
 - There is no formatting (bold, headings, lists).
+- `Tab` and `Shift+Tab` in text do nothing: the focus and the caret stay in the editor and nothing is inserted. Inside math, `Tab` still exits the math (MathLive `move-out`) (fix loop D-01).
 
 ### 3.2 Math mode
 - `Ctrl+M`: creates inline math at the cursor and enters it.
@@ -132,7 +138,7 @@ One small popover covers everything.
   - `Backspace` right after a symbol produced by an inline shortcut deletes only the last typed character (Desmos style; user decision: option A): `3km` ⌫ → `3k` (then `g` → 3 kg), `alpha` ⌫ → `alph`, `sinh` ⌫ → `sin`, `->` ⌫ → `-`. Further `Backspace` presses also revert one character at a time (`alpha` `b` ⌫⌫ → `alph`, `sinh` ⌫⌫ → `si`). This applies only right after an inline shortcut is typed. After the caret is moved with the arrow keys or a click, or after an automatic conversion that is not an inline shortcut (closing brackets, `2e3` → 2×10³), MathLive's default behavior applies (the whole symbol is deleted). Inline shortcuts that create placeholders, such as `sqrt` and `vec`, also keep the default behavior.
   - `Shift+Backspace` behaves exactly like `Backspace`, in math (every rule above, empty math, empty lines of multi-line math, a LaTeX command being typed) and in text (right after math it moves into the math) (fix loop D-12, 2026-12-17).
   - `Ctrl+M` with text selected does not delete the selection; it inserts math at the end of the selection.
-  - `Ctrl+Shift+M` places block math as follows: in an empty paragraph, in place of that paragraph; at the end of a paragraph, after it; at the start, before it; in the middle, it splits the paragraph and fills the gap. There is always a paragraph after block math.
+  - `Ctrl+Shift+M` places block math as follows: in an empty paragraph, in place of that paragraph; at the end of a paragraph, after it; at the start, before it; in the middle, it splits the paragraph and fills the gap. There is always a paragraph after block math. A note whose document ends with block math (stored or imported) gets an empty paragraph after it when it is opened; the stored note gets it at its next save (fix loop F-12).
 - Fix loop details (2026-12-17):
   - Math that is inserted and left untouched restores the document exactly as it was before `Ctrl+M` / `Ctrl+Shift+M` (a paragraph split by block math is joined again, the paragraph added after the block is removed, the caret returns to where it was) and leaves no undo step, whichever way it is left (`Esc`, `Ctrl+M`, an arrow key, `Backspace`, a click elsewhere, a note switch). The next `Ctrl+Z` undoes the edit before. (If focus moves straight from the fresh empty math into another formula, the empty math is removed as before, with one undo step.)
   - Undo after deleting a formula's characters one by one: the document follows each committed keystroke, and an empty value is never committed. So after `xy` ⌫ ⌫ and the removal of the emptied formula, `Ctrl+Z` brings the formula back with the last non-empty value (`x`), and the next `Ctrl+Z` gives `xy`. Deleting everything at once (select all, `Backspace`) restores the whole formula with one `Ctrl+Z`. (Kept as is: D-08.)
@@ -166,7 +172,8 @@ One small popover covers everything.
 - Output LaTeX follows the compatibility rules in §5 I.
 - Math that contains commands that will not render elsewhere (a hand-typed typo such as `\thta`) is copied as is, and the status bar briefly shows `수식 N개에 알 수 없는 명령이 있습니다` (N formulas contain unknown commands) (user decision, 2026-12-02).
 - `Ctrl+S`, `Ctrl+Shift+C` and the copy icon first complete a LaTeX command still being typed after `\`, in the field itself (as `Enter` does), so the file and the clipboard hold what is on screen. The math keeps the focus, and the next letter goes after the command (`\pi`, then `x` gives `\pi x`) (fix loop F-01).
-- If the math being edited was just emptied, the automatic title used for the `Ctrl+S` file name is taken from the exported content, so name and content agree (`ab` + emptied math → `ab.md`). A title set by hand is kept (fix loop F-09).
+- If the math being edited was just emptied, the automatic title used for the `Ctrl+S` file name is taken from the exported content, so name and content agree (`ab` + emptied math → `ab.md`). A title set by hand is always kept (fix loop F-09).
+- `Ctrl+S` (or `파일 → 파일로 내보내기`) while the rename box is open first commits the typed name, as `Enter` does: the box closes, the focus returns to the editor, and the file is named after the new title (fix loop D-09).
 
 ### 3.5 Notes and tabs
 - Notes are kept in browser storage, and open notes appear as tabs.
@@ -191,11 +198,15 @@ One small popover covers everything.
   - New and reopened notes open to the right of the current tab. Closing a tab selects the tab to its right, or the tab to its left if there is none.
   - The `Ctrl+S` file name is the note title (with characters that file names cannot contain replaced) + `.md`.
   - The open-note dialog does not take focus (opening and closing it while editing math leaves the focus in the math).
+- Details (fix loop, 2026-12-17):
+  - The open-note dialog shows the modified time as `오늘 HH:MM` (today), `M월 D일` (other days of the current year) or `YYYY년 M월 D일` (other years), in local time (D-04).
+  - Confirming a rename whose cleaned-up value equals the current title changes nothing: an automatic title stays automatic and keeps following the document, and a hand-set title stays hand-set. Only a different name pins the title (kept as is: D-10).
+  - Each save sets the modified time to max(now, previous time + 1 ms). A note whose stored time is in the future (imported from a PC whose clock was ahead, for example) keeps a future time when edited and moves forward 1 ms per save, so it stays newer than its copy in that backup file; the open-note dialog sorts and dates it by that time (kept as is: D-11).
 
 ### 3.6 Autosave
 - The note is saved 0.5 s after typing stops. It is saved immediately when the user switches tabs and when the window is closed or another window gets focus.
 - While saving, the status bar shows `저장 중…`, and `자동 저장됨` when done.
-- If saving fails (storage quota exceeded, for example), `저장 실패` stays in the warning color and the content stays on screen.
+- If saving fails (storage quota exceeded, for example), `저장 실패` stays in the warning color and the content stays on screen. After a failure, every later change is written again, including a change back to the last saved value, so `저장 실패` clears as soon as writing works again (fix loop F-06).
 - There is no save button and no "Save changes?" confirmation.
 
 ### 3.7 Zoom
@@ -571,7 +582,7 @@ DOM and global contract the tests rely on (set in Phase 1; if you change it, upd
 - Status bar mode cell `[data-status="mode"]` (`문장 모드` (text mode) / `수식 모드` (math mode); the Korean input notice is appended to the same cell).
 - In dev mode, `window.__simplelatex.editor` (Tiptap Editor). Math nodes are `{ type: 'mathInline' | 'mathBlock', attrs: { latex } }`.
 - While math is being edited, `document.activeElement.tagName === 'MATH-FIELD'`, and the value is `math-field.value`.
-- (Phase 4) Tabs `.tab[data-note-id]`, selected tab `.tab.on`, `.tab-title`, `.tab-close`, `.tab-new`, rename input box `input.tab-rename`. Menu items `.dd-item[data-command]`, icons `.icon[data-command]`. Open-note dialog `.open-dialog`, `.open-item[data-note-id]` (selected: `.sel`), empty list `.open-empty`. Status bar `[data-status="position" | "chars" | "mode" | "zoom" | "save"]`. Storage keys `simplelatex:note:<id>`, `simplelatex:session` (`version: 1`).
+- (Phase 4) Tabs `.tab[data-note-id]`, selected tab `.tab.on`, `.tab-title`, `.tab-close`, `.tab-new`, rename input box `input.tab-rename`. Menu items `.dd-item[data-command]` (the status bar item `.dd-item[data-command="view.statusBar"]` is `role="menuitemcheckbox"` with `aria-checked="true|false"` and a `span.dd-check` holding an `svg` while the bar is visible; fix loop D-13), icons `.icon[data-command]`. Open-note dialog `.open-dialog`, `.open-item[data-note-id]` (selected: `.sel`), empty list `.open-empty`. Status bar `[data-status="position" | "chars" | "mode" | "zoom" | "save"]`. Storage keys `simplelatex:note:<id>`, `simplelatex:session` (`version: 1`).
 - (Phase 5) Shortcut panel `.keys` (in the DOM only while open), fixed top area `.keys-top`, title row `.keys-head`, close `.keys-close`, search `.keys input`, category headings `.keys h3`, rows `.keys-row[data-group]`, no results `.keys-empty`. Settings popover `.settings`, theme items `.settings-item[data-theme-choice="system" | "dark" | "light"]` (the chosen one: `.on`), backup items `.settings-item[data-backup="export" | "import"]`. Backup file `{ app: "simplelatex", version: 1, exportedAt, notes, broken }`.
 
 Stored data:

@@ -81,7 +81,7 @@ let loaded = false;
 let lastSession = '';
 /** Notes whose last save failed. Retried when another save succeeds, on an immediate save, and before their tab is closed */
 const failedIds = new Set<string>();
-/** true if the last session write failed (it is written again on the next change) */
+/** true if the last session write failed (it is written again on every emit until a write succeeds) */
 let sessionFailed = false;
 /** Notes the editor could not read with the schema and opened as an empty document. The original in storage is backed up before it is overwritten */
 const unreadable = new Set<string>();
@@ -113,7 +113,9 @@ function saveState(): SaveState {
 /** The state changed: saves the session and notifies the UI */
 function emit(): void {
   const s = serializeSession({ openTabIds: openIds, activeTabId: activeId, zoom, theme, shortcutPanelOpen, statusBarVisible });
-  if (s !== lastSession) {
+  // After a failed write the session is written again even when it is back to the last written value
+  // (otherwise the failure would never be cleared: F-06)
+  if (s !== lastSession || sessionFailed) {
     sessionFailed = !writeItem(SESSION_KEY, s);
     if (!sessionFailed) lastSession = s;
   }
@@ -496,6 +498,11 @@ export function activeTitle(): string {
   return notes.get(activeId)?.title ?? UNTITLED;
 }
 
+/** true if the selected note's title was set by hand (it no longer follows the document) */
+export function activeTitleEdited(): boolean {
+  return notes.get(activeId)?.titleEdited ?? false;
+}
+
 // ---------- Rename ----------
 
 export function startRename(id: string = activeId): void {
@@ -584,10 +591,15 @@ export function backupText(now: number): string {
   return serializeBackup(list, broken, now);
 }
 
+/** Ending of the import notices when the backup file had entries that could not be read as notes (nothing when there were none) */
+const skippedSuffix = (skipped: number): string => (skipped > 0 ? ` (읽을 수 없는 노트 ${skipped}개 건너뜀)` : '');
+
 /**
  * Backup import: missing notes are added; where the same note exists, the more recently edited copy is kept (after a confirm dialog). No new tabs are opened.
+ * Empty notes whose title was not changed are skipped and not counted (empty notes are not kept in storage, and the open-note list would not show them).
  * If an open note changes, its kept editing state (undo history included) is discarded, and if it is the current tab, it is reopened with the new content.
  * Original backups (`broken`) are restored only when the same key does not exist.
+ * Every notice after the file was read ends with the number of entries that could not be read as notes, if any.
  */
 export function importBackup(raw: string): void {
   // First commit the math being edited and the scheduled save, so the modified times to compare are up to date
@@ -598,10 +610,12 @@ export function importBackup(raw: string): void {
     focusEditor();
     return;
   }
-  const incoming = mergeBackup(notes, backup.notes);
+  const skipped = skippedSuffix(backup.skipped);
+  // Skipped before the merge, so an empty note neither replaces a stored note with the same id nor is counted
+  const incoming = mergeBackup(notes, backup.notes.filter((n) => !isDisposable(n)));
   if (incoming.length === 0) {
     restoreBackups(backup.broken); // Even if the notes stay the same, original backups missing on this PC are kept (without confirmation, since nothing is overwritten)
-    showNotice('가져올 새 노트가 없습니다');
+    showNotice(`가져올 새 노트가 없습니다${skipped}`, skipped === '' ? undefined : 4000);
     focusEditor();
     return;
   }
@@ -632,9 +646,9 @@ export function importBackup(raw: string): void {
   emit();
   showNotice(
     failed === 0
-      ? `노트 ${incoming.length}개를 가져왔습니다`
-      : `노트 ${incoming.length}개를 가져왔지만 ${failed}개는 저장하지 못했습니다`,
-    failed === 0 ? undefined : 4000,
+      ? `노트 ${incoming.length}개를 가져왔습니다${skipped}`
+      : `노트 ${incoming.length}개를 가져왔지만 ${failed}개는 저장하지 못했습니다${skipped}`,
+    failed === 0 && skipped === '' ? undefined : 4000,
   );
   focusEditor();
 }

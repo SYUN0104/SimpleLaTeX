@@ -1379,3 +1379,168 @@ test.describe('review fixes', () => {
     await expect(input).toBeFocused();
   });
 });
+
+// ---------- Wave 2, track D: workspace and storage (F-06, F-12, D-04) ----------
+
+/** Makes every write of the session key throw (other keys are written as usual). restoreSetItem undoes it */
+async function failSessionWrites(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const w = window as unknown as { __origSet: typeof Storage.prototype.setItem };
+    w.__origSet = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k: string, v: string) {
+      if (k === 'simplelatex:session') throw new DOMException('quota', 'QuotaExceededError');
+      return w.__origSet.call(this, k, v);
+    };
+  });
+}
+
+async function restoreSetItem(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    Storage.prototype.setItem = (window as unknown as { __origSet: typeof Storage.prototype.setItem }).__origSet;
+  });
+}
+
+const storedSession = async (page: Page): Promise<Record<string, unknown>> =>
+  JSON.parse((await page.evaluate(() => localStorage.getItem('simplelatex:session'))) ?? 'null');
+
+const zoomCell = (page: Page) => page.locator('[data-status="zoom"]');
+
+/** Focus is inside the main editor (ProseMirror) */
+const inEditor = (page: Page): Promise<boolean> =>
+  page.evaluate(() => document.activeElement?.closest('.ProseMirror') != null);
+
+test.describe('a failed session write clears once writing works again (F-06)', () => {
+  test('Ctrl+= fails, setItem is restored, Ctrl+- returns to the last written zoom: 자동 저장됨 and the stored zoom is 100 (V-0103)', async ({ page }) => {
+    await waitSaved(page);
+    await failSessionWrites(page);
+    await page.keyboard.press('Control+=');
+    await expect(zoomCell(page)).toHaveText('110%');
+    await expect(saveCell(page)).toHaveText('저장 실패');
+    await restoreSetItem(page);
+    await page.keyboard.press('Control+-');
+    await expect(zoomCell(page)).toHaveText('100%');
+    await expect(saveCell(page)).toHaveText('자동 저장됨');
+    await expect(saveCell(page)).not.toHaveClass(/warn/);
+    expect((await storedSession(page)).zoom).toBe(100);
+  });
+
+  test('another session field returning to its last written value clears it too (shortcut panel opened, then closed), and a later note save keeps 자동 저장됨', async ({ page }) => {
+    await waitSaved(page);
+    await failSessionWrites(page);
+    await page.keyboard.press('Control+/');
+    await expect(page.locator('.keys')).toBeVisible();
+    await expect(saveCell(page)).toHaveText('저장 실패');
+    await restoreSetItem(page);
+    await page.keyboard.press('Control+/');
+    await expect(page.locator('.keys')).toHaveCount(0);
+    await expect(saveCell(page)).toHaveText('자동 저장됨');
+    expect((await storedSession(page)).shortcutPanelOpen).toBe(false);
+    // A note save afterwards (the session itself unchanged) does not bring the failure back
+    await page.keyboard.type('abc');
+    const id = await activeId(page);
+    await expect
+      .poll(async () => (await page.evaluate((k) => localStorage.getItem(`simplelatex:note:${k}`), id)) ?? '')
+      .toContain('abc');
+    await expect(saveCell(page)).toHaveText('자동 저장됨');
+  });
+});
+
+const BLOCK_AT_END = {
+  type: 'doc',
+  content: [
+    { type: 'paragraph', content: [{ type: 'text', text: 'p' }] },
+    { type: 'mathBlock', attrs: { latex: 'E=mc^2' } },
+  ],
+};
+
+/** Stores one note `aaa` with the given doc and a session that opens it, then reloads */
+async function seedOpenNote(page: Page, doc: unknown): Promise<void> {
+  await page.evaluate((d) => {
+    localStorage.clear();
+    localStorage.setItem(
+      'simplelatex:note:aaa',
+      JSON.stringify({ version: 1, id: 'aaa', title: 'H', titleEdited: false, updatedAt: 5, doc: d }),
+    );
+    localStorage.setItem('simplelatex:session', JSON.stringify({ version: 1, openTabIds: ['aaa'], activeTabId: 'aaa' }));
+  }, doc);
+  await reloadApp(page);
+  await expect(activeTab(page)).toHaveAttribute('data-note-id', 'aaa');
+}
+
+const blockTypes = async (page: Page): Promise<string[]> => ((await getDoc(page)).content ?? []).map((n) => n.type);
+
+test.describe('a stored note ending with block math gets a paragraph after it (F-12)', () => {
+  test('loads as [paragraph p, block math, empty paragraph], and Ctrl+Z right after loading keeps the paragraph', async ({ page }) => {
+    await seedOpenNote(page, BLOCK_AT_END);
+    await expect.poll(() => docSummary(page)).toEqual(['p', '$$E=mc^2$$', '']);
+    expect(await blockTypes(page)).toEqual(['paragraph', 'mathBlock', 'paragraph']);
+    await expect.poll(() => inEditor(page)).toBe(true);
+    await page.keyboard.press('Control+z');
+    await page.waitForTimeout(100);
+    expect(await docSummary(page)).toEqual(['p', '$$E=mc^2$$', '']);
+  });
+
+  test('Ctrl+A then Ctrl+M enters math mode with a new inline math (V-0174)', async ({ page }) => {
+    await seedOpenNote(page, BLOCK_AT_END);
+    await expect.poll(() => inEditor(page)).toBe(true);
+    await page.keyboard.press('Control+a');
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    const doc = await getDoc(page);
+    const inlines = (doc.content ?? []).flatMap((b) => (b.content ?? []).filter((n) => n.type === 'mathInline'));
+    expect(inlines).toHaveLength(1);
+    // The rest of the document is untouched
+    expect(doc.content?.[0]).toEqual({ type: 'paragraph', content: [{ type: 'text', text: 'p' }] });
+    expect(doc.content?.[1]).toEqual({ type: 'mathBlock', attrs: { latex: 'E=mc^2' } });
+  });
+
+  test('guard: a note with block math in the middle loads unchanged', async ({ page }) => {
+    await seedOpenNote(page, {
+      type: 'doc',
+      content: [
+        { type: 'paragraph', content: [{ type: 'text', text: 'a' }] },
+        { type: 'mathBlock', attrs: { latex: 'x' } },
+        { type: 'paragraph', content: [{ type: 'text', text: 'b' }] },
+      ],
+    });
+    await expect.poll(() => docSummary(page)).toEqual(['a', '$$x$$', 'b']);
+  });
+
+  test('guard: a note holding only block math loads with one empty paragraph after it (V-1800)', async ({ page }) => {
+    await seedOpenNote(page, { type: 'doc', content: [{ type: 'mathBlock', attrs: { latex: 'x' } }] });
+    await expect.poll(() => docSummary(page)).toEqual(['$$x$$', '']);
+  });
+});
+
+test.describe('open-note list dates (D-04)', () => {
+  test.use({ timezoneId: 'Asia/Seoul' });
+
+  test('shows YYYY년 M월 D일 for another year (earlier or later), M월 D일 earlier this year and 오늘 HH:MM today (Asia/Seoul, clock fixed at 2026-06-15 10:00)', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-06-15T10:00:00+09:00'));
+    const at = (iso: string): number => new Date(iso).getTime();
+    // The 08:00 KST times are the previous day in UTC, so a date taken in UTC instead of local time shows the wrong day
+    const seeded: [string, string, number][] = [
+      ['old', 'Old', at('2023-11-14T08:00:00+09:00')],
+      ['spring', 'Spring', at('2026-03-02T08:00:00+09:00')],
+      ['today', 'Today', at('2026-06-15T09:05:00+09:00')],
+      ['future', 'Future', at('2027-01-05T08:00:00+09:00')],
+    ];
+    await page.evaluate((notes) => {
+      localStorage.clear();
+      for (const [id, title, updatedAt] of notes) {
+        const doc = { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: title }] }] };
+        localStorage.setItem(
+          `simplelatex:note:${id}`,
+          JSON.stringify({ version: 1, id, title, titleEdited: false, doc, updatedAt }),
+        );
+      }
+    }, seeded);
+    await reloadApp(page);
+    await page.keyboard.press('Control+o');
+    const item = (id: string) => page.locator(`.open-dialog .open-item[data-note-id="${id}"]`);
+    await expect(item('old')).toHaveText(/^Old\s*2023년 11월 14일$/);
+    await expect(item('future')).toHaveText(/^Future\s*2027년 1월 5일$/);
+    await expect(item('spring')).toHaveText(/^Spring\s*3월 2일$/);
+    await expect(item('today')).toHaveText(/^Today\s*오늘 09:05$/);
+  });
+});

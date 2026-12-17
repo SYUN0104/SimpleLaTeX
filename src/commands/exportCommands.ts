@@ -4,6 +4,7 @@ import { collectMathItems, docToLatex, type JSONNode } from '../editor/serialize
 import { warnInvalidMath } from '../editor/serialize/validate';
 import { showNotice } from '../editor/status';
 import { safeFileName, titleFromDoc } from '../state/notes';
+import { activeTitleEdited } from '../state/workspace';
 
 /** The document to export, and whether it is a copy that differs from the editor's document */
 interface ExportDoc {
@@ -29,11 +30,11 @@ function currentDoc(editor: Editor): ExportDoc {
 
 /**
  * Title for the exported file. The note's auto title follows the editor's document, which still holds the emptied math's last value; when
- * the export is that copy, the auto title is taken from the copy (F-09). The note title counts as an auto title when it equals the auto
- * title of the editor's document (a name set by hand that happens to be the same is treated the same way).
+ * the export is that copy, the auto title is taken from the copy (F-09). A title set by hand is always kept, even when it happens to equal
+ * the auto title of the document.
  */
-function exportTitle(editor: Editor, noteTitle: string, exported: ExportDoc): string {
-  if (!exported.copy || noteTitle !== titleFromDoc(editor.getJSON() as JSONNode)) return noteTitle;
+function exportTitle(noteTitle: string, exported: ExportDoc): string {
+  if (!exported.copy || activeTitleEdited()) return noteTitle;
   return titleFromDoc(exported.doc);
 }
 
@@ -65,7 +66,7 @@ export function exportMarkdown(editor: Editor, noteTitle: () => string): void {
   const exported = currentDoc(editor);
   const text = docToLatex(exported.doc) + '\n';
   warnInvalidMath(collectMathItems(exported.doc.content ?? []));
-  const fileName = `${safeFileName(exportTitle(editor, noteTitle(), exported))}.md`;
+  const fileName = `${safeFileName(exportTitle(noteTitle(), exported))}.md`;
   downloadFile(fileName, text, 'text/markdown;charset=utf-8');
 }
 

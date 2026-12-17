@@ -88,12 +88,11 @@ function docFromJSON(ed: Editor, json: JSONNode): { doc: PMNode; readable: boole
     doc = schema.nodeFromJSON({ type: 'doc', content: [{ type: 'paragraph' }] });
     readable = false;
   }
-  // If there is no text position at all (a document with only block math), adds an empty paragraph at the end
-  let hasText = false;
-  doc.forEach((n) => {
-    if (n.isTextblock) hasText = true;
-  });
-  return { doc: hasText ? doc : doc.copy(doc.content.addToEnd(schema.nodes.paragraph.create())), readable };
+  // There is always a paragraph after block math (docs/spec.md §3.2). A stored or imported document that ends with block math
+  // (including one with only block math) gets an empty paragraph at the end, so the caret, Ctrl+A then Ctrl+M, etc. have a text position
+  // after it (F-12). It is part of the loaded document, not a transaction, so undo cannot remove it
+  const endsWithText = doc.lastChild?.isTextblock ?? false;
+  return { doc: endsWithText ? doc : doc.copy(doc.content.addToEnd(schema.nodes.paragraph.create())), readable };
 }
 
 /**

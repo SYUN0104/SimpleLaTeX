@@ -113,6 +113,11 @@ export function ShortcutPanel() {
             const from = e.relatedTarget;
             returnTo.current = from instanceof HTMLElement && from.closest('#editor') ? from : null;
           }}
+          // Focus taken away with nowhere to go (a press on the tab bar blurs the box) returns to the editor or the math, so the next key
+          // is not lost on the page body. Focus lost to a window switch is left alone (on return it comes back to the search box)
+          onBlur={(e) => {
+            if (e.relatedTarget === null && document.hasFocus()) returnFocus();
+          }}
           onKeyDown={(e) => {
             // Esc: clears the query if there is one; if it is empty, returns to the editor
             if (e.key !== 'Escape' || e.nativeEvent.isComposing) return;

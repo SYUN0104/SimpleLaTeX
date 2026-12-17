@@ -119,6 +119,46 @@ describe('formatUpdated', () => {
   });
 });
 
+// D-04 (V-0108): a date outside the current year shows the year, so a 2023 note cannot be read as this year's.
+// Fixed local timestamps (new Date(y, m, d, ...)), so the results do not depend on the time zone of the machine.
+describe('formatUpdated: another year shows YYYY년 M월 D일 (D-04)', () => {
+  const now = new Date(2026, 11, 3, 15, 30).getTime(); // 2026-12-03 15:30 (local)
+
+  it('shows 2023년 11월 14일 for a note from an earlier year', () => {
+    expect(formatUpdated(new Date(2023, 10, 14, 10, 0).getTime(), now)).toBe('2023년 11월 14일');
+  });
+
+  it('shows the year for the same month and day of the previous year (not 오늘)', () => {
+    expect(formatUpdated(new Date(2025, 11, 3, 15, 0).getTime(), now)).toBe('2025년 12월 3일');
+  });
+
+  it('shows the year for a note from a later year (a stored time in the future)', () => {
+    expect(formatUpdated(new Date(2027, 0, 5, 9, 0).getTime(), now)).toBe('2027년 1월 5일');
+  });
+
+  it('does not pad month or day after the year', () => {
+    expect(formatUpdated(new Date(2024, 1, 3, 12, 0).getTime(), now)).toBe('2024년 2월 3일');
+  });
+
+  it('shows the year for the last day of the previous year seen on January 1', () => {
+    const newYear = new Date(2026, 0, 1, 0, 30).getTime();
+    expect(formatUpdated(new Date(2025, 11, 31, 23, 59).getTime(), newYear)).toBe('2025년 12월 31일');
+  });
+
+  it('keeps M월 D일 (no year) for the first day of the current year seen on its last day', () => {
+    const lastDay = new Date(2026, 11, 31, 23, 59).getTime();
+    expect(formatUpdated(new Date(2026, 0, 1, 0, 0).getTime(), lastDay)).toBe('1월 1일');
+  });
+
+  it('keeps M월 D일 for an earlier day of the current year', () => {
+    expect(formatUpdated(new Date(2026, 10, 14, 10, 0).getTime(), now)).toBe('11월 14일');
+  });
+
+  it('keeps 오늘 HH:MM for today', () => {
+    expect(formatUpdated(new Date(2026, 11, 3, 8, 4).getTime(), now)).toBe('오늘 08:04');
+  });
+});
+
 // ---------- nextZoom ----------
 
 describe('nextZoom', () => {

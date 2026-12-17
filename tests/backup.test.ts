@@ -141,6 +141,13 @@ describe('parseBackup skips broken notes', () => {
     expect(result!.skipped).toBe(5);
   });
 
+  // F-10 / D-05 guard: an empty untitled note is a well-formed note. Whatever the import does with it, it is not an
+  // unreadable entry, so it must not raise the skipped count that the import notice reports.
+  it('does not count a well-formed empty untitled note as skipped', () => {
+    const empty = { ...mkNote('empty', 1, '제목 없음'), doc: { type: 'doc', content: [{ type: 'paragraph' }] } };
+    expect(parseBackup(wrap([empty, mkNote('ok', 2)]))!.skipped).toBe(0);
+  });
+
   it('skips a note whose math node has no latex string', () => {
     const bad = { ...mkNote('bad', 1), doc: { type: 'doc', content: [{ type: 'mathInline', attrs: {} }] } };
     const result = parseBackup(wrap([bad]));
