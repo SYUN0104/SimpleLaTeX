@@ -283,6 +283,20 @@ test.describe('D-02 open menu dropdown', () => {
     await expect(dropdown(page)).toHaveCount(0);
   });
 
+  // Wave 2 review: keys that only switch the input mode (Korean 한/영, 한자, AltGr, NumLock) do not close the menu, like CapsLock
+  for (const key of ['HangulMode', 'HanjaMode', 'AltGraph', 'NumLock', 'CapsLock'] as const) {
+    test(`(mode key) ${key} keeps the open menu open`, async ({ page }) => {
+      await openMenu(page, '파일');
+      await page.evaluate((k) => {
+        const target = document.activeElement ?? document.body;
+        target.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+        target.dispatchEvent(new KeyboardEvent('keyup', { key: k, bubbles: true, cancelable: true }));
+      }, key);
+      await page.waitForTimeout(100);
+      await expect(dropdown(page)).toBeVisible();
+    });
+  }
+
   test('(guard) Esc with a menu open while a formula is edited closes only the menu', async ({ page }) => {
     await page.keyboard.press('Control+m');
     await expectMathMode(page);
@@ -335,6 +349,37 @@ test.describe('D-03 tab-bar click from the shortcut search box', () => {
   });
 });
 
+// Wave 2 review: a window switch away and back fires blur / focusout with document.hasFocus() false, then focus / focusin on
+// the same search box with relatedTarget null (simulated: windows cannot be switched in headless Chrome). The math that
+// handed over the focus must still get it back.
+test.describe('D-03 after a window switch', () => {
+  test('math: search box entered from math, window switch away and back, tab-bar click returns to the formula', async ({ page }) => {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x');
+    await page.keyboard.press('Control+/');
+    await expect(panel(page)).toBeVisible();
+    await searchBox(page).click();
+    await expect(searchBox(page)).toBeFocused();
+    await page.evaluate(() => {
+      const input = document.querySelector('.keys input')!;
+      const orig = document.hasFocus;
+      document.hasFocus = () => false;
+      input.dispatchEvent(new FocusEvent('blur', { relatedTarget: null }));
+      input.dispatchEvent(new FocusEvent('focusout', { relatedTarget: null, bubbles: true }));
+      document.hasFocus = orig;
+      input.dispatchEvent(new FocusEvent('focus', { relatedTarget: null }));
+      input.dispatchEvent(new FocusEvent('focusin', { relatedTarget: null, bubbles: true }));
+    });
+    await expect(searchBox(page)).toBeFocused();
+    await clickEmptyTabBar(page);
+    await expect.poll(() => activeTag(page)).toBe('MATH-FIELD');
+    await expect(modeCell(page)).toContainText('수식 모드');
+    await pressKeys(page, 'y');
+    await expect.poll(async () => strip(await mathValue(page))).toBe('xy');
+  });
+});
+
 // ---------- Wave 1 review: keys act at once after the app hands the focus back to the editor (as F-07 for math) ----------
 
 test.describe('Home right after the focus returns to the editor', () => {
@@ -378,6 +423,25 @@ test.describe('D-09 Ctrl+S during a rename', () => {
     expect(await downloadWithCtrlS(page)).toBe('New.md');
     await expect(renameInput(page)).toHaveCount(0);
     expect(await activeTitle(page)).toBe('New');
+  });
+
+  // Wave 2 review: spec §3.4 says the menu command does the same
+  test('파일 → 파일로 내보내기 with the rename box open commits the typed name first: New.md, box closed, focus in the editor', async ({ page }) => {
+    await page.keyboard.type('one');
+    await expect.poll(() => activeTitle(page)).toBe('one');
+    await page.keyboard.press('F2');
+    await expect(renameInput(page)).toBeFocused();
+    await page.keyboard.press('Control+a');
+    await page.keyboard.type('New');
+    await openMenu(page, '파일');
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('.dd-item[data-command="note.export"]').click(),
+    ]);
+    expect(download.suggestedFilename()).toBe('New.md');
+    await expect(renameInput(page)).toHaveCount(0);
+    expect(await activeTitle(page)).toBe('New');
+    await expectEditorFocused(page);
   });
 
   test('after Ctrl+S commits the rename, the focus is back in the editor (as after Enter) and the name stays pinned', async ({ page }) => {

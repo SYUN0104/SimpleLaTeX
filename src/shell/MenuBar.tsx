@@ -43,8 +43,9 @@ export function MenuBar() {
       if (!barRef.current?.contains(e.target as Node)) setOpen(null);
     };
     const onKey = (e: KeyboardEvent): void => {
-      // The modifier keys themselves leave it open (so the Ctrl of Ctrl+O does not close it before the O)
-      if (/^(Shift|Control|Alt|Meta|CapsLock)$/.test(e.key)) return;
+      // The modifier keys themselves leave it open (so the Ctrl of Ctrl+O does not close it before the O), and so do the keys
+      // that only switch the input mode (한/영, 한자, AltGr, NumLock, like CapsLock): they type nothing and run no command
+      if (/^(Shift|Control|Alt|Meta|CapsLock|HangulMode|HanjaMode|AltGraph|NumLock)$/.test(e.key)) return;
       // Esc only closes the menu; if math is being edited, it does not exit the math
       if (e.key === 'Escape') e.stopPropagation();
       // Any other key closes it and still does its own work: a typed character goes into the editor (math included), and a shortcut

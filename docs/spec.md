@@ -70,7 +70,7 @@ Menu items:
 
 - Details (fix loop, 2026-12-17):
   - `보기 → 상태 표시줄` shows a check mark while the status bar is visible: the same check as the theme items in settings, in the shortcut column (D-13).
-  - An open menu closes on any key other than a modifier alone, and the key still does its own work (a character is typed into the editor or the math, `Ctrl+O` opens the open-note dialog). `Esc` closes only the menu, even while math is being edited (D-02).
+  - An open menu closes on any key other than a modifier alone, and the key still does its own work (a character is typed into the editor or the math, `Ctrl+O` opens the open-note dialog). `Esc` closes only the menu, even while math is being edited. Keys that only switch the input mode (`한/영`, `한자`, `AltGr`, `NumLock`, like `CapsLock`) leave the menu open, as a modifier alone does (D-02).
 
 ### 2.3 Editor area
 - A blank page with only margins. Text and math mix in one document.
@@ -82,7 +82,7 @@ Menu items:
 - A search box at the top, and below it a list by category: `모드` (Modes) / `파일·편집` (File / Edit) / `보기` / `수식 입력` (Math input) (§5 A–G).
 - The list is generated automatically from the actual keyboard shortcut and inline shortcut definitions, so what it shows never drifts from what the keys do.
 - The open/closed state is remembered.
-- Details (Phase 5, user-confirmed 2026-12-04): `수식 입력` is divided into the §5 subgroups (`구조` (Structure), `함수` (Functions), `그리스 문자` (Greek letters), `미적분·벡터해석` (Calculus and vector analysis), `물리 표기` (Physics notation), `관계·연산 기호` (Relations and operators), `단위` (Units)). The title and the search box stay at the top when the list scrolls. Opening and closing the panel leaves the focus in the editor or the math field unchanged. Each Greek-letter row shows the glyph its command renders in MathLive (`epsilon` ϵ, `varepsilon` ε, `phi` ϕ, `varphi` φ; fix loop F-13). If the search box loses the focus with nowhere for it to go (a click on empty tab-bar space, for example), the focus returns to the editor at the previous caret, or to the math being edited if the search box was entered from math (fix loop D-03).
+- Details (Phase 5, user-confirmed 2026-12-04): `수식 입력` is divided into the §5 subgroups (`구조` (Structure), `함수` (Functions), `그리스 문자` (Greek letters), `미적분·벡터해석` (Calculus and vector analysis), `물리 표기` (Physics notation), `관계·연산 기호` (Relations and operators), `단위` (Units)). The title and the search box stay at the top when the list scrolls. Opening and closing the panel leaves the focus in the editor or the math field unchanged. Each Greek-letter row shows the glyph its command renders in MathLive (`epsilon` ϵ, `varepsilon` ε, `phi` ϕ, `varphi` φ; fix loop F-13). If the search box loses the focus with nowhere for it to go (a click on empty tab-bar space, for example), the focus returns to the editor at the previous caret, or to the math being edited if the search box was entered from math (fix loop D-03). Switching to another window and back while the search box has the focus keeps that math, so a later `Esc` or a click on empty tab-bar space still returns to it.
 
 ### 2.5 Status bar
 Five cells separated by vertical dividers.

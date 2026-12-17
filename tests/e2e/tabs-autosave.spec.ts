@@ -1510,6 +1510,22 @@ test.describe('a stored note ending with block math gets a paragraph after it (F
     await seedOpenNote(page, { type: 'doc', content: [{ type: 'mathBlock', attrs: { latex: 'x' } }] });
     await expect.poll(() => docSummary(page)).toEqual(['$$x$$', '']);
   });
+
+  // Wave 2 review: the stored note gets the paragraph at its next save (spec §3.2)
+  test('the stored note gets the paragraph at its next save: typing z stores [p, block math, z]', async ({ page }) => {
+    await seedOpenNote(page, BLOCK_AT_END);
+    await expect.poll(() => docSummary(page)).toEqual(['p', '$$E=mc^2$$', '']);
+    await expect.poll(() => inEditor(page)).toBe(true);
+    await page.keyboard.press('Control+End');
+    await page.keyboard.type('z');
+    await waitSaved(page);
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('simplelatex:note:aaa') ?? 'null'));
+    expect(stored.doc.content).toEqual([
+      { type: 'paragraph', content: [{ type: 'text', text: 'p' }] },
+      { type: 'mathBlock', attrs: { latex: 'E=mc^2' } },
+      { type: 'paragraph', content: [{ type: 'text', text: 'z' }] },
+    ]);
+  });
 });
 
 test.describe('open-note list dates (D-04)', () => {

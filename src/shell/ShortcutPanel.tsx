@@ -67,6 +67,8 @@ export function ShortcutPanel() {
   const inputRef = useRef<HTMLInputElement>(null);
   /** The math being edited that handed the focus to the search box. Focus returns to that math (to the editor's text if there is none or it was deleted) */
   const returnTo = useRef<HTMLElement | null>(null);
+  /** The search box lost the focus to a window switch. Back in the window, Chrome focuses the same box again with no relatedTarget */
+  const leftWindow = useRef(false);
 
   const returnFocus = (): void => {
     const back = returnTo.current;
@@ -111,12 +113,23 @@ export function ShortcutPanel() {
           onChange={(e) => setQuery(e.target.value)}
           onFocus={(e) => {
             const from = e.relatedTarget;
+            const windowBack = leftWindow.current && from === null;
+            leftWindow.current = false;
+            // Back from a window switch: keep the math that handed over the focus (Esc and the blur below still return to it)
+            if (windowBack) return;
             returnTo.current = from instanceof HTMLElement && from.closest('#editor') ? from : null;
           }}
           // Focus taken away with nowhere to go (a press on the tab bar blurs the box) returns to the editor or the math, so the next key
           // is not lost on the page body. Focus lost to a window switch is left alone (on return it comes back to the search box)
           onBlur={(e) => {
-            if (e.relatedTarget === null && document.hasFocus()) returnFocus();
+            const to = e.relatedTarget;
+            if (to === null && !document.hasFocus()) {
+              leftWindow.current = true;
+              return;
+            }
+            leftWindow.current = false;
+            if (to === null) returnFocus();
+            else returnTo.current = null; // The focus went to a real element: nothing to return to any more
           }}
           onKeyDown={(e) => {
             // Esc: clears the query if there is one; if it is empty, returns to the editor
