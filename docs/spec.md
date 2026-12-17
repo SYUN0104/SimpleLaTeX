@@ -501,6 +501,26 @@ Other items to fix in Phase 1:
 - The inline math height (33px at 15px) is larger than the line height (30px), so only lines with math get wider spacing.
 - `(` is inserted as `\left(…\right)` (smartFence). This is standard LaTeX, so it can stay.
 
+### 6.5 Notes as files, phase L0: cloud part (2026-12-17)
+
+Plan: `local-files-plan.md` §4 L0 (development material, not in this repository). The user's results from the test page in real Chrome are added here in stage 2.
+
+File System Access, checked against the WHATWG `fs` and WICG `file-system-access` sources, MDN, and Chromium behaviour (OPFS in Playwright where it can be run; Chromium source where it cannot):
+- `requestPermission()` needs a user gesture when the state is `prompt`; without one it rejects with `SecurityError`. `queryPermission()` never prompts.
+- `createWritable()` writes to a swap file next to the target (`<name>.crswap`, visible in a listing while the stream is open) and replaces the file only on `close()`; `abort()` keeps the old content.
+- `removeEntry()` deletes permanently (no recycle bin). `getDirectoryHandle(name)` without `create` rejects with `NotFoundError` (missing) or `TypeMismatchError` (a file of that name); with `create: true` it returns an existing folder.
+- `FileSystemHandle.move()` / `remove()` exist in Chromium only (not in the WHATWG text or MDN). In OPFS, `move()` onto an existing name silently replaces that file, so the app must check the target name first (a name collision never overwrites a file).
+- Names are not Unicode-normalized (an NFD name stays NFD). A `File` taken before the file was rewritten throws `NotReadableError` when read.
+- Chrome refuses to let a site pick the home, Documents, Desktop or Downloads folder itself (subfolders are allowed).
+- Chromium keeps a granted permission across a restart without a click only for an installed app whose scope contains the origin's root URL. A GitHub Pages project site (scope `/SimpleLaTeX/`) does not qualify, so after a restart a click is expected (the reconnect bar of L2). The test page uses scope `/spike/` to match that shape.
+- Uninstalling an installed app with Chrome's "also delete app data" clears all site data of its origin. The notes live in `localStorage` of `http://localhost:5173`, so the test page runs on another origin, from its own Vite config (`npx vite --config spike/vite.config.js`, `http://localhost:5174/spike/`; Vite refuses a second dev server with the same config for the same project), and refuses to run on an origin that holds notes (a `simplelatex:note:` key, also when the page cannot read `localStorage`; a note written while it is open blocks it at once) or on port 5173 outside automated tests. A blocked page offers no install (its manifest link is added only when it is not blocked) and registers no service worker.
+
+MathLive re-read of normalized LaTeX (`tests/e2e/latex-reread.spec.ts`):
+- MathLive keeps each parsed command's source text and returns it as `value` until that atom is edited, so stored text read back into a field comes out unchanged. After an edit the atom is re-serialized: braces around a single character can go (`mv^{2}` → `mv^2`) and `\middle|` becomes `\middle{|}` (fixed by normalization, §5 I).
+- The test stores `normalizeLatex(field.value)` as the app does, reads it into a fresh field and compares the expanded forms (`getValue('latex-expanded')`, which ignores the source text). Every inline shortcut of the catalog, as typed and with the first box filled, reads back the same with no syntax errors, except three empty boxes as typed: `\sqrt[]{}` reads back as `\sqrt{}`, an empty `\bm{}` and `\mathrm{}` as nothing. They render the same; their filled forms survive. 27 whole-solution strings are stable after one re-read and parse in KaTeX.
+
+Test page `spike/` (temporary, deleted in L2): choose a folder, write, rename, delete, read `lastModified`, an edit from outside, and the stored folder after a full restart, first without and then with a click, in a tab and as an installed app. It works only inside a `SimpleLaTeX-시험-<time>` subfolder it creates, logs to `localStorage` (`simplelatex-spike:log`) and keeps the folder handle in IndexedDB (`simplelatex-spike`). `?opfs` runs it on the origin private file system for the e2e test.
+
 ---
 
 ## 7. Tech stack
@@ -578,8 +598,9 @@ src/
 tests/
   toLatex.test.ts, normalize.test.ts, aligned.test.ts, validate.test.ts, keys.test.ts, shortcuts.test.ts, notes.test.ts, shortcutCatalog.test.ts, backup.test.ts
   e2e/math-mode.spec.ts, copy.spec.ts, multiline.spec.ts, tabs-autosave.spec.ts, zoom.spec.ts, panel-settings.spec.ts,
-      accents.spec.ts, shortcut-input.spec.ts
-      subscript-exit.spec.ts, arrow-lines.spec.ts
+      accents.spec.ts, shortcut-input.spec.ts, shell-focus.spec.ts,
+      subscript-exit.spec.ts, arrow-lines.spec.ts, latex-reread.spec.ts, spike.spec.ts
+spike/                      temporary File System Access test page for phase L0 (§6.5), served at /spike/ (own config: vite.config.js, port 5174); deleted in L2
 ```
 
 Design principles:

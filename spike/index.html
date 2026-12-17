@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SimpleLaTeX 파일 접근 시험</title>
+    <link rel="icon" href="./icon-192.png" />
+    <style>
+      :root { color-scheme: light dark; }
+      body { font: 13px/1.6 'Malgun Gothic', 'Segoe UI', sans-serif; margin: 16px auto; max-width: 880px; padding: 0 16px; }
+      h1 { font-size: 18px; margin: 0 0 8px; }
+      ol { padding-left: 20px; }
+      .row { margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+      button, input { font: inherit; padding: 3px 10px; }
+      #memo { flex: 1; min-width: 200px; }
+      #where { font-weight: bold; }
+      #blocked { padding: 8px; border: 2px solid #d33; color: #d33; font-weight: bold; }
+      pre { padding: 8px; white-space: pre-wrap; word-break: break-all; border: 1px solid #8884; min-height: 240px; background: #8881; }
+    </style>
+  </head>
+  <body>
+    <h1>SimpleLaTeX 파일 접근 시험</h1>
+    <p id="blocked" hidden>이 주소에서는 시험하지 않습니다. 노트가 저장된 주소라서, 시험 앱을 지울 때 노트까지 지워질 수 있기 때문입니다. SimpleLaTeX 폴더에서 npx vite --config spike/vite.config.js 를 실행하고 http://localhost:5174/spike/ 를 여세요.</p>
+    <p>
+      노트를 파일로 저장하기 전에 이 컴퓨터의 Chrome에서 File System Access API가 어떻게 동작하는지 확인하는 임시 페이지로, 노트가 저장된 주소(http://localhost:5173)와 다른 주소인 <code>http://localhost:5174/spike/</code>에서 실행합니다. SimpleLaTeX 폴더의 터미널에서 <code>npx vite --config spike/vite.config.js</code>로 시작합니다(<code>npm run dev</code>가 실행 중이어도 함께 실행할 수 있습니다).
+      고른 폴더 안에 <code>SimpleLaTeX-시험-…</code> 하위 폴더를 새로 만들고, 그 안에서만 파일을 만들고 바꾸고 지웁니다. 고른 폴더의 기존 파일은 건드리지 않습니다.
+    </p>
+    <p>지금 실행 위치: <span id="where"></span></p>
+    <ol>
+      <li>문서 폴더 안에 빈 폴더를 하나 새로 만든 뒤 <b>폴더 선택</b>으로 그 폴더를 고릅니다. 문서·바탕 화면·다운로드 폴더 자체는 Chrome이 막습니다. 고른 폴더 안에 시험 폴더가 생깁니다.</li>
+      <li><b>모두 실행</b>을 누릅니다.</li>
+      <li>시험 폴더의 <code>외부 편집.md</code>를 메모장으로 열어 아무 글자나 고치고 저장한 뒤 <b>외부 변경 확인</b>을 누릅니다.</li>
+      <li>주소창에 <code>chrome://restart</code>를 입력해 Chrome을 완전히 다시 시작합니다(설치된 앱 창에서는 일반 Chrome 창의 주소창을 씁니다). 탭이나 설치된 앱 창은 보통 저절로 다시 열립니다. 다시 열리지 않았으면 탭은 주소 http://localhost:5174/spike/ (끝의 / 포함)로, 설치된 앱은 시작 메뉴나 바탕 화면의 아이콘으로 엽니다. 페이지가 클릭 없이 폴더를 다시 열어 본 결과가 기록됩니다. 그다음 <b>다시 연결 (클릭)</b>을 누릅니다. Chrome이 권한을 물으면 보통 "방문할 때마다 허용", "이번에만 허용", "허용 안함" 버튼이 보입니다. "이번에만 허용"을 고르고, 보인 버튼과 고른 버튼을 <b>메모 기록</b>으로 남깁니다.</li>
+      <li>4단계에서 실수로 "방문할 때마다 허용"을 골랐다면 <b>메모 기록</b>으로 남기고, <code>chrome://settings/content/filesystem</code> 에서 localhost:5174 항목을 지웁니다. 사이트 데이터는 지우지 않습니다. 그다음 주소창의 설치 아이콘(또는 메뉴 → 앱 설치)으로 이 페이지를 설치하고, 설치된 창을 닫은 뒤 시작 메뉴나 바탕 화면의 아이콘으로 열어 1–4를 다시 합니다.</li>
+      <li><b>결과 복사</b>를 눌러 결과 전체를 대화창에 붙여 넣습니다. <b>시험 폴더 지우기</b>는 마지막에 만든 시험 폴더만 지웁니다. 앞에서 만든 시험 폴더는 탐색기에서 지웁니다. 설치한 시험 앱은 지워도 됩니다(이 주소에는 노트가 없습니다).</li>
+    </ol>
+    <div class="row">
+      <button id="pick">폴더 선택</button>
+      <button id="run">모두 실행</button>
+      <button id="external">외부 변경 확인</button>
+      <button id="reconnect">다시 연결 (클릭)</button>
+    </div>
+    <div class="row">
+      <button id="copy">결과 복사</button>
+      <button id="clean">시험 폴더 지우기</button>
+      <button id="clear">기록 지우기</button>
+      <input id="memo" type="text" autocomplete="off" aria-label="메모" />
+      <button id="addMemo">메모 기록</button>
+    </div>
+    <pre id="log"></pre>
+    <script type="module" src="./spike.js"></script>
+  </body>
+</html>
