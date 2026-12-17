@@ -242,9 +242,47 @@ export function isBlankCell(cell: string): boolean {
   return t.trim() === '';
 }
 
+/** Content of one line: its two cells joined, a cell holding only a placeholder box counting as empty */
+function lineContent([left, right]: [string, string]): string {
+  return joinCells(isBlankCell(left) ? '' : left, isBlankCell(right) ? '' : right);
+}
+
 /** Realigns one line (a cell holding only a placeholder box becomes an empty cell) */
-export function realignRow([left, right]: [string, string]): [string, string] {
-  return alignRow(joinCells(isBlankCell(left) ? '' : left, isBlankCell(right) ? '' : right));
+export function realignRow(row: [string, string]): [string, string] {
+  return alignRow(lineContent(row));
+}
+
+/** Where the caret goes after mergeRowUp: the line, the cell, and that cell's content before the caret */
+export interface RowJoint {
+  row: number;
+  col: 0 | 1;
+  before: string;
+}
+
+/**
+ * Backspace at the start of a line's content (docs/spec.md §3.3): appends line `row` to the line above it and removes it. The merged line
+ * is realigned at its first top-level relation operator; the other lines are left as they are. The joint (where the line above ended) is
+ * where the caret goes: a prefix of the left cell if it falls before the split, of the right cell otherwise (a joint right at the split
+ * stays at the end of a non-empty left cell). null for the first line or a line that does not exist.
+ */
+export function mergeRowUp(
+  rows: ReadonlyArray<[string, string]>,
+  row: number,
+): { rows: Array<[string, string]>; joint: RowJoint } | null {
+  if (!Number.isInteger(row) || row < 1 || row >= rows.length) return null;
+  const above = lineContent(rows[row - 1]);
+  const merged = joinCells(above, lineContent(rows[row]));
+  const [left, right] = alignRow(merged);
+  // In merged, the line above is the first `above.length` characters (joinCells may add a space after it, never before)
+  const end = above.length;
+  const at = firstRelation(merged);
+  let joint: RowJoint;
+  if (at >= 0 && end <= at && left !== '') joint = { row: row - 1, col: 0, before: trimCell(merged.slice(0, end)) };
+  else if (at >= 0 && end > at) joint = { row: row - 1, col: 1, before: trimCell(merged.slice(at, end)) };
+  else joint = { row: row - 1, col: 1, before: at >= 0 ? '' : trimCell(merged.slice(0, end)) };
+  const next = rows.map((r): [string, string] => [r[0], r[1]]);
+  next.splice(row - 1, 2, [left, right]);
+  return { rows: next, joint };
 }
 
 /** Cleanup per docs/spec.md §3.3: realign every line, delete empty lines. Unchanged if not aligned. One line left: single-line form; none: '' */

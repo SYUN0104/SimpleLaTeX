@@ -38,11 +38,16 @@ function exportTitle(noteTitle: string, exported: ExportDoc): string {
   return titleFromDoc(exported.doc);
 }
 
-/** Ctrl+Shift+C: copies the whole document to the clipboard as LaTeX */
+/**
+ * Ctrl+Shift+C and the copy icon: copies the whole document to the clipboard as LaTeX.
+ * When the LaTeX text of the whole note is empty (C-06), the clipboard is left alone and no notice is shown. The check is on the exported
+ * text, after the focused math is committed and a command being typed is completed, so it sees what is on screen.
+ */
 export function copyAllAsLatex(editor: Editor): Promise<void> {
   // Synchronous. writeText is called right away without await so the user activation is still alive
   const { doc } = currentDoc(editor);
   const text = docToLatex(doc);
+  if (text === '') return Promise.resolve();
   const invalid = warnInvalidMath(collectMathItems(doc.content ?? []));
   let write: Promise<void>;
   try {

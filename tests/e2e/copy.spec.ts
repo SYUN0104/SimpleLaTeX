@@ -76,21 +76,23 @@ async function makeInline(page: Page, keys: string): Promise<void> {
 
 const CRLF = String.fromCharCode(13, 10);
 
-type ClipWindow = { __written: string[]; __failWrite?: boolean };
+type ClipWindow = { __written: string[]; __calls: number; __failWrite?: boolean };
 
 /**
  * Swaps in a stub for navigator.clipboard.writeText (used by Ctrl+Shift+C): records each string in window.__written and resolves.
  * Leaves the system clipboard alone (the user's real clipboard is not overwritten, and concurrent runs do not interfere).
- * Rejects when window.__failWrite is true.
+ * Rejects when window.__failWrite is true. window.__calls counts every call, failed ones included.
  */
 async function installClipboardMock(page: Page): Promise<void> {
   await page.addInitScript(() => {
     const w = window as unknown as ClipWindow;
     w.__written = [];
+    w.__calls = 0;
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
       value: {
         writeText: (text: string): Promise<void> => {
+          w.__calls += 1;
           if (w.__failWrite) return Promise.reject(new Error('NotAllowedError'));
           w.__written.push(text);
           return Promise.resolve();
@@ -107,6 +109,10 @@ const readClipboard = async (page: Page): Promise<string> =>
 
 const writeCount = (page: Page): Promise<number> =>
   page.evaluate(() => (window as unknown as ClipWindow).__written.length);
+
+/** How many times writeText was called (successful or not) */
+const writeCalls = (page: Page): Promise<number> =>
+  page.evaluate(() => (window as unknown as ClipWindow).__calls);
 
 // Chrome handles Ctrl+C/X/V on the browser side, so automated key presses fire no copy/cut/paste events.
 // Hence a synthetic ClipboardEvent. The system clipboard is left alone; the DataTransfer goes to window.__lastClipboard.
@@ -174,6 +180,18 @@ async function expectClipboard(page: Page, expected: string): Promise<void> {
 async function clipboardStripped(page: Page): Promise<string> {
   await expect.poll(() => readClipboard(page)).not.toBe('');
   return strip(await readClipboard(page));
+}
+
+/**
+ * C-06: the copy-all that was just triggered did nothing visible. Waits long enough for the notice of a copy (shown right after
+ * writeText resolves, kept 2 s) to have appeared, then checks once: writeText was not called again (`callsBefore` calls so far),
+ * and the mode cell holds only its normal text (`modeText`, no ` · notice`).
+ */
+async function expectNoCopyAll(page: Page, modeText: '문장 모드' | '수식 모드', callsBefore = 0): Promise<void> {
+  await page.waitForTimeout(500);
+  expect(await writeCalls(page)).toBe(callsBefore);
+  expect(await page.locator('[data-status="mode"] .notice').count()).toBe(0);
+  expect((await modeCell(page).innerText()).trim()).toBe(modeText);
 }
 
 /** The latex, with its `$…$` / `$$…$$` wrapper removed, parses in KaTeX without errors */
@@ -319,10 +337,11 @@ test.describe('whole note copy', () => {
     expect((await readClipboard(page)).endsWith('\n')).toBe(false);
   });
 
-  test('Ctrl+Shift+C on an empty note writes an empty string', async ({ page }) => {
+  // C-06 (convenience-plan §6) replaced the old expectation "writes an empty string": an empty note leaves the clipboard alone.
+  // More cases in the C-06 describe at the end of this file.
+  test('C-06 Ctrl+Shift+C on a fresh empty note does not call writeText and shows no notice', async ({ page }) => {
     await page.keyboard.press('Control+Shift+c');
-    await expect.poll(() => writeCount(page)).toBeGreaterThan(0);
-    expect(await readClipboard(page)).toBe('');
+    await expectNoCopyAll(page, '문장 모드');
   });
 
   test('Ctrl+Shift+C shows a failure notice when writeText rejects', async ({ page }) => {
@@ -823,5 +842,333 @@ test.describe('F-09: Ctrl+S file name follows the exported content', () => {
     const { name, content } = await downloadWithCtrlS(page);
     expect(content).toBe('ab\n');
     expect(name).toBe('abx.md');
+  });
+});
+
+// ---------- Wave 3, track H: C-05 dragging a selection, C-06 copy-all in an empty note (convenience-plan §6) ----------
+
+type DragData = { types: string[]; plain: string };
+
+type DragView = {
+  state: { selection: { from: number; to: number }; doc: { content: { size: number } } };
+  dom: HTMLElement;
+  coordsAtPos(pos: number): { left: number; right: number; top: number; bottom: number };
+  domAtPos(pos: number): { node: Node; offset: number };
+};
+
+type DragWindow = { __simplelatex: { editor: { view: DragView } }; __drops: DragData[] };
+
+/**
+ * A synthetic dragstart on the selected content, as a mouse drag of the selection would fire it: dispatched on the top-level block
+ * that holds the start of the selection (an event inside a math node view is not ProseMirror's: its stopEvent returns true), at a
+ * point on that position. Returns what the DataTransfer holds after every listener has run (a script-made DataTransfer stays
+ * readable), then ends the drag.
+ */
+async function syntheticDragStart(page: Page): Promise<DragData> {
+  const r = await page.evaluate(() => {
+    const view = (window as unknown as DragWindow).__simplelatex.editor.view;
+    const pos = Math.max(view.state.selection.from, 1);
+    const at = view.domAtPos(pos);
+    let el: Element | null = at.node.nodeType === 1 ? (at.node as Element) : at.node.parentElement;
+    while (el && el.parentElement !== view.dom) el = el.parentElement;
+    const target = el ?? view.dom;
+    const c = view.coordsAtPos(pos);
+    const dt = new DataTransfer();
+    const init = { dataTransfer: dt, bubbles: true, cancelable: true, clientX: c.left + 1, clientY: (c.top + c.bottom) / 2 };
+    target.dispatchEvent(new DragEvent('dragstart', init));
+    const result = { types: [...dt.types], plain: dt.getData('text/plain') };
+    target.dispatchEvent(new DragEvent('dragend', init));
+    return result;
+  });
+  return { types: r.types, plain: r.plain.replaceAll(CRLF, '\n') };
+}
+
+type Point = { x: number; y: number };
+
+/** Screen point `dx` px to the right of the caret at document position pos, vertically centred on its line */
+const pointAtPos = (page: Page, pos: number, dx: number): Promise<Point> =>
+  page.evaluate(
+    ([p, d]) => {
+      const c = (window as unknown as DragWindow).__simplelatex.editor.view.coordsAtPos(p!);
+      return { x: c.left + d!, y: (c.top + c.bottom) / 2 };
+    },
+    [pos, dx],
+  );
+
+/** Real mouse drag (Playwright drives Chrome's own drag and drop). With `copy`, Ctrl is held over the drop target (a copy, not a move) */
+async function mouseDrag(page: Page, from: Point, to: Point, copy = false): Promise<void> {
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move(from.x + 10, from.y + 5, { steps: 3 });
+  if (copy) await page.keyboard.down('Control');
+  await page.mouse.move(to.x, to.y, { steps: 5 });
+  await page.mouse.up();
+  if (copy) await page.keyboard.up('Control');
+}
+
+/** Records the drag data of every drop (window, bubble phase: after the app's own handlers). This is what the drag carried. */
+async function recordDrops(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const w = window as unknown as DragWindow;
+    w.__drops = [];
+    window.addEventListener('drop', (e) => {
+      const dt = (e as DragEvent).dataTransfer;
+      if (dt) w.__drops.push({ types: [...dt.types], plain: dt.getData('text/plain') });
+    });
+  });
+}
+
+const drops = async (page: Page): Promise<DragData[]> =>
+  (await page.evaluate(() => (window as unknown as DragWindow).__drops)).map((d) => ({
+    types: d.types,
+    plain: d.plain.replaceAll(CRLF, '\n'),
+  }));
+
+// C-05: after ProseMirror's dragstart, text/html is removed from the dataTransfer and text/plain is the Ctrl+C text. Apps such as
+// Obsidian read the HTML first, and the math (an empty span) disappears. Before the fix, ProseMirror writes text/html
+// (`<p data-pm-slice=…>hello <span data-latex="x+y" class="math-inline"></span></p>`); its text/plain already comes from the app's
+// clipboardTextSerializer, so the text/plain checks below are guards.
+test.describe('C-05: a dragged selection carries plain text only, the same as Ctrl+C (synthetic dragstart)', () => {
+  async function helloDoc(page: Page): Promise<void> {
+    await page.keyboard.type('hello ');
+    await makeInline(page, 'x+y');
+    await page.keyboard.type(' end');
+    await expect.poll(() => docSummary(page)).toEqual(['hello $x+y$ end']);
+  }
+
+  const cases: Array<{ name: string; build(page: Page): Promise<void>; select(page: Page): Promise<void>; expected: string }> = [
+    {
+      name: 'text and the inline math after it',
+      build: helloDoc,
+      select: (page) => selectRange(page, 1, 8),
+      expected: 'hello $x+y$',
+    },
+    {
+      name: 'a selection that starts mid-text',
+      build: helloDoc,
+      select: (page) => selectRange(page, 3, 8),
+      expected: 'llo $x+y$',
+    },
+    {
+      name: 'only one inline math',
+      build: async (page) => {
+        await makeInline(page, 'x+y');
+        await expect.poll(() => docSummary(page)).toEqual(['$x+y$']);
+      },
+      select: (page) => selectRange(page, 1, 2),
+      expected: '$x+y$',
+    },
+    {
+      name: 'the whole note with block math (Ctrl+A)',
+      build: async (page) => {
+        await page.keyboard.type('a ');
+        await makeInline(page, 'x+y');
+        await page.keyboard.press('Enter');
+        await page.keyboard.press('Control+Shift+m');
+        await expectMathMode(page);
+        await pressKeys(page, 'x');
+        await page.keyboard.press('Escape');
+        await expectTextMode(page);
+        await expect.poll(() => docSummary(page)).toEqual(['a $x+y$', '$$x$$', '']);
+      },
+      select: (page) => page.keyboard.press('Control+a'),
+      expected: 'a $x+y$\n\n$$x$$',
+    },
+    {
+      name: 'text with a dollar sign (Ctrl+A)',
+      build: async (page) => {
+        await page.keyboard.type('cost $5 ');
+        await makeInline(page, 'x');
+        await expect.poll(() => docSummary(page)).toEqual(['cost $5 $x$']);
+      },
+      select: (page) => page.keyboard.press('Control+a'),
+      expected: 'cost \\$5 $x$',
+    },
+  ];
+
+  for (const c of cases) {
+    const shown = c.expected.replaceAll('\n', '\\n');
+    test(`C-05 dragstart on ${c.name}: no text/html, text/plain is the Ctrl+C text ${shown}`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await c.build(page);
+      await c.select(page);
+      await copy(page);
+      await expectCopied(c.expected);
+      const drag = await syntheticDragStart(page);
+      expect(drag.types).not.toContain('text/html');
+      expect(drag.types).toContain('text/plain');
+      expect(drag.plain).toBe(copied);
+      expect(errors).toEqual([]);
+    });
+  }
+});
+
+// The same with a real mouse drag (Playwright drives Chrome's drag and drop; deterministic in repeated runs): the drag starts on the
+// selected text, as a user's drag does.
+test.describe('C-05: a real mouse drag of a selection', () => {
+  // Document: "one " + inline math x+y, then "two". The selection is "one " + the math (positions 1..6).
+  async function setup(page: Page): Promise<void> {
+    await page.keyboard.type('one ');
+    await makeInline(page, 'x+y');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('two');
+    await expect.poll(() => docSummary(page)).toEqual(['one $x+y$', 'two']);
+    await selectRange(page, 1, 6);
+    await recordDrops(page);
+  }
+
+  /** Drags the selection from inside "one" to just after "two" (the end of the last paragraph) */
+  async function dragToEndOfTwo(page: Page): Promise<void> {
+    const from = await pointAtPos(page, 2, 2);
+    const end = await page.evaluate(() => (window as unknown as DragWindow).__simplelatex.editor.view.state.doc.content.size - 1);
+    await mouseDrag(page, from, await pointAtPos(page, end, 20));
+  }
+
+  test('C-05 a real mouse drag carries plain text only: the drop sees one $x+y$ and no text/html', async ({ page }) => {
+    await setup(page);
+    await dragToEndOfTwo(page);
+    await expect.poll(async () => (await drops(page)).length).toBe(1);
+    const [drop] = await drops(page);
+    expect(drop!.types).not.toContain('text/html');
+    expect(drop!.plain).toBe('one $x+y$');
+  });
+
+  // Inside the editor ProseMirror drops its own slice (view.dragging), not the dataTransfer, so the math stays a math node.
+  test('guard: a real mouse drag inside the editor still moves the text with its math: ["", "twoone $x+y$"]', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await setup(page);
+    await dragToEndOfTwo(page);
+    await expect.poll(() => docSummary(page)).toEqual(['', 'twoone $x+y$']);
+    const doc = await getDoc(page);
+    expect(doc.content?.[1]?.content?.map((n) => n.type)).toEqual(['text', 'mathInline']);
+    expect(mathNodes(doc).map((n) => strip(n.attrs?.latex ?? ''))).toEqual(['x+y']);
+    expect(errors).toEqual([]);
+  });
+
+  // Stand-in for another app that reads HTML first (as Obsidian does): an editable element outside the editor, added by the test.
+  // Ctrl is held over it so that the drop is a copy, as a drop into another app is (Chrome would otherwise delete the dragged text
+  // from the editor, which only happens for a drop within the same page). Before the fix it receives the HTML: "one " and an empty span.
+  test('C-05 a drop onto an HTML-reading editable outside the editor inserts one $x+y$, not the HTML without the math', async ({ page }) => {
+    await setup(page);
+    await page.evaluate(() => {
+      const d = document.createElement('div');
+      d.id = 'foreign-editable';
+      d.contentEditable = 'true';
+      d.style.cssText = 'position:fixed;right:10px;bottom:40px;width:200px;height:60px;z-index:9999;background:#fff';
+      document.body.appendChild(d);
+    });
+    const box = (await page.locator('#foreign-editable').boundingBox())!;
+    await mouseDrag(page, await pointAtPos(page, 2, 2), { x: box.x + 20, y: box.y + 20 }, true);
+    await expect.poll(async () => (await drops(page)).length).toBe(1);
+    expect((await drops(page))[0]!.types).not.toContain('text/html');
+    const foreign = page.locator('#foreign-editable');
+    await expect
+      .poll(async () => (await foreign.evaluate((e) => (e as HTMLElement).innerText)).replace(/\u00a0/g, ' ').trim())
+      .toBe('one $x+y$');
+    expect(await foreign.locator('[data-latex]').count()).toBe(0);
+  });
+});
+
+// C-06: "empty" means the LaTeX text of the whole note is empty (docToLatex drops empty paragraphs, whitespace-only paragraphs and
+// empty math). Then Ctrl+Shift+C and the copy icon do not call writeText (the clipboard keeps what it held) and show no notice, not
+// even the failure notice. Before the fix they write '' and show `전체를 LaTeX로 복사했습니다`.
+// (The fresh-note case is the updated test in 'whole note copy' above.)
+test.describe('C-06: copy-all in a note whose LaTeX text is empty', () => {
+  const copyIcon = (page: Page) => page.locator('.icon[data-command="edit.copyLatex"]');
+
+  test('C-06 the copy icon on a fresh empty note does not call writeText and shows no notice', async ({ page }) => {
+    await copyIcon(page).click();
+    await expectNoCopyAll(page, '문장 모드');
+  });
+
+  test('C-06 Ctrl+Shift+C on a note of only empty lines and spaces does not call writeText and shows no notice', async ({ page }) => {
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('   ');
+    await page.keyboard.press('Enter');
+    await expect.poll(() => docSummary(page)).toEqual(['', '   ', '']);
+    await page.keyboard.press('Control+Shift+c');
+    await expectNoCopyAll(page, '문장 모드');
+  });
+
+  test('C-06 Ctrl+Shift+C while an empty inline math has the focus does not call writeText and shows no notice', async ({ page }) => {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await page.keyboard.press('Control+Shift+c');
+    await expectNoCopyAll(page, '수식 모드');
+    expect(await activeTag(page)).toBe('MATH-FIELD');
+  });
+
+  test('C-06 Ctrl+Shift+C while an empty block math has the focus does not call writeText and shows no notice', async ({ page }) => {
+    await page.keyboard.press('Control+Shift+m');
+    await expectMathMode(page);
+    await page.keyboard.press('Control+Shift+c');
+    await expectNoCopyAll(page, '수식 모드');
+    expect(await activeTag(page)).toBe('MATH-FIELD');
+  });
+
+  // The document still holds x here (the emptied value is not committed yet); what counts is the exported text, which is empty
+  test('C-06 Ctrl+Shift+C right after the only math was emptied with Backspace does not call writeText', async ({ page }) => {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x');
+    await page.waitForTimeout(200);
+    await page.keyboard.press('Backspace');
+    await expect.poll(async () => strip(await mathValue(page))).toBe('');
+    await page.waitForTimeout(100);
+    await page.keyboard.press('Control+Shift+c');
+    await expectNoCopyAll(page, '수식 모드');
+  });
+
+  test('C-06 an empty note shows no failure notice either when writeText would reject', async ({ page }) => {
+    await page.evaluate(() => {
+      (window as unknown as ClipWindow).__failWrite = true;
+    });
+    await page.keyboard.press('Control+Shift+c');
+    await expectNoCopyAll(page, '문장 모드');
+  });
+
+  test('C-06 after the note was emptied, Ctrl+Shift+C leaves the earlier clipboard text alone', async ({ page }) => {
+    await page.keyboard.type('a');
+    await page.keyboard.press('Control+Shift+c');
+    await expectClipboard(page, 'a');
+    await expect(modeCell(page)).toContainText('전체를 LaTeX로 복사했습니다');
+    // The notice of that copy goes away after 2 s
+    await expect(page.locator('[data-status="mode"] .notice')).toHaveCount(0, { timeout: 5000 });
+    await page.keyboard.press('Control+a');
+    await page.keyboard.press('Backspace');
+    await expect.poll(() => docSummary(page)).toEqual(['']);
+    await page.keyboard.press('Control+Shift+c');
+    await expectNoCopyAll(page, '문장 모드', 1);
+    expect(await readClipboard(page)).toBe('a');
+  });
+
+  test('guard: the copy icon on a note with content copies it and shows the notice', async ({ page }) => {
+    await page.keyboard.type('a ');
+    await makeInline(page, 'x');
+    await copyIcon(page).click();
+    await expectClipboard(page, 'a $x$');
+    await expect(modeCell(page)).toContainText('전체를 LaTeX로 복사했습니다');
+  });
+
+  // The emptiness check must look at the exported text, after the focused math is committed: here the document may not hold x yet
+  test('guard: Ctrl+Shift+C with only math being typed in a fresh note copies $x$ and shows the notice', async ({ page }) => {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, 'x');
+    await page.keyboard.press('Control+Shift+c');
+    await expectClipboard(page, '$x$');
+    await expect(modeCell(page)).toContainText('전체를 LaTeX로 복사했습니다');
+  });
+
+  // ... and after a command still being typed is completed (F-01)
+  test('guard: Ctrl+Shift+C with only \\pi still being typed in a fresh note copies $\\pi$ and shows the notice', async ({ page }) => {
+    await page.keyboard.press('Control+m');
+    await expectMathMode(page);
+    await pressKeys(page, '\\pi');
+    await page.keyboard.press('Control+Shift+c');
+    await expectClipboard(page, '$\\pi$');
+    await expect(modeCell(page)).toContainText('전체를 LaTeX로 복사했습니다');
   });
 });

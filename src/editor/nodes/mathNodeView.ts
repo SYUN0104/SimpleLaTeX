@@ -10,11 +10,17 @@ import { attachStyledPlaceholderFix } from '../mathlive/styledPlaceholder';
 import { attachAccentAutoExit } from '../mathlive/accentExit';
 import { attachShortcutBackspace } from '../mathlive/shortcutBackspace';
 import { attachShortcutRewrite } from '../mathlive/shortcutRewrite';
+import { attachSubscriptExit } from '../mathlive/subscriptExit';
 import {
   addAlignedRow,
   atAlignedEdge,
+  backspaceAtCellStart,
+  besideLine,
+  caretToLineAt,
   clampCaret,
   moveToAdjacentRow,
+  moveToLineEdge,
+  moveToOppositeScript,
   removeEmptyRow,
   tidyField,
 } from '../mathlive/align';
@@ -181,6 +187,124 @@ function avoidMathNodeSelection(tr: Transaction): void {
   if (sel instanceof NodeSelection && isMath(sel.node)) caretAt(tr, sel.from, 'before');
 }
 
+/** Where ↑ / ↓ out of inline math go (C-02): a text position, or block math entered at its start / end. Positions in the current document */
+type VerticalTarget = { kind: 'text'; pos: number } | { kind: 'math'; pos: number; where: 'start' | 'end' };
+
+/**
+ * Screen x of the caret in a math field: the right edge of MathLive's caret element, or else the right edge of the atom before the caret
+ * (public getElementInfo; a selection has no caret element), or else the field's left edge. The field is rendered first, so a change
+ * from the current keystroke is on screen. Assumption (MathLive 0.111.4 internals): the caret is a `.ML__caret` element (`.ML__text-caret`
+ * in text mode, `.ML__latex-caret` while a command is typed) in the field's shadow DOM, as MathLive's own getCaretPoint reads it.
+ */
+function mathCaretX(mf: MathfieldElement): number {
+  try {
+    mf.executeCommand('scrollIntoView');
+    const caret = mf.shadowRoot?.querySelector('.ML__caret, .ML__text-caret, .ML__latex-caret');
+    if (caret) return caret.getBoundingClientRect().right;
+    const bounds = mf.getElementInfo(mf.position)?.bounds;
+    if (bounds && bounds.width > 0) return bounds.right;
+  } catch {
+    // Unexpected structure: the field's edge
+  }
+  return mf.getBoundingClientRect().left;
+}
+
+/**
+ * Vertical middle of the nearest visual line above / below the math in the same textblock (a wrapped paragraph), or null if the math
+ * is on its first / last line. A box of the block's content (a text line fragment, another formula) counts as above / below by
+ * ProseMirror's own test for "the caret is on the first / last line" (endOfTextblockVertical in prosemirror-view), with the math's box
+ * in place of the caret's.
+ */
+function wrappedLineY(blockDom: HTMLElement, skip: Node, math: DOMRect, dir: 'up' | 'down'): number | null {
+  let best: DOMRect | null = null;
+  for (let child = blockDom.firstChild; child; child = child.nextSibling) {
+    if (child === skip) continue;
+    let boxes: DOMRectList;
+    if (child instanceof Element) {
+      boxes = child.getClientRects();
+    } else if (child instanceof Text) {
+      const range = document.createRange();
+      range.selectNodeContents(child);
+      boxes = range.getClientRects();
+    } else {
+      continue;
+    }
+    for (const box of boxes) {
+      if (box.bottom <= box.top + 1) continue;
+      const beyond =
+        dir === 'up'
+          ? math.top - box.top > (box.bottom - math.top) * 2
+          : box.bottom - math.bottom > (math.bottom - box.top) * 2;
+      if (beyond && (!best || (dir === 'up' ? box.bottom > best.bottom : box.top < best.top))) best = box;
+    }
+  }
+  return best ? (best.top + best.bottom) / 2 : null;
+}
+
+/**
+ * The text position in the textblock at blockPos nearest to the screen point (x, y), y being on one of its visual lines. ProseMirror's
+ * posAtCoords does the hit test; if it gives nothing inside the block (the point scrolled out of sight, say), the block's positions are
+ * compared by their caret rectangles. Inline math at the point is not entered: the position goes beside it, on the side nearer to x.
+ */
+function textPosNear(view: EditorView, blockPos: number, x: number, y: number): number {
+  const { doc } = view.state;
+  const from = blockPos + 1;
+  const to = from + (doc.nodeAt(blockPos)?.content.size ?? 0);
+  let pos = view.posAtCoords({ left: x, top: y })?.pos ?? -1;
+  if (pos < from || pos > to) {
+    let best = Infinity;
+    for (let p = from; p <= to; p++) {
+      const r = view.coordsAtPos(p);
+      const off = (y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0) * 1e4 + Math.abs(r.left - x);
+      if (off < best) {
+        best = off;
+        pos = p;
+      }
+    }
+  }
+  const $pos = doc.resolve(pos);
+  const beside: Array<[PMNode | null, number]> = [
+    [$pos.nodeBefore, pos - ($pos.nodeBefore?.nodeSize ?? 0)],
+    [$pos.nodeAfter, pos],
+  ];
+  for (const [node, start] of beside) {
+    if (node?.type.name !== 'mathInline') continue;
+    const dom = view.nodeDOM(start);
+    const field = dom instanceof Element ? (dom.querySelector('math-field') ?? dom) : null;
+    if (!field) continue;
+    const r = field.getBoundingClientRect();
+    if (x < r.left || x > r.right || y < r.top || y > r.bottom) continue;
+    return x < (r.left + r.right) / 2 ? start : start + node.nodeSize;
+  }
+  return pos;
+}
+
+/**
+ * Where ↑ / ↓ go from inline math at mathPos whose caret is at screen x (C-02), as in Notepad: the visual line above / below at about x,
+ * wrapped lines of the same paragraph included. Block math there is entered (↓ at its start, ↑ at its end). null when there is no line
+ * above / below (the caller leaves the math before / after it, as before).
+ */
+function verticalTarget(view: EditorView, mathPos: number, mathDom: Node, mathBox: DOMRect, x: number, dir: 'up' | 'down'): VerticalTarget | null {
+  const { doc } = view.state;
+  const $math = doc.resolve(mathPos);
+  if ($math.depth === 0 || !$math.parent.isTextblock) return null;
+  const blockPos = $math.before();
+  const blockDom = view.nodeDOM(blockPos);
+  if (!(blockDom instanceof HTMLElement)) return null;
+  const y = wrappedLineY(blockDom, mathDom, mathBox, dir);
+  if (y !== null) return { kind: 'text', pos: textPosNear(view, blockPos, x, y) };
+  const next = dir === 'up' ? doc.resolve(blockPos).nodeBefore : doc.resolve($math.after()).nodeAfter;
+  if (!next) return null;
+  const nextPos = dir === 'up' ? blockPos - next.nodeSize : $math.after();
+  if (next.type.name === 'mathBlock') return { kind: 'math', pos: nextPos, where: dir === 'up' ? 'end' : 'start' };
+  if (!next.isTextblock) return null;
+  if (next.content.size === 0) return { kind: 'text', pos: nextPos + 1 };
+  // The last visual line of the block above holds its end, the first one of the block below its start
+  const edge =
+    dir === 'up' ? view.coordsAtPos(nextPos + 1 + next.content.size, -1) : view.coordsAtPos(nextPos + 1, 1);
+  return { kind: 'text', pos: textPosNear(view, nextPos, x, (edge.top + edge.bottom) / 2) };
+}
+
 /**
  * After undo or redo, deletes empty math left in the document that is not being edited (not recorded in the undo history).
  * Attached via appendTransaction, prosemirror-history would not remap positions in the undo-side history, so it is dispatched separately.
@@ -295,6 +419,7 @@ export class MathNodeView implements NodeView {
   private readonly detachImeGuard: () => void;
   private readonly styleFix: { detach: () => void; reset: () => void };
   private readonly detachAccentExit: () => void;
+  private readonly detachSubscriptExit: () => void;
   private readonly shortcutBackspace: { detach: () => void; reset: () => void };
   private readonly detachShortcutRewrite: () => void;
   /**
@@ -310,6 +435,8 @@ export class MathNodeView implements NodeView {
    * edits and the cleanup leave no undo step (D-06).
    */
   private rowEditStart: { latex: string; history: HistorySnapshot | null } | null = null;
+  /** Screen y of the pointerdown being dispatched (undefined otherwise), for placing a click beside the multi-line array (C-03) */
+  private clickY: number | undefined;
 
   constructor(
     node: PMNode,
@@ -337,24 +464,36 @@ export class MathNodeView implements NodeView {
     // The style fix must run before the document commit
     this.styleFix = attachStyledPlaceholderFix(mf);
     this.detachAccentExit = attachAccentAutoExit(mf);
+    // After the accent rule (inside an accent it goes first), before the Backspace and rewrite helpers (C-01)
+    this.detachSubscriptExit = attachSubscriptExit(mf);
     this.shortcutBackspace = attachShortcutBackspace(mf);
     // Rewrites longer shortcuts reached through a shorter one (liminf after lim, braket after bra) before the value is committed
     this.detachShortcutRewrite = attachShortcutRewrite(mf);
     mf.addEventListener('input', () => this.commit());
     mf.addEventListener('move-out', (e) => {
-      const side = e.detail.direction === 'forward' || e.detail.direction === 'downward' ? 'after' : 'before';
+      const { direction } = e.detail;
+      const side = direction === 'forward' || direction === 'downward' ? 'after' : 'before';
       e.preventDefault();
       // MathLive dispatches move-out in the middle of its keystroke handling and then still uses its model (announce, preventDefault).
       // Exiting here at once can detach the field (inserting a paragraph before a block math that is the first block re-renders it), and
       // MathLive then fails on its disposed model (F-08). A microtask runs once MathLive's keydown handler has returned, but still within
       // the same keystroke task, so a key typed right after already goes to the text.
       queueMicrotask(() => {
-        if (!this.destroyed) this.exit(side);
+        if (this.destroyed) return;
+        if (this.display === 'inline' && (direction === 'upward' || direction === 'downward')) {
+          this.leaveVertically(direction === 'upward' ? 'up' : 'down');
+        } else {
+          this.exit(side);
+        }
       });
     });
+    mf.addEventListener('pointerdown', (e) => this.onPointerDown(e), { capture: true });
+    if (display === 'block') this.dom.addEventListener('mousedown', (e) => this.onBlankMouseDown(e));
     // If the caret reaches outside the multi-line array (very start or end), moves it into a cell (after command handling, so as not to interrupt it)
     mf.addEventListener('selection-change', () => {
-      if (this.display === 'block') queueMicrotask(() => !this.destroyed && clampCaret(mf));
+      if (this.display !== 'block') return;
+      const clickY = this.clickY;
+      queueMicrotask(() => !this.destroyed && clampCaret(mf, clickY));
     });
     mf.addEventListener('focus', () => setMode('math'));
     mf.addEventListener('blur', () => this.onBlur());
@@ -487,6 +626,11 @@ export class MathNodeView implements NodeView {
       // Multi-line math with only empty cells left (`\begin{aligned}&\end{aligned}`) also counts as an empty field
       handled();
       this.remove('before');
+    } else if (key === 'Backspace' && !mod && !e.altKey && this.display === 'block' && this.backspaceAtCellStart()) {
+      handled(); // Start of a cell in multi-line math (docs/spec.md §3.3, C-04)
+    } else if ((key === 'Home' || key === 'End') && !e.altKey && this.display === 'block') {
+      // Multi-line math: the caret's line, with Ctrl the whole math (docs/spec.md §3.3, C-03). Otherwise MathLive's default
+      if (moveToLineEdge(this.mf, key === 'Home' ? 'home' : 'end', mod, e.shiftKey)) handled();
     } else if (key === 'Enter' && !mod && !e.altKey) {
       handled();
       if (this.display === 'inline') {
@@ -502,6 +646,60 @@ export class MathNodeView implements NodeView {
     } else if (this.display === 'block' && !mod && !e.altKey && !e.shiftKey && this.onAlignedArrow(key)) {
       handled();
     }
+  }
+
+  /**
+   * Block math: a click beside the formula enters it (C-03). Right of the field: the end of the line at the click's height (multi-line;
+   * above the first line the first, below the last the last) or of the formula (single-line); left of it: the start of that line (as
+   * Home) or of the formula. Only moves the caret: no document change, no undo step.
+   */
+  private enterBeside(x: number, y: number): void {
+    const box = this.mf.getBoundingClientRect();
+    const edge = x >= (box.left + box.right) / 2 ? 'end' : 'start';
+    if (document.activeElement !== this.mf) focusMathfield(this.mf);
+    if (caretToLineAt(this.mf, y, edge)) setMode('math');
+    else this.focus(edge);
+  }
+
+  /**
+   * mousedown on the block math node view's own box: the blank space beside the centred field, which is as wide as its content
+   * (events inside the field reach here retargeted to the math-field host, so they never have this target). ProseMirror ignores events
+   * in the node view (stopEvent), so the browser's default would put the DOM selection somewhere near (the paragraph after, or the
+   * document start) and take the focus out of the math. That default is prevented (no focus or selection change) and the math is
+   * entered instead (enterBeside). Cost: a drag that starts in this blank space does not start a text selection.
+   */
+  private onBlankMouseDown(e: MouseEvent): void {
+    if (e.target !== this.dom || e.button !== 0 || e.shiftKey) return;
+    e.preventDefault();
+    this.enterBeside(e.clientX, e.clientY);
+  }
+
+  /**
+   * pointerdown on the field (capture, before MathLive's own handling) in block math (C-03):
+   * - On the field's own padding (the event's original target is the host itself) MathLive does nothing at all (its pointer handling
+   *   only takes points in its content and container boxes; measured in 0.111.4): handled as a click beside the formula.
+   * - Multi-line, in the field box but right of the content of the line at the click's height (or left of it, or on an empty line):
+   *   MathLive takes the atom nearest to the point, which beside a short line can be on another line, so the caret goes to the end
+   *   (start) of the line at that height here.
+   * Both keep MathLive out with preventDefault (its listeners skip a handled event). Clicks on a line's content keep MathLive's default.
+   * The click's height is also kept in clickY while this pointerdown is being dispatched, for clampCaret: if MathLive puts the caret at
+   * the very end (start) anyway, the selection-change it fires queues clampCaret in a microtask that runs within the same dispatch.
+   */
+  private onPointerDown(e: PointerEvent): void {
+    this.clickY = e.clientY;
+    setTimeout(() => (this.clickY = undefined), 0);
+    if (this.display !== 'block' || e.button !== 0 || e.shiftKey) return;
+    if (e.composedPath()[0] === this.mf) {
+      e.preventDefault();
+      this.enterBeside(e.clientX, e.clientY);
+      return;
+    }
+    const edge = besideLine(this.mf, e.clientX, e.clientY);
+    if (!edge) return;
+    e.preventDefault();
+    if (document.activeElement !== this.mf) focusMathfield(this.mf);
+    if (!caretToLineAt(this.mf, e.clientY, edge)) clampCaret(this.mf);
+    setMode('math');
   }
 
   /** Arrow keys inside multi-line math: ←/→ at the array edge exits the math, ↑/↓ at the very start of a cell moves to the adjacent line. True if handled */
@@ -522,6 +720,56 @@ export class MathNodeView implements NodeView {
     if (!removeEmptyRow(this.mf)) return false;
     this.commitRowEdit();
     return true;
+  }
+
+  /**
+   * Backspace at the start of a cell of multi-line math (C-04, see backspaceAtCellStart in align.ts): deletes in the left cell, merges
+   * the line into the one above (one undo step), or does nothing on the first line. True if handled (MathLive must not act)
+   */
+  private backspaceAtCellStart(): boolean {
+    this.commit();
+    const result = backspaceAtCellStart(this.mf);
+    if (result === 'merged') this.commitRowEdit();
+    return result !== null;
+  }
+
+  /**
+   * ↑ / ↓ that MathLive cannot carry out inside inline math (move-out, C-02): to the opposite script of the same atom if it exists;
+   * otherwise out of the math to the visual line above / below at about the caret's x (verticalTarget), and with no line there, before
+   * / after the math as before. Empty math is deleted on the way out (exit).
+   */
+  private leaveVertically(dir: 'up' | 'down'): void {
+    const x = mathCaretX(this.mf);
+    if (moveToOppositeScript(this.mf, dir, x)) return;
+    // Pending input is committed before the target is found: that changes only the node's attribute, so neither positions nor the
+    // layout move (update() leaves the field alone when the values match)
+    this.completeLatex();
+    this.commit();
+    const pos = this.getPos();
+    const target = pos === undefined ? null : verticalTarget(this.view, pos, this.dom, this.mf.getBoundingClientRect(), x, dir);
+    this.exit(dir === 'up' ? 'before' : 'after', target ?? undefined);
+  }
+
+  /**
+   * Finishes leaving the math for a vertical target (C-02): dispatches tr (whose steps the target is mapped through) with the caret
+   * there and gives the focus to the text, or enters the block math there.
+   */
+  private leaveToTarget(tr: Transaction, target: VerticalTarget): void {
+    const pos = tr.mapping.map(target.pos);
+    if (target.kind === 'text') {
+      tr.setSelection(TextSelection.create(tr.doc, pos)).scrollIntoView();
+      this.leaveTo(tr);
+      return;
+    }
+    avoidMathNodeSelection(tr);
+    this.view.dispatch(tr);
+    const next = mathViewAt(this.view, pos);
+    if (next) {
+      next.focus(target.where);
+    } else {
+      focusEditorView(this.view);
+      setMode('text');
+    }
   }
 
   private onBlur(): void {
@@ -613,20 +861,27 @@ export class MathNodeView implements NodeView {
     }
   }
 
-  /** Moves the text cursor outside the math (before/after). Deletes the math if empty. */
-  exit(side: 'before' | 'after'): void {
+  /**
+   * Moves the text cursor outside the math (before/after). Deletes the math if empty.
+   * vertical: where ↑ / ↓ out of inline math go instead (C-02, see leaveVertically).
+   */
+  exit(side: 'before' | 'after', vertical?: VerticalTarget): void {
     const pos = this.getPos();
     if (pos === undefined) return;
     // Every exit path (Ctrl+M, move-out, etc.) completes latex mode input first (if committed later on blur, it would mix into another undo unit)
     this.completeLatex();
     this.tidyRows();
     if (this.isEmpty()) {
-      this.remove(side);
+      this.remove(side, vertical);
       return;
     }
     this.commit(); // The node size is unchanged, so pos stays valid
     const { state } = this.view;
     const tr = state.tr;
+    if (vertical) {
+      this.leaveToTarget(tr, vertical);
+      return;
+    }
     let target: number;
     if (this.display === 'inline') {
       target = side === 'after' ? pos + this.node.nodeSize : pos;
@@ -669,8 +924,9 @@ export class MathNodeView implements NodeView {
    * The one exception is a block insert that split a paragraph while another formula has the focus: joining the halves again builds a new
    * paragraph, and ProseMirror re-creates the node views of the second half instead of moving them, so a focused field there would be
    * replaced and lose the focus. That case keeps the plain deletion (the halves stay split; the insert and the deletion are one undo step).
+   * vertical: ↑ / ↓ out of inline math (C-02): the caret goes to that target instead of beside the math or back to where the insert was made.
    */
-  remove(side: 'before' | 'after' | null): void {
+  remove(side: 'before' | 'after' | null, vertical?: VerticalTarget): void {
     const pos = this.getPos();
     if (pos === undefined || this.destroyed) return;
     const other = focusedView();
@@ -680,6 +936,10 @@ export class MathNodeView implements NodeView {
         // The selection (a click elsewhere, or where it was while another formula took the focus) follows the restored document as is
         avoidMathNodeSelection(back);
         this.view.dispatch(back);
+        return;
+      }
+      if (vertical) {
+        this.leaveToTarget(back, vertical);
         return;
       }
       back.setSelection(TextSelection.create(back.doc, this.insert.caret));
@@ -692,6 +952,10 @@ export class MathNodeView implements NodeView {
       // Left by clicking elsewhere: the selection follows as is, but must not turn into a node selection of the neighboring math
       avoidMathNodeSelection(tr);
       this.view.dispatch(tr);
+      return;
+    }
+    if (vertical) {
+      this.leaveToTarget(tr, vertical);
       return;
     }
     caretAt(tr, pos, side);
@@ -739,6 +1003,7 @@ export class MathNodeView implements NodeView {
     this.detachImeGuard();
     this.styleFix.detach();
     this.detachAccentExit();
+    this.detachSubscriptExit();
     this.shortcutBackspace.detach();
     this.detachShortcutRewrite();
     if (this.dom.contains(document.activeElement)) setMode('text');

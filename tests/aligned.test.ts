@@ -5,6 +5,7 @@ import {
   buildAligned,
   formatAlignedForExport,
   isBlankCell,
+  mergeRowUp,
   parseAligned,
   tidyAligned,
 } from '../src/editor/serialize/aligned';
@@ -427,5 +428,92 @@ describe('review regressions (Phase 3)', () => {
 
   it('tidyAligned drops a row whose only content is an empty style box', () => {
     expect(tidyAligned(String.raw`\begin{aligned}a&=b\\\mathbf{\placeholder{}}&\end{aligned}`)).toBe('a=b');
+  });
+});
+
+// ---------- mergeRowUp (C-04: Backspace at the start of a line's content, docs/spec.md §3.3) ----------
+
+describe('mergeRowUp', () => {
+  const merge = (rows: Array<[string, string]>, row: number) => {
+    const r = mergeRowUp(rows, row);
+    return r ? { rows: stripRows(r.rows), joint: { ...r.joint, before: strip(r.joint.before) } } : r;
+  };
+
+  it('spec example: a&=b + &+c -> a&=b+c, caret after =b in the right cell', () => {
+    expect(merge([['a', '=b'], ['', '+c']], 1)).toEqual({
+      rows: [['a', '=b+c']],
+      joint: { row: 0, col: 1, before: '=b' },
+    });
+  });
+
+  it('spec example: &a+b + &=c -> a+b&=c, caret at the end of the left cell', () => {
+    expect(merge([['', 'a+b'], ['', '=c']], 1)).toEqual({
+      rows: [['a+b', '=c']],
+      joint: { row: 0, col: 0, before: 'a+b' },
+    });
+  });
+
+  it('spec example: a&=b + y&=2 -> a&=by=2 (split at the first relation only)', () => {
+    expect(merge([['a', '=b'], ['y', '=2']], 1)).toEqual({
+      rows: [['a', '=by=2']],
+      joint: { row: 0, col: 1, before: '=b' },
+    });
+  });
+
+  it('a command stays apart from a following letter: \\alpha + b', () => {
+    const r = mergeRowUp([['', String.raw`\alpha`], ['', 'b']], 1);
+    expect(r).not.toBeNull();
+    expect(r!.rows).toHaveLength(1);
+    expect(r!.rows[0][0]).toBe('');
+    expect(r!.rows[0][1].replace(/\s+/g, ' ').trim()).toBe(String.raw`\alpha b`);
+    expect(r!.joint).toMatchObject({ row: 0, col: 1 });
+    expect(strip(r!.joint.before)).toBe(String.raw`\alpha`);
+  });
+
+  it('no relation on either line: the contents are joined in the right cell', () => {
+    expect(merge([['', 'a'], ['', '+b']], 1)).toEqual({
+      rows: [['', 'a+b']],
+      joint: { row: 0, col: 1, before: 'a' },
+    });
+  });
+
+  it('only the merged line changes; lines before and after are kept as they are', () => {
+    expect(merge([['x', '=1'], ['a', '=b'], ['', '+c'], ['', '=d']], 2)).toEqual({
+      rows: [['x', '=1'], ['a', '=b+c'], ['', '=d']],
+      joint: { row: 1, col: 1, before: '=b' },
+    });
+  });
+
+  it('an empty line above takes the line, caret at its start', () => {
+    expect(merge([['a', '=b'], ['', ''], ['', '=c']], 2)).toEqual({
+      rows: [['a', '=b'], ['', '=c']],
+      joint: { row: 1, col: 1, before: '' },
+    });
+  });
+
+  it('a cell holding only a placeholder box counts as empty', () => {
+    expect(merge([['a', '=b'], [String.raw`\placeholder{}`, '+c']], 1)).toEqual({
+      rows: [['a', '=b+c']],
+      joint: { row: 0, col: 1, before: '=b' },
+    });
+  });
+
+  it('the first line and a line that does not exist give null', () => {
+    const rows: Array<[string, string]> = [['a', '=b'], ['', '=c']];
+    expect(mergeRowUp(rows, 0)).toBeNull();
+    expect(mergeRowUp(rows, 2)).toBeNull();
+    expect(mergeRowUp(rows, -1)).toBeNull();
+    expect(mergeRowUp(rows, 0.5)).toBeNull();
+  });
+
+  it('does not change the rows it was given', () => {
+    const rows: Array<[string, string]> = [['a', '=b'], ['', '+c']];
+    mergeRowUp(rows, 1);
+    expect(rows).toEqual([['a', '=b'], ['', '+c']]);
+  });
+
+  it('the merged result parses in KaTeX', () => {
+    const r = mergeRowUp([['a', '=b'], ['y', '=2'], ['', '=3']], 1);
+    parsesDisplay(buildAligned(r!.rows));
   });
 });
